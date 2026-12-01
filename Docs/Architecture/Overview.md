@@ -40,6 +40,8 @@ Persistence/Infrastructure, отдельный Editor и Bootstrap выделя�
 
 ## Визуальные ассеты и art pipeline
 
+В [сборке героя V03](../Development/Benchmarks/001-humanoid-assembly-v03.md) Animator владеет локальной позой костей и дискретными фазовыми ключами. Компонент Presentation хранит внешность экземпляра и назначает изображения и видимость дочерним SpriteRenderer. Масштаб и смещения задаёт импорт, порядок задаёт baker. Диагностический драйвер двигает корень только в режиме проверки ходьбы.
+
 Рабочее арт-направление и основной AI-инструментарий определены в [Concept.md](../GameDesign/Concept.md#визуальное-направление) и [Art Direction](../GameDesign/ArtDirection.md). Presentation остаётся независимым от выбранного backend симуляции.
 
 - Составные персонажи: SpriteRenderer, SortingGroup и сменные спрайты/attachments. Unity 2D Animation, Sprite Library/Resolver и Animator — кандидаты для проверки на первом rig; версии и совместимость проверять по фактическим пакетам. Не считать наличие подходящей функции доказательством готовности сгенерированных спрайтов.

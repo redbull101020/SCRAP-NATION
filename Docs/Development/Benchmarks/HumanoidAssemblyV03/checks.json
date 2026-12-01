@@ -1,0 +1,30 @@
+{
+  "cameraFrames": 501,
+  "videoFrames": 216,
+  "neutralMeanRgbError": [
+    9.74,
+    7.15,
+    5.11
+  ],
+  "contactDriftCanvasPx": {
+    "walk_near_leftTrue": 0.0007,
+    "walk_far_leftTrue": 0.0004,
+    "work_jaw_leftTrue": 0.0053,
+    "walk_near_leftFalse": 0.0007,
+    "walk_far_leftFalse": 0.0004,
+    "work_jaw_leftFalse": 0.0053
+  },
+  "tests": {
+    "EditMode": {
+      "AllBindingsResolveAndClipsOwnOnlyPose": "Passed",
+      "DirectSamplingRestoresDrawingsAndTogglePrecedence": "Passed",
+      "FeetRetainAnkleAcrossEquipmentAndPhaseChanges": "Passed",
+      "MissingBlinkFallsBackOnce": "Passed",
+      "TwoConsecutivePlaySessions": "Passed"
+    },
+    "PlayMode": {
+      "EquipMirrorResumeAndIndependentInstances": "Passed",
+      "SceneSwitchesAndRecordsWhenRequested": "Passed"
+    }
+  }
+}

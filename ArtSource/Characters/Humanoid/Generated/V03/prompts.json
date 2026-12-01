@@ -1,0 +1,20 @@
+[
+  {
+    "file": "Head.png",
+    "status": "ChatGPT Images original, candidate for art review",
+    "references": [
+      "ArtSource/References/Approved/Characters/SN_Hero_Base_V01.png",
+      "ArtSource/References/Approved/Characters/SN_Humanoid_Anatomy_V01.png"
+    ],
+    "prompt": "Identity-preserve modular 2D sprite sheet for SCRAP NATION. Use reference 1 (approved hero) for exact young face, warm ochre skin, cheek bandage, cheerful expressive eyes and thick brows, dark spiky hair. Reference 2 confirms proportions. Same 3/4 turning towards screen RIGHT, warm upper-left light, fine dark hand-inked contours, painted rust texture. One 2 by 2 atlas, equal cells, transparent background with generous margins between pieces. Top left: hero's neutral open-eyed face and full bald scalp, ear and short neck, no hair, goggles, clothing or scarf. Top right: EXACT SAME bald head/pose/scale/cheek bandage/neck with closed eyelids for blink, lock silhouette. Bottom left: detached empty HAIR layer including locks on side, full hair behind where strap would be, transparent cutout for entire face and ear; no skin, goggles, eyes or strap. Bottom right: only bronze round forehead goggles and dark brown leather strap in right-facing three-quarter perspective, island with no hair or head. Hair and goggles must fit the top left head as paper doll overlays. Uncropped separate elements, real transparent alpha, no frames, text, separators or shadows outside the islands."
+  },
+  {
+    "file": null,
+    "status": "Request stopped without a result. Registered gloves and spanner came from the V01 archive.",
+    "prompt": "Sprite asset sheet of three separate objects on true transparent canvas. For exact hero in reference one, a young scrap mechanic, 3/4 facing SCREEN RIGHT. Keep original thick espresso outlines, copper skin, dusty brushed texture, worn brown fingerless gloves with metal plate, warm upper-left lighting. Left third: his near hand alone, short vertical wrist plug at top continuing under forearm, knuckles visible to camera, closed precision power grip around an invisible slim vertical handle. Middle third: matching far hand in same grip with palm side visible, wrist on top, slight far-side shadow. Right third: one vintage open-ended mechanic's spanner upright, long slim straight rusty steel shaft, bright brass patina, small box end at bottom, open crescent jaw at top, no hand on it. Explicitly draw no tool or handle inside either glove. Fingers wrap across the empty grip axis. Orthographic game art, all three have generous transparent padding, no overlapping, no arms, no figures, no text, frames or ground shadows.",
+    "references": [
+      "ArtSource/References/Approved/Characters/SN_Hero_Base_V01.png",
+      "ArtSource/Characters/Humanoid/Generated/SN_Humanoid_Arms_V01.png"
+    ]
+  }
+]

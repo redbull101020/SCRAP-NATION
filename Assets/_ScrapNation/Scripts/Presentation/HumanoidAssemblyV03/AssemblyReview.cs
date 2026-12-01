@@ -1,0 +1,73 @@
+using UnityEngine;
+
+namespace ScrapNation.Presentation
+{
+    public sealed class AssemblyReview : MonoBehaviour
+    {
+        public HumanoidV03 first, second;
+        private HumanoidV03 _actor;
+        private Animator _animator;
+        private bool _paused, _travel;
+        private float _origin;
+        private const float Stride = 176f / 360f;
+        private static readonly string[] Actions = {"Idle","Walk","Work"};
+        private static readonly Outfit[] Items = (Outfit[])System.Enum.GetValues(typeof(Outfit));
+        private void Start() => Select(first);
+        public void Select(HumanoidV03 actor)
+        {
+            _actor = actor;
+            _animator = actor.GetComponent<Animator>();
+            _paused = _animator.speed == 0;
+            _origin = actor.transform.position.x;
+            _travel = false;
+        }
+        public void Travel(bool enabled) => _travel = enabled;
+        public void Play(string action)
+        {
+            _animator.Play(action,0,0);
+            _animator.Update(0);
+            _actor.ApplyDrawings();
+        }
+        private void Update()
+        {
+            if (!_travel || _paused || !_animator.GetCurrentAnimatorStateInfo(0).IsName("Walk")) return;
+            float delta = Time.deltaTime * Stride * Mathf.Sign(_actor.transform.localScale.x);
+            var pos = _actor.transform.position;
+            pos.x += delta;
+            if (Mathf.Abs(pos.x - _origin) > .85f) pos.x = _origin;
+            _actor.transform.position = pos;
+        }
+        private void OnGUI()
+        {
+            if (!_actor) return;
+            GUILayout.BeginArea(new Rect(8,8,Screen.width-16,150));
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button(_actor == first ? "Hero A" : "Hero B")) Select(_actor == first ? second : first);
+            foreach (string clip in Actions)
+                if (GUILayout.Button(clip)) Play(clip);
+            if (GUILayout.Button("Mirror")) _actor.FaceLeft(_actor.transform.localScale.x > 0);
+            if (GUILayout.Button(_paused ? "Play" : "Pause")) { _paused = !_paused; _animator.speed = _paused ? 0 : 1; }
+            _travel = GUILayout.Toggle(_travel,"Travel");
+            GUILayout.EndHorizontal();
+            GUILayout.BeginHorizontal();
+            if (GUILayout.Button("Workshop")) _actor.Dress(HumanoidV03.Mechanic);
+            if (GUILayout.Button("Yard")) _actor.Dress(HumanoidV03.Yard);
+            foreach (Outfit item in Items)
+                if (GUILayout.Button(item.ToString())) _actor.Dress(_actor.Appearance ^ item);
+            GUILayout.EndHorizontal();
+            if (_paused)
+            {
+                var state = _animator.GetCurrentAnimatorStateInfo(0);
+                float phase = Mathf.Repeat(state.normalizedTime,1);
+                float next = GUILayout.HorizontalSlider(phase,0,.9999f);
+                if (!Mathf.Approximately(next,phase))
+                {
+                    _animator.Play(state.fullPathHash,0,next);
+                    _animator.Update(0);
+                    _actor.ApplyDrawings();
+                }
+            }
+            GUILayout.EndArea();
+        }
+    }
+}

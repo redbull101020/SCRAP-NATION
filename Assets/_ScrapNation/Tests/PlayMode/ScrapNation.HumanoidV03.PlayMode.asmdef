@@ -1,0 +1,9 @@
+{
+  "name": "ScrapNation.HumanoidV03.PlayMode",
+  "references": [
+    "ScrapNation.HumanoidV03"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

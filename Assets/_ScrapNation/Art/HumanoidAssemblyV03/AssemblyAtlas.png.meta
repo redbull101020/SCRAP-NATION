@@ -1,0 +1,1218 @@
+fileFormatVersion: 2
+guid: 4d2c77eeb4fa1ac4ca530812b2b01b06
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 61158824597906770
+    second: AssemblyAtlas_0
+  - first:
+      213: 9099604588566096718
+    second: AssemblyAtlas_1
+  - first:
+      213: 3160047731897474276
+    second: AssemblyAtlas_2
+  - first:
+      213: 3596645536591484706
+    second: AssemblyAtlas_3
+  - first:
+      213: 5289149673517903096
+    second: AssemblyAtlas_4
+  - first:
+      213: -684619218650210406
+    second: AssemblyAtlas_5
+  - first:
+      213: 1819298598103134156
+    second: AssemblyAtlas_6
+  - first:
+      213: 5968032863515409927
+    second: AssemblyAtlas_7
+  - first:
+      213: 4557815707779590234
+    second: AssemblyAtlas_8
+  - first:
+      213: 4586167112271359815
+    second: AssemblyAtlas_9
+  - first:
+      213: -1526100526756704070
+    second: AssemblyAtlas_10
+  - first:
+      213: 747531838237432291
+    second: AssemblyAtlas_11
+  - first:
+      213: -2665941355030224541
+    second: AssemblyAtlas_12
+  - first:
+      213: -2076906252623158575
+    second: AssemblyAtlas_13
+  - first:
+      213: -1583080095745173612
+    second: AssemblyAtlas_14
+  - first:
+      213: -5069271213431820539
+    second: AssemblyAtlas_15
+  - first:
+      213: 8920131046048663320
+    second: AssemblyAtlas_16
+  - first:
+      213: 2726725558368457024
+    second: AssemblyAtlas_17
+  - first:
+      213: -5263202907778256554
+    second: AssemblyAtlas_18
+  - first:
+      213: -1768601003213647430
+    second: AssemblyAtlas_19
+  - first:
+      213: 6536166524785476168
+    second: AssemblyAtlas_20
+  - first:
+      213: 2524345151368881281
+    second: AssemblyAtlas_21
+  - first:
+      213: 5876698823866694186
+    second: AssemblyAtlas_22
+  - first:
+      213: -4524226477305673154
+    second: AssemblyAtlas_23
+  - first:
+      213: -8381039923474610836
+    second: AssemblyAtlas_24
+  - first:
+      213: -1778475297993115633
+    second: AssemblyAtlas_25
+  - first:
+      213: 8018817193318677337
+    second: AssemblyAtlas_26
+  - first:
+      213: -8484193661184081953
+    second: AssemblyAtlas_27
+  - first:
+      213: -3733882837503949967
+    second: AssemblyAtlas_28
+  - first:
+      213: -4486896118501030918
+    second: AssemblyAtlas_29
+  - first:
+      213: 6139596406627379537
+    second: AssemblyAtlas_30
+  - first:
+      213: 4205903206071513773
+    second: AssemblyAtlas_31
+  - first:
+      213: 2960226603618216722
+    second: AssemblyAtlas_32
+  - first:
+      213: 1403143174145290034
+    second: AssemblyAtlas_33
+  - first:
+      213: 2204937978277471245
+    second: AssemblyAtlas_34
+  - first:
+      213: -8463762016981541327
+    second: AssemblyAtlas_35
+  - first:
+      213: -6106238836998453187
+    second: AssemblyAtlas_36
+  - first:
+      213: -3625209986375814209
+    second: AssemblyAtlas_37
+  - first:
+      213: -4420079829228396599
+    second: AssemblyAtlas_38
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 360
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ReferenceV01
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 234
+        width: 543
+        height: 724
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24d5d06a0e0c9284b9f248652d4071b1
+      internalID: 996610439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jacket_base
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 778
+        width: 134
+        height: 180
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55255896463a042499e4cb4c42e125c2
+      internalID: -524640212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shirt_base
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 777
+        width: 125
+        height: 181
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0748319ccc917754194f14033b7d17e7
+      internalID: -421247734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnkleNear_base
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 780
+        width: 50
+        height: 178
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 496008df306560c49a38a8292777a741
+      internalID: 2129937208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AnkleFar_base
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 788
+        width: 45
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77ec0f77ac6871949b4663a099513540
+      internalID: -1407480195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Portrait_base
+      rect:
+        serializedVersion: 2
+        x: 1227
+        y: 815
+        width: 164
+        height: 143
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a18fc06d307e0c4094586efa43689b7
+      internalID: -560126671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThighNear_base
+      rect:
+        serializedVersion: 2
+        x: 1399
+        y: 815
+        width: 103
+        height: 143
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ac0d32883b7d6548a057c4896edaa88
+      internalID: 1885043616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ThighFar_base
+      rect:
+        serializedVersion: 2
+        x: 1510
+        y: 819
+        width: 87
+        height: 139
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e514f56c75d0ba45a8b62c6cc2d9235
+      internalID: 1628209571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hair_base
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 815
+        width: 155
+        height: 143
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e47496c0ca477f4d9e8bd678e3465af
+      internalID: -28287322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinNear_base
+      rect:
+        serializedVersion: 2
+        x: 1831
+        y: 828
+        width: 85
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e65bd8cba6657d4b9e76cf3095ea6b3
+      internalID: 942871448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SleeveNear_base
+      rect:
+        serializedVersion: 2
+        x: 1924
+        y: 832
+        width: 84
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9249fa5790b9ba46b0d67f82c2e1f7a
+      internalID: 1878275127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SleeveFar_base
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 101
+        width: 56
+        height: 125
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38ba26c883d46444b963b8b7e8d359a9
+      internalID: -1879275930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ShinFar_base
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 105
+        width: 85
+        height: 121
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7be432bcb44cece49806e85b37c6718b
+      internalID: 313521286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Spanner_base
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 102
+        width: 42
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3342c53d7a195746a40084e97b48dc2
+      internalID: 1355661528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FootNear_bare
+      rect:
+        serializedVersion: 2
+        x: 1783
+        y: 154
+        width: 84
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fd6e30261388e143b99f95315c5dd8d
+      internalID: 1017419886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FootNear_bareLift
+      rect:
+        serializedVersion: 2
+        x: 1875
+        y: 154
+        width: 84
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c390bd7732e70d34e93aa9edc63a66d5
+      internalID: -1342267467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FootNear_boot
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 21
+        width: 84
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d36e589fba8beba49ad9e35ec4813855
+      internalID: 271067659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FootNear_bootLift
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 21
+        width: 84
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e5fb4a8e7d34b44d889bb0d51240c0d
+      internalID: 1588972115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FootFar_bare
+      rect:
+        serializedVersion: 2
+        x: 1395
+        y: 149
+        width: 89
+        height: 77
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6276883f48313a9438865d340aecea81
+      internalID: 234455117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FootFar_bareLift
+      rect:
+        serializedVersion: 2
+        x: 1492
+        y: 149
+        width: 89
+        height: 77
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a358b02dac0c6264986570f7d1073ae4
+      internalID: -1565305984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FootFar_boot
+      rect:
+        serializedVersion: 2
+        x: 1589
+        y: 149
+        width: 89
+        height: 77
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab179f1a7f4cb6545a451ee613323e16
+      internalID: -1862049883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FootFar_bootLift
+      rect:
+        serializedVersion: 2
+        x: 1686
+        y: 149
+        width: 89
+        height: 77
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7dc0189f94641d4ca615221e575dc0f
+      internalID: 496142593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UpperArmNear_base
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 108
+        width: 58
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37deb5201fda31148b760b4cb12a5f35
+      internalID: -1764277819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Face_base
+      rect:
+        serializedVersion: 2
+        x: 1605
+        y: 826
+        width: 105
+        height: 132
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 797149c5bc40dc8478030b7a5b013f65
+      internalID: -958931314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Face_blink
+      rect:
+        serializedVersion: 2
+        x: 1718
+        y: 826
+        width: 105
+        height: 132
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dddefd038d0b4b1439c2cf1a2de54db2
+      internalID: 1055114292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Goggles_base
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 114
+        width: 131
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ade24bccd09473046bb88301dc29d1cc
+      internalID: -683667668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForearmNear_base
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 117
+        width: 64
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1621662e49acbe94fb815395e3f9411b
+      internalID: 612828652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UpperArmFar_base
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 117
+        width: 53
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c54c293e54056542a78951724e338f2
+      internalID: -899453202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ForearmFar_base
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 120
+        width: 60
+        height: 106
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8de0281416b21545a375aa6aba6b585
+      internalID: -223461563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Belt_base
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 130
+        width: 159
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 213fb61a32e73b0448a06be5ef495bba
+      internalID: 505922563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Scarf_base
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 134
+        width: 129
+        height: 92
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbac5e932313d9346adf3a1e8e8c9e52
+      internalID: 793871467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HandNear_base
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 141
+        width: 61
+        height: 85
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c58b2357936bd1541b3ec467caaa6a99
+      internalID: -687909236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HandNear_grip
+      rect:
+        serializedVersion: 2
+        x: 1129
+        y: 141
+        width: 61
+        height: 85
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1cd88c8769bb1e478a2887f35626680
+      internalID: -727584403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HairBack_base
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 142
+        width: 65
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ae16abbd8cebd44c9d7d47158f9292a
+      internalID: -1855384466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HandFar_base
+      rect:
+        serializedVersion: 2
+        x: 1271
+        y: 146
+        width: 54
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b412ff0a46462834abda498605551f1e
+      internalID: 1467409345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HandFar_grip
+      rect:
+        serializedVersion: 2
+        x: 1333
+        y: 146
+        width: 54
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3737166703d23245931296bea162eff
+      internalID: 837014279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GroundScale
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 1800
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9139a84bbbeb6a94e9a28a2bd8b5f574
+      internalID: 1515584277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BootShaftNear_base
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 787
+        width: 57
+        height: 171
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1e181152ba40ba4dbb558c98005e402
+      internalID: -1518567475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BootShaftFar_base
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 796
+        width: 50
+        height: 162
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 006d33d79af017144a3030622548a2c8
+      internalID: -464570833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Goggles_bald
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 114
+        width: 131
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b04eff31ac8c654cbfb855dbbc7f25e
+      internalID: 1562333895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NeckSkin_base
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 39
+        width: 76
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2668b594740ad3489955ccc2f98592e
+      internalID: -1169189633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: cb8f09dce2684324a9a652447d599511
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      AnkleFar_base: -1407480195
+      AnkleNear_base: 2129937208
+      Belt_base: 505922563
+      BootShaftFar_base: -464570833
+      BootShaftNear_base: -1518567475
+      Face_base: -958931314
+      Face_blink: 1055114292
+      FootFar_bare: 234455117
+      FootFar_bareLift: -1565305984
+      FootFar_boot: -1862049883
+      FootFar_bootLift: 496142593
+      FootNear_bare: 1017419886
+      FootNear_bareLift: -1342267467
+      FootNear_boot: 271067659
+      FootNear_bootLift: 1588972115
+      ForearmFar_base: -223461563
+      ForearmNear_base: 612828652
+      Goggles_bald: 1562333895
+      Goggles_base: -683667668
+      GroundScale: 1515584277
+      HairBack_base: -1855384466
+      Hair_base: -28287322
+      HandFar_base: 1467409345
+      HandFar_grip: 837014279
+      HandNear_base: -687909236
+      HandNear_grip: -727584403
+      Jacket_base: -524640212
+      NeckSkin_base: -1169189633
+      Portrait_base: -560126671
+      ReferenceV01: 996610439
+      Scarf_base: 793871467
+      ShinFar_base: 313521286
+      ShinNear_base: 942871448
+      Shirt_base: -421247734
+      SleeveFar_base: -1879275930
+      SleeveNear_base: 1878275127
+      Spanner_base: 1355661528
+      ThighFar_base: 1628209571
+      ThighNear_base: 1885043616
+      UpperArmFar_base: -899453202
+      UpperArmNear_base: -1764277819
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

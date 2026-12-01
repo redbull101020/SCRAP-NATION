@@ -1,0 +1,12 @@
+{
+  "name": "ScrapNation.HumanoidV03.EditMode",
+  "references": [
+    "ScrapNation.HumanoidV03"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

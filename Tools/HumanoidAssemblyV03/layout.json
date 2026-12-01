@@ -1,0 +1,3045 @@
+{
+  "canvas": [
+    543,
+    724
+  ],
+  "ppu": 360,
+  "ground": [
+    271,
+    705
+  ],
+  "joints": [
+    {
+      "name": "Pelvis",
+      "parent": "",
+      "x": 271,
+      "y": 365
+    },
+    {
+      "name": "Spine",
+      "parent": "Pelvis",
+      "x": 273,
+      "y": 322
+    },
+    {
+      "name": "Neck",
+      "parent": "Spine",
+      "x": 277,
+      "y": 168
+    },
+    {
+      "name": "Head",
+      "parent": "Neck",
+      "x": 277,
+      "y": 142
+    },
+    {
+      "name": "UpperArmFar",
+      "parent": "Spine",
+      "x": 324,
+      "y": 193
+    },
+    {
+      "name": "ForearmFar",
+      "parent": "UpperArmFar",
+      "x": 342,
+      "y": 273
+    },
+    {
+      "name": "HandFar",
+      "parent": "ForearmFar",
+      "x": 369,
+      "y": 349
+    },
+    {
+      "name": "UpperArmNear",
+      "parent": "Spine",
+      "x": 214,
+      "y": 190
+    },
+    {
+      "name": "ForearmNear",
+      "parent": "UpperArmNear",
+      "x": 190,
+      "y": 276
+    },
+    {
+      "name": "HandNear",
+      "parent": "ForearmNear",
+      "x": 168,
+      "y": 351
+    },
+    {
+      "name": "ThighFar",
+      "parent": "Pelvis",
+      "x": 302,
+      "y": 382
+    },
+    {
+      "name": "ShinFar",
+      "parent": "ThighFar",
+      "x": 311,
+      "y": 501
+    },
+    {
+      "name": "FootFar",
+      "parent": "ShinFar",
+      "x": 313,
+      "y": 650
+    },
+    {
+      "name": "ThighNear",
+      "parent": "Pelvis",
+      "x": 244,
+      "y": 381
+    },
+    {
+      "name": "ShinNear",
+      "parent": "ThighNear",
+      "x": 211,
+      "y": 497
+    },
+    {
+      "name": "FootNear",
+      "parent": "ShinNear",
+      "x": 200,
+      "y": 655
+    }
+  ],
+  "slots": [
+    {
+      "name": "Face",
+      "bone": "Head",
+      "side": "Center",
+      "equipment": "both kits",
+      "order": 33,
+      "left": 229,
+      "top": 38,
+      "width": 105,
+      "height": 132,
+      "jointPx": [
+        277,
+        142
+      ],
+      "pivotPx": [
+        48,
+        28
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        4.5,
+        38.0
+      ],
+      "fallback": "base",
+      "variants": [
+        {
+          "slot": "Face",
+          "bone": "Head",
+          "order": 33,
+          "variant": "base",
+          "source": "head",
+          "region": [
+            0,
+            0,
+            630,
+            578
+          ],
+          "mask": null,
+          "rect": [
+            231,
+            40,
+            101,
+            128
+          ],
+          "scale": [
+            0.29793510324483774,
+            0.27467811158798283
+          ],
+          "correction": "register",
+          "file": "Face_base.png"
+        },
+        {
+          "slot": "Face",
+          "bone": "Head",
+          "order": 33,
+          "variant": "blink",
+          "source": "head",
+          "region": [
+            630,
+            0,
+            1263,
+            578
+          ],
+          "mask": null,
+          "rect": [
+            231,
+            40,
+            101,
+            128
+          ],
+          "scale": [
+            0.29793510324483774,
+            0.27467811158798283
+          ],
+          "correction": "register",
+          "file": "Face_blink.png"
+        }
+      ]
+    },
+    {
+      "name": "Hair",
+      "bone": "Head",
+      "side": "Center",
+      "equipment": "hair",
+      "order": 34,
+      "left": 193,
+      "top": 6,
+      "width": 155,
+      "height": 143,
+      "jointPx": [
+        277,
+        142
+      ],
+      "pivotPx": [
+        84,
+        7
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        -6.5,
+        64.5
+      ],
+      "fallback": "base",
+      "variants": [
+        {
+          "slot": "Hair",
+          "bone": "Head",
+          "order": 34,
+          "variant": "base",
+          "source": "head",
+          "region": [
+            0,
+            590,
+            690,
+            1246
+          ],
+          "mask": null,
+          "rect": [
+            195,
+            8,
+            151,
+            139
+          ],
+          "scale": [
+            0.24552845528455283,
+            0.24645390070921985
+          ],
+          "correction": "register",
+          "file": "Hair_base.png"
+        }
+      ]
+    },
+    {
+      "name": "HairBack",
+      "bone": "Head",
+      "side": "Center",
+      "equipment": "hair",
+      "order": 30,
+      "left": 215,
+      "top": 61,
+      "width": 65,
+      "height": 84,
+      "jointPx": [
+        277,
+        142
+      ],
+      "pivotPx": [
+        62,
+        3
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        -29.5,
+        39.0
+      ],
+      "fallback": "base",
+      "variants": [
+        {
+          "slot": "HairBack",
+          "bone": "Head",
+          "order": 30,
+          "variant": "base",
+          "source": "head",
+          "region": [
+            164,
+            773,
+            382,
+            1070
+          ],
+          "mask": [
+            [
+              175,
+              815
+            ],
+            [
+              266,
+              773
+            ],
+            [
+              348,
+              776
+            ],
+            [
+              381,
+              821
+            ],
+            [
+              358,
+              940
+            ],
+            [
+              309,
+              1049
+            ],
+            [
+              237,
+              1069
+            ],
+            [
+              194,
+              1018
+            ],
+            [
+              164,
+              935
+            ]
+          ],
+          "rect": [
+            217,
+            63,
+            56,
+            66
+          ],
+          "scale": [
+            0.25688073394495414,
+            0.2426470588235294
+          ],
+          "correction": "register",
+          "file": "HairBack_base.png"
+        }
+      ]
+    },
+    {
+      "name": "Goggles",
+      "bone": "Head",
+      "side": "Center",
+      "equipment": "goggles",
+      "order": 35,
+      "left": 217,
+      "top": 33,
+      "width": 131,
+      "height": 112,
+      "jointPx": [
+        277,
+        142
+      ],
+      "pivotPx": [
+        60,
+        3
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        5.5,
+        53.0
+      ],
+      "fallback": "base",
+      "variants": [
+        {
+          "slot": "Goggles",
+          "bone": "Head",
+          "order": 35,
+          "variant": "base",
+          "source": "head",
+          "region": [
+            690,
+            590,
+            1263,
+            1246
+          ],
+          "mask": null,
+          "rect": [
+            219,
+            35,
+            127,
+            79
+          ],
+          "scale": [
+            0.2651356993736952,
+            0.25732899022801303
+          ],
+          "correction": "register",
+          "file": "Goggles_base.png"
+        },
+        {
+          "slot": "Goggles",
+          "bone": "Head",
+          "order": 35,
+          "variant": "bald",
+          "source": "head",
+          "region": [
+            690,
+            590,
+            1263,
+            1246
+          ],
+          "mask": null,
+          "rect": [
+            229,
+            40,
+            108,
+            70
+          ],
+          "scale": [
+            0.2254697286012526,
+            0.2280130293159609
+          ],
+          "correction": "register",
+          "file": "Goggles_bald.png"
+        }
+      ]
+    },
+    {
+      "name": "Portrait",
+      "bone": "Head",
+      "side": "Center",
+      "equipment": "comparison only",
+      "order": 36,
+      "left": 194,
+      "top": 6,
+      "width": 164,
+      "height": 143,
+      "jointPx": [
+        277,
+        142
+      ],
+      "pivotPx": [
+        83,
+        7
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        -1.0,
+        64.5
+      ],
+      "fallback": "base",
+      "variants": [
+        {
+          "slot": "Portrait",
+          "bone": "Head",
+          "order": 36,
+          "variant": "base",
+          "source": "hero",
+          "region": [
+            367,
+            0,
+            751,
+            306
+          ],
+          "mask": [
+            [
+              367,
+              0
+            ],
+            [
+              750,
+              0
+            ],
+            [
+              728,
+              281
+            ],
+            [
+              667,
+              292
+            ],
+            [
+              603,
+              305
+            ],
+            [
+              565,
+              299
+            ],
+            [
+              528,
+              282
+            ],
+            [
+              490,
+              263
+            ],
+            [
+              382,
+              263
+            ]
+          ],
+          "rect": [
+            196,
+            8,
+            160,
+            139
+          ],
+          "scale": [
+            0.4968944099378882,
+            0.4809688581314879
+          ],
+          "correction": "register",
+          "file": "Portrait_base.png"
+        }
+      ]
+    },
+    {
+      "name": "Scarf",
+      "bone": "Neck",
+      "side": "Center",
+      "equipment": "scarf",
+      "order": 32,
+      "left": 209,
+      "top": 135,
+      "width": 129,
+      "height": 92,
+      "jointPx": [
+        277,
+        168
+      ],
+      "pivotPx": [
+        68,
+        59
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        -3.5,
+        -13.0
+      ],
+      "fallback": "base",
+      "variants": [
+        {
+          "slot": "Scarf",
+          "bone": "Neck",
+          "order": 32,
+          "variant": "base",
+          "source": "core",
+          "region": [
+            1198,
+            280,
+            1360,
+            447
+          ],
+          "mask": null,
+          "rect": [
+            211,
+            137,
+            125,
+            88
+          ],
+          "scale": [
+            0.8064516129032258,
+            0.546583850931677
+          ],
+          "correction": "register",
+          "file": "Scarf_base.png"
+        }
+      ]
+    },
+    {
+      "name": "NeckSkin",
+      "bone": "Neck",
+      "side": "Center",
+      "equipment": "both kits",
+      "order": 15,
+      "left": 233,
+      "top": 131,
+      "width": 76,
+      "height": 54,
+      "jointPx": [
+        277,
+        168
+      ],
+      "pivotPx": [
+        44,
+        17
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        -6.0,
+        10.0
+      ],
+      "fallback": "base",
+      "variants": [
+        {
+          "slot": "NeckSkin",
+          "bone": "Neck",
+          "order": 15,
+          "variant": "base",
+          "source": "anatomy",
+          "region": [
+            462,
+            267,
+            610,
+            365
+          ],
+          "mask": [
+            [
+              505,
+              267
+            ],
+            [
+              568,
+              273
+            ],
+            [
+              582,
+              306
+            ],
+            [
+              609,
+              334
+            ],
+            [
+              605,
+              359
+            ],
+            [
+              546,
+              364
+            ],
+            [
+              462,
+              327
+            ],
+            [
+              497,
+              307
+            ]
+          ],
+          "rect": [
+            235,
+            133,
+            72,
+            50
+          ],
+          "scale": [
+            0.5,
+            0.5102040816326531
+          ],
+          "correction": "register",
+          "file": "NeckSkin_base.png"
+        }
+      ]
+    },
+    {
+      "name": "Shirt",
+      "bone": "Spine",
+      "side": "Center",
+      "equipment": "both kits",
+      "order": 17,
+      "left": 209,
+      "top": 156,
+      "width": 125,
+      "height": 181,
+      "jointPx": [
+        273,
+        322
+      ],
+      "pivotPx": [
+        64,
+        15
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        -1.5,
+        75.5
+      ],
+      "fallback": "base",
+      "variants": [
+        {
+          "slot": "Shirt",
+          "bone": "Spine",
+          "order": 17,
+          "variant": "base",
+          "source": "anatomy",
+          "region": [
+            434,
+            319,
+            664,
+            670
+          ],
+          "mask": [
+            [
+              478,
+              319
+            ],
+            [
+              509,
+              321
+            ],
+            [
+              576,
+              342
+            ],
+            [
+              599,
+              336
+            ],
+            [
+              629,
+              329
+            ],
+            [
+              648,
+              347
+            ],
+            [
+              663,
+              402
+            ],
+            [
+              652,
+              464
+            ],
+            [
+              633,
+              496
+            ],
+            [
+              642,
+              620
+            ],
+            [
+              650,
+              660
+            ],
+            [
+              466,
+              669
+            ],
+            [
+              457,
+              634
+            ],
+            [
+              474,
+              527
+            ],
+            [
+              453,
+              476
+            ],
+            [
+              454,
+              404
+            ],
+            [
+              434,
+              359
+            ]
+          ],
+          "rect": [
+            211,
+            158,
+            121,
+            177
+          ],
+          "scale": [
+            0.5260869565217391,
+            0.5042735042735043
+          ],
+          "correction": "register",
+          "file": "Shirt_base.png"
+        }
+      ]
+    },
+    {
+      "name": "Jacket",
+      "bone": "Spine",
+      "side": "Center",
+      "equipment": "jacket",
+      "order": 18,
+      "left": 210,
+      "top": 158,
+      "width": 134,
+      "height": 180,
+      "jointPx": [
+        273,
+        322
+      ],
+      "pivotPx": [
+        63,
+        16
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        4.0,
+        74.0
+      ],
+      "fallback": "base",
+      "variants": [
+        {
+          "slot": "Jacket",
+          "bone": "Spine",
+          "order": 18,
+          "variant": "base",
+          "source": "core",
+          "region": [
+            484,
+            445,
+            701,
+            741
+          ],
+          "mask": [
+            [
+              547,
+              445
+            ],
+            [
+              687,
+              446
+            ],
+            [
+              700,
+              730
+            ],
+            [
+              484,
+              740
+            ],
+            [
+              513,
+              632
+            ],
+            [
+              548,
+              586
+            ],
+            [
+              554,
+              533
+            ],
+            [
+              531,
+              491
+            ]
+          ],
+          "rect": [
+            212,
+            160,
+            130,
+            176
+          ],
+          "scale": [
+            0.7103825136612022,
+            0.6027397260273972
+          ],
+          "correction": "register",
+          "file": "Jacket_base.png"
+        }
+      ]
+    },
+    {
+      "name": "Belt",
+      "bone": "Pelvis",
+      "side": "Center",
+      "equipment": "both kits",
+      "order": 16,
+      "left": 193,
+      "top": 318,
+      "width": 159,
+      "height": 96,
+      "jointPx": [
+        271,
+        365
+      ],
+      "pivotPx": [
+        78,
+        49
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        1.5,
+        -1.0
+      ],
+      "fallback": "base",
+      "variants": [
+        {
+          "slot": "Belt",
+          "bone": "Pelvis",
+          "order": 16,
+          "variant": "base",
+          "source": "hero",
+          "region": [
+            392,
+            635,
+            700,
+            824
+          ],
+          "mask": [
+            [
+              392,
+              661
+            ],
+            [
+              442,
+              650
+            ],
+            [
+              489,
+              651
+            ],
+            [
+              593,
+              641
+            ],
+            [
+              669,
+              635
+            ],
+            [
+              696,
+              650
+            ],
+            [
+              699,
+              772
+            ],
+            [
+              674,
+              807
+            ],
+            [
+              540,
+              823
+            ],
+            [
+              488,
+              812
+            ],
+            [
+              466,
+              788
+            ],
+            [
+              398,
+              805
+            ]
+          ],
+          "rect": [
+            195,
+            320,
+            155,
+            92
+          ],
+          "scale": [
+            0.5183946488294314,
+            0.48677248677248675
+          ],
+          "correction": "register",
+          "file": "Belt_base.png"
+        }
+      ]
+    },
+    {
+      "name": "ThighNear",
+      "bone": "ThighNear",
+      "side": "Near",
+      "equipment": "both kits",
+      "order": 12,
+      "left": 181,
+      "top": 367,
+      "width": 103,
+      "height": 143,
+      "jointPx": [
+        244,
+        381
+      ],
+      "pivotPx": [
+        63,
+        129
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        -11.5,
+        -57.5
+      ],
+      "fallback": "base",
+      "variants": [
+        {
+          "slot": "ThighNear",
+          "bone": "ThighNear",
+          "order": 12,
+          "variant": "base",
+          "source": "hero",
+          "region": [
+            367,
+            744,
+            564,
+            1015
+          ],
+          "mask": [
+            [
+              423,
+              744
+            ],
+            [
+              551,
+              744
+            ],
+            [
+              563,
+              819
+            ],
+            [
+              525,
+              956
+            ],
+            [
+              505,
+              994
+            ],
+            [
+              470,
+              1010
+            ],
+            [
+              414,
+              1014
+            ],
+            [
+              380,
+              999
+            ],
+            [
+              367,
+              978
+            ],
+            [
+              369,
+              944
+            ]
+          ],
+          "rect": [
+            183,
+            369,
+            99,
+            139
+          ],
+          "scale": [
+            0.5051020408163265,
+            0.5129151291512916
+          ],
+          "correction": "round knee cap about registered joint",
+          "file": "ThighNear_base.png"
+        }
+      ]
+    },
+    {
+      "name": "ShinNear",
+      "bone": "ShinNear",
+      "side": "Near",
+      "equipment": "both kits",
+      "order": 13,
+      "left": 165,
+      "top": 471,
+      "width": 85,
+      "height": 130,
+      "jointPx": [
+        211,
+        497
+      ],
+      "pivotPx": [
+        46,
+        104
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        -3.5,
+        -39.0
+      ],
+      "fallback": "base",
+      "variants": [
+        {
+          "slot": "ShinNear",
+          "bone": "ShinNear",
+          "order": 13,
+          "variant": "base",
+          "source": "hero",
+          "region": [
+            331,
+            946,
+            515,
+            1195
+          ],
+          "mask": [
+            [
+              377,
+              961
+            ],
+            [
+              411,
+              949
+            ],
+            [
+              451,
+              946
+            ],
+            [
+              493,
+              953
+            ],
+            [
+              514,
+              969
+            ],
+            [
+              484,
+              1051
+            ],
+            [
+              490,
+              1098
+            ],
+            [
+              477,
+              1187
+            ],
+            [
+              347,
+              1194
+            ],
+            [
+              331,
+              1155
+            ],
+            [
+              349,
+              1084
+            ]
+          ],
+          "rect": [
+            167,
+            473,
+            91,
+            126
+          ],
+          "scale": [
+            0.5027624309392266,
+            0.5060240963855421
+          ],
+          "correction": "round knee cap about registered joint",
+          "file": "ShinNear_base.png"
+        }
+      ]
+    },
+    {
+      "name": "ThighFar",
+      "bone": "ThighFar",
+      "side": "Far",
+      "equipment": "both kits",
+      "order": 3,
+      "left": 272,
+      "top": 371,
+      "width": 87,
+      "height": 139,
+      "jointPx": [
+        302,
+        382
+      ],
+      "pivotPx": [
+        30,
+        128
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        13.5,
+        -58.5
+      ],
+      "fallback": "base",
+      "variants": [
+        {
+          "slot": "ThighFar",
+          "bone": "ThighFar",
+          "order": 3,
+          "variant": "base",
+          "source": "hero",
+          "region": [
+            552,
+            752,
+            722,
+            1008
+          ],
+          "mask": [
+            [
+              552,
+              760
+            ],
+            [
+              687,
+              752
+            ],
+            [
+              718,
+              866
+            ],
+            [
+              721,
+              932
+            ],
+            [
+              704,
+              982
+            ],
+            [
+              680,
+              1005
+            ],
+            [
+              616,
+              1007
+            ],
+            [
+              566,
+              984
+            ],
+            [
+              554,
+              935
+            ]
+          ],
+          "rect": [
+            274,
+            373,
+            83,
+            135
+          ],
+          "scale": [
+            0.5424836601307189,
+            0.52734375
+          ],
+          "correction": "round knee cap about registered joint",
+          "file": "ThighFar_base.png"
+        }
+      ]
+    },
+    {
+      "name": "ShinFar",
+      "bone": "ShinFar",
+      "side": "Far",
+      "equipment": "both kits",
+      "order": 4,
+      "left": 274,
+      "top": 474,
+      "width": 85,
+      "height": 121,
+      "jointPx": [
+        311,
+        501
+      ],
+      "pivotPx": [
+        37,
+        94
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        5.5,
+        -33.5
+      ],
+      "fallback": "base",
+      "variants": [
+        {
+          "slot": "ShinFar",
+          "bone": "ShinFar",
+          "order": 4,
+          "variant": "base",
+          "source": "hero",
+          "region": [
+            550,
+            940,
+            723,
+            1185
+          ],
+          "mask": [
+            [
+              569,
+              950
+            ],
+            [
+              599,
+              940
+            ],
+            [
+              661,
+              940
+            ],
+            [
+              705,
+              951
+            ],
+            [
+              722,
+              972
+            ],
+            [
+              690,
+              1089
+            ],
+            [
+              709,
+              1119
+            ],
+            [
+              695,
+              1181
+            ],
+            [
+              563,
+              1184
+            ],
+            [
+              550,
+              1161
+            ],
+            [
+              568,
+              1099
+            ]
+          ],
+          "rect": [
+            276,
+            473,
+            84,
+            120
+          ],
+          "scale": [
+            0.5185185185185185,
+            0.4897959183673469
+          ],
+          "correction": "round knee cap about registered joint",
+          "file": "ShinFar_base.png"
+        }
+      ]
+    },
+    {
+      "name": "UpperArmFar",
+      "bone": "UpperArmFar",
+      "side": "Far",
+      "equipment": "undershirt",
+      "order": 6,
+      "left": 308,
+      "top": 177,
+      "width": 53,
+      "height": 109,
+      "jointPx": [
+        324,
+        193
+      ],
+      "pivotPx": [
+        16,
+        93
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        10.5,
+        -38.5
+      ],
+      "fallback": "base",
+      "variants": [
+        {
+          "slot": "UpperArmFar",
+          "bone": "UpperArmFar",
+          "order": 6,
+          "variant": "base",
+          "source": "arms",
+          "region": [
+            80,
+            510,
+            460,
+            1008
+          ],
+          "mask": null,
+          "rect": [
+            310,
+            179,
+            49,
+            105
+          ],
+          "scale": [
+            0.32450331125827814,
+            0.2876712328767123
+          ],
+          "correction": "register",
+          "file": "UpperArmFar_base.png"
+        }
+      ]
+    },
+    {
+      "name": "ForearmFar",
+      "bone": "ForearmFar",
+      "side": "Far",
+      "equipment": "both kits",
+      "order": 7,
+      "left": 325,
+      "top": 256,
+      "width": 60,
+      "height": 106,
+      "jointPx": [
+        342,
+        273
+      ],
+      "pivotPx": [
+        17,
+        89
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        13.0,
+        -36.0
+      ],
+      "fallback": "base",
+      "variants": [
+        {
+          "slot": "ForearmFar",
+          "bone": "ForearmFar",
+          "order": 7,
+          "variant": "base",
+          "source": "arms",
+          "region": [
+            584,
+            510,
+            910,
+            990
+          ],
+          "mask": null,
+          "rect": [
+            327,
+            258,
+            56,
+            102
+          ],
+          "scale": [
+            0.3010752688172043,
+            0.31384615384615383
+          ],
+          "correction": "register",
+          "file": "ForearmFar_base.png"
+        }
+      ]
+    },
+    {
+      "name": "SleeveFar",
+      "bone": "UpperArmFar",
+      "side": "Far",
+      "equipment": "jacket",
+      "order": 8,
+      "left": 306,
+      "top": 173,
+      "width": 56,
+      "height": 125,
+      "jointPx": [
+        324,
+        193
+      ],
+      "pivotPx": [
+        18,
+        105
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        10.0,
+        -42.5
+      ],
+      "fallback": "base",
+      "variants": [
+        {
+          "slot": "SleeveFar",
+          "bone": "UpperArmFar",
+          "order": 8,
+          "variant": "base",
+          "source": "hero",
+          "region": [
+            656,
+            407,
+            746,
+            606
+          ],
+          "mask": [
+            [
+              670,
+              407
+            ],
+            [
+              703,
+              411
+            ],
+            [
+              720,
+              449
+            ],
+            [
+              727,
+              504
+            ],
+            [
+              745,
+              552
+            ],
+            [
+              734,
+              580
+            ],
+            [
+              695,
+              605
+            ],
+            [
+              676,
+              581
+            ],
+            [
+              681,
+              546
+            ],
+            [
+              656,
+              502
+            ]
+          ],
+          "rect": [
+            308,
+            175,
+            52,
+            121
+          ],
+          "scale": [
+            0.5909090909090909,
+            0.6080402010050251
+          ],
+          "correction": "register",
+          "file": "SleeveFar_base.png"
+        }
+      ]
+    },
+    {
+      "name": "HandFar",
+      "bone": "HandFar",
+      "side": "Far",
+      "equipment": "both kits",
+      "order": 9,
+      "left": 344,
+      "top": 334,
+      "width": 54,
+      "height": 80,
+      "jointPx": [
+        369,
+        349
+      ],
+      "pivotPx": [
+        25,
+        65
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        2.0,
+        -25.0
+      ],
+      "fallback": "base",
+      "variants": [
+        {
+          "slot": "HandFar",
+          "bone": "HandFar",
+          "order": 9,
+          "variant": "base",
+          "source": "hero",
+          "region": [
+            710,
+            665,
+            810,
+            877
+          ],
+          "mask": [
+            [
+              714,
+              685
+            ],
+            [
+              750,
+              665
+            ],
+            [
+              783,
+              675
+            ],
+            [
+              809,
+              816
+            ],
+            [
+              793,
+              876
+            ],
+            [
+              714,
+              875
+            ],
+            [
+              710,
+              806
+            ],
+            [
+              720,
+              780
+            ]
+          ],
+          "rect": [
+            346,
+            336,
+            48,
+            76
+          ],
+          "scale": [
+            0.5217391304347826,
+            0.36538461538461536
+          ],
+          "correction": "register",
+          "file": "HandFar_base.png"
+        },
+        {
+          "slot": "HandFar",
+          "bone": "HandFar",
+          "order": 9,
+          "variant": "grip",
+          "source": "gloves",
+          "region": [
+            1452,
+            634,
+            1521,
+            706
+          ],
+          "mask": [
+            [
+              1452,
+              673
+            ],
+            [
+              1458,
+              654
+            ],
+            [
+              1476,
+              637
+            ],
+            [
+              1487,
+              634
+            ],
+            [
+              1508,
+              639
+            ],
+            [
+              1517,
+              652
+            ],
+            [
+              1520,
+              672
+            ],
+            [
+              1516,
+              684
+            ],
+            [
+              1506,
+              692
+            ],
+            [
+              1496,
+              701
+            ],
+            [
+              1484,
+              705
+            ],
+            [
+              1466,
+              699
+            ]
+          ],
+          "rect": [
+            350,
+            341,
+            46,
+            50
+          ],
+          "scale": [
+            0.6666666666666666,
+            0.6944444444444444
+          ],
+          "correction": "register",
+          "file": "HandFar_grip.png"
+        }
+      ]
+    },
+    {
+      "name": "FootFar",
+      "bone": "FootFar",
+      "side": "Far",
+      "equipment": "boots or bare",
+      "order": 2,
+      "left": 283,
+      "top": 630,
+      "width": 89,
+      "height": 77,
+      "jointPx": [
+        313,
+        650
+      ],
+      "pivotPx": [
+        30,
+        57
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        14.5,
+        -18.5
+      ],
+      "fallback": "matching standing foot",
+      "variants": [
+        {
+          "slot": "FootFar",
+          "bone": "FootFar",
+          "order": 2,
+          "variant": "boot",
+          "source": "legs",
+          "region": [
+            1100,
+            773,
+            1460,
+            1005
+          ],
+          "mask": null,
+          "rect": [
+            285,
+            633,
+            84,
+            72
+          ],
+          "scale": [
+            0.3605150214592275,
+            0.4022346368715084
+          ],
+          "correction": "register",
+          "file": "FootFar_boot.png"
+        },
+        {
+          "slot": "FootFar",
+          "bone": "FootFar",
+          "order": 2,
+          "variant": "bootLift",
+          "source": "legs",
+          "region": [
+            1100,
+            773,
+            1460,
+            1005
+          ],
+          "mask": null,
+          "rect": [
+            285,
+            633,
+            84,
+            72
+          ],
+          "scale": [
+            0.3605150214592275,
+            0.4022346368715084
+          ],
+          "correction": "toe flex about ball; heel fixed",
+          "file": "FootFar_bootLift.png"
+        },
+        {
+          "slot": "FootFar",
+          "bone": "FootFar",
+          "order": 2,
+          "variant": "bare",
+          "source": "legs",
+          "region": [
+            765,
+            786,
+            1064,
+            1000
+          ],
+          "mask": null,
+          "rect": [
+            290,
+            638,
+            80,
+            67
+          ],
+          "scale": [
+            0.45714285714285713,
+            0.42138364779874216
+          ],
+          "correction": "register",
+          "file": "FootFar_bare.png"
+        },
+        {
+          "slot": "FootFar",
+          "bone": "FootFar",
+          "order": 2,
+          "variant": "bareLift",
+          "source": "legs",
+          "region": [
+            765,
+            786,
+            1064,
+            1000
+          ],
+          "mask": null,
+          "rect": [
+            290,
+            638,
+            80,
+            67
+          ],
+          "scale": [
+            0.45714285714285713,
+            0.42138364779874216
+          ],
+          "correction": "toe flex about ball; heel fixed",
+          "file": "FootFar_bareLift.png"
+        }
+      ]
+    },
+    {
+      "name": "AnkleFar",
+      "bone": "ShinFar",
+      "side": "Far",
+      "equipment": "unshod",
+      "order": 1,
+      "left": 292,
+      "top": 499,
+      "width": 45,
+      "height": 170,
+      "jointPx": [
+        311,
+        501
+      ],
+      "pivotPx": [
+        19,
+        168
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        3.5,
+        -83.0
+      ],
+      "fallback": "base",
+      "variants": [
+        {
+          "slot": "AnkleFar",
+          "bone": "ShinFar",
+          "order": 1,
+          "variant": "base",
+          "source": "legs",
+          "region": [
+            463,
+            510,
+            659,
+            1005
+          ],
+          "mask": null,
+          "rect": [
+            294,
+            568,
+            41,
+            99
+          ],
+          "scale": [
+            0.3360655737704918,
+            0.3009118541033435
+          ],
+          "correction": "register",
+          "file": "AnkleFar_base.png"
+        }
+      ]
+    },
+    {
+      "name": "BootShaftFar",
+      "bone": "ShinFar",
+      "side": "Far",
+      "equipment": "boots",
+      "order": 0,
+      "left": 288,
+      "top": 499,
+      "width": 50,
+      "height": 162,
+      "jointPx": [
+        311,
+        501
+      ],
+      "pivotPx": [
+        23,
+        160
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        2.0,
+        -79.0
+      ],
+      "fallback": "base",
+      "variants": [
+        {
+          "slot": "BootShaftFar",
+          "bone": "ShinFar",
+          "order": 0,
+          "variant": "base",
+          "source": "legs",
+          "region": [
+            1144,
+            633,
+            1336,
+            806
+          ],
+          "mask": null,
+          "rect": [
+            290,
+            574,
+            46,
+            85
+          ],
+          "scale": [
+            0.2754491017964072,
+            0.5059523809523809
+          ],
+          "correction": "register",
+          "file": "BootShaftFar_base.png"
+        }
+      ]
+    },
+    {
+      "name": "UpperArmNear",
+      "bone": "UpperArmNear",
+      "side": "Near",
+      "equipment": "undershirt",
+      "order": 23,
+      "left": 176,
+      "top": 173,
+      "width": 58,
+      "height": 118,
+      "jointPx": [
+        214,
+        190
+      ],
+      "pivotPx": [
+        38,
+        101
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        -9.0,
+        -42.0
+      ],
+      "fallback": "base",
+      "variants": [
+        {
+          "slot": "UpperArmNear",
+          "bone": "UpperArmNear",
+          "order": 23,
+          "variant": "base",
+          "source": "arms",
+          "region": [
+            80,
+            0,
+            460,
+            498
+          ],
+          "mask": null,
+          "rect": [
+            178,
+            175,
+            54,
+            114
+          ],
+          "scale": [
+            0.22784810126582278,
+            0.3007915567282322
+          ],
+          "correction": "register",
+          "file": "UpperArmNear_base.png"
+        }
+      ]
+    },
+    {
+      "name": "ForearmNear",
+      "bone": "ForearmNear",
+      "side": "Near",
+      "equipment": "both kits",
+      "order": 24,
+      "left": 149,
+      "top": 260,
+      "width": 64,
+      "height": 109,
+      "jointPx": [
+        190,
+        276
+      ],
+      "pivotPx": [
+        41,
+        93
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        -9.0,
+        -38.5
+      ],
+      "fallback": "base",
+      "variants": [
+        {
+          "slot": "ForearmNear",
+          "bone": "ForearmNear",
+          "order": 24,
+          "variant": "base",
+          "source": "anatomy",
+          "region": [
+            305,
+            535,
+            424,
+            740
+          ],
+          "mask": [
+            [
+              354,
+              538
+            ],
+            [
+              416,
+              535
+            ],
+            [
+              423,
+              565
+            ],
+            [
+              377,
+              716
+            ],
+            [
+              361,
+              739
+            ],
+            [
+              305,
+              738
+            ],
+            [
+              306,
+              701
+            ]
+          ],
+          "rect": [
+            151,
+            262,
+            60,
+            105
+          ],
+          "scale": [
+            0.5454545454545454,
+            0.5121951219512195
+          ],
+          "correction": "register",
+          "file": "ForearmNear_base.png"
+        }
+      ]
+    },
+    {
+      "name": "SleeveNear",
+      "bone": "UpperArmNear",
+      "side": "Near",
+      "equipment": "jacket",
+      "order": 25,
+      "left": 157,
+      "top": 173,
+      "width": 84,
+      "height": 126,
+      "jointPx": [
+        214,
+        190
+      ],
+      "pivotPx": [
+        57,
+        109
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        -15.0,
+        -46.0
+      ],
+      "fallback": "base",
+      "variants": [
+        {
+          "slot": "SleeveNear",
+          "bone": "UpperArmNear",
+          "order": 25,
+          "variant": "base",
+          "source": "hero",
+          "region": [
+            318,
+            359,
+            474,
+            593
+          ],
+          "mask": [
+            [
+              353,
+              439
+            ],
+            [
+              391,
+              387
+            ],
+            [
+              409,
+              364
+            ],
+            [
+              450,
+              359
+            ],
+            [
+              473,
+              400
+            ],
+            [
+              469,
+              467
+            ],
+            [
+              430,
+              551
+            ],
+            [
+              410,
+              581
+            ],
+            [
+              343,
+              592
+            ],
+            [
+              318,
+              563
+            ],
+            [
+              322,
+              524
+            ]
+          ],
+          "rect": [
+            159,
+            175,
+            80,
+            122
+          ],
+          "scale": [
+            0.5161290322580645,
+            0.5213675213675214
+          ],
+          "correction": "register",
+          "file": "SleeveNear_base.png"
+        }
+      ]
+    },
+    {
+      "name": "HandNear",
+      "bone": "HandNear",
+      "side": "Near",
+      "equipment": "both kits",
+      "order": 28,
+      "left": 141,
+      "top": 334,
+      "width": 61,
+      "height": 85,
+      "jointPx": [
+        168,
+        351
+      ],
+      "pivotPx": [
+        27,
+        68
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        3.5,
+        -25.5
+      ],
+      "fallback": "base",
+      "variants": [
+        {
+          "slot": "HandNear",
+          "bone": "HandNear",
+          "order": 28,
+          "variant": "base",
+          "source": "hero",
+          "region": [
+            281,
+            662,
+            402,
+            876
+          ],
+          "mask": [
+            [
+              303,
+              677
+            ],
+            [
+              340,
+              662
+            ],
+            [
+              383,
+              675
+            ],
+            [
+              386,
+              699
+            ],
+            [
+              400,
+              806
+            ],
+            [
+              401,
+              872
+            ],
+            [
+              290,
+              875
+            ],
+            [
+              281,
+              813
+            ],
+            [
+              290,
+              721
+            ]
+          ],
+          "rect": [
+            143,
+            336,
+            57,
+            81
+          ],
+          "scale": [
+            0.48717948717948717,
+            0.38207547169811323
+          ],
+          "correction": "register",
+          "file": "HandNear_base.png"
+        },
+        {
+          "slot": "HandNear",
+          "bone": "HandNear",
+          "order": 28,
+          "variant": "grip",
+          "source": "gloves",
+          "region": [
+            1362,
+            633,
+            1430,
+            702
+          ],
+          "mask": [
+            [
+              1362,
+              672
+            ],
+            [
+              1368,
+              655
+            ],
+            [
+              1383,
+              636
+            ],
+            [
+              1396,
+              633
+            ],
+            [
+              1414,
+              641
+            ],
+            [
+              1423,
+              650
+            ],
+            [
+              1429,
+              670
+            ],
+            [
+              1427,
+              685
+            ],
+            [
+              1418,
+              693
+            ],
+            [
+              1406,
+              700
+            ],
+            [
+              1386,
+              701
+            ],
+            [
+              1371,
+              692
+            ]
+          ],
+          "rect": [
+            145,
+            341,
+            49,
+            54
+          ],
+          "scale": [
+            0.7205882352941176,
+            0.782608695652174
+          ],
+          "correction": "register",
+          "file": "HandNear_grip.png"
+        }
+      ]
+    },
+    {
+      "name": "FootNear",
+      "bone": "FootNear",
+      "side": "Near",
+      "equipment": "boots or bare",
+      "order": 11,
+      "left": 168,
+      "top": 635,
+      "width": 84,
+      "height": 72,
+      "jointPx": [
+        200,
+        655
+      ],
+      "pivotPx": [
+        32,
+        52
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        10.0,
+        -16.0
+      ],
+      "fallback": "matching standing foot",
+      "variants": [
+        {
+          "slot": "FootNear",
+          "bone": "FootNear",
+          "order": 11,
+          "variant": "boot",
+          "source": "legs",
+          "region": [
+            1100,
+            256,
+            1460,
+            495
+          ],
+          "mask": null,
+          "rect": [
+            170,
+            639,
+            80,
+            66
+          ],
+          "scale": [
+            0.2867383512544803,
+            0.2920353982300885
+          ],
+          "correction": "register",
+          "file": "FootNear_boot.png"
+        },
+        {
+          "slot": "FootNear",
+          "bone": "FootNear",
+          "order": 11,
+          "variant": "bootLift",
+          "source": "legs",
+          "region": [
+            1100,
+            256,
+            1460,
+            495
+          ],
+          "mask": null,
+          "rect": [
+            170,
+            639,
+            80,
+            66
+          ],
+          "scale": [
+            0.2867383512544803,
+            0.2920353982300885
+          ],
+          "correction": "toe flex about ball; heel fixed",
+          "file": "FootNear_bootLift.png"
+        },
+        {
+          "slot": "FootNear",
+          "bone": "FootNear",
+          "order": 11,
+          "variant": "bare",
+          "source": "legs",
+          "region": [
+            765,
+            290,
+            1064,
+            490
+          ],
+          "mask": null,
+          "rect": [
+            173,
+            644,
+            77,
+            61
+          ],
+          "scale": [
+            0.33047210300429186,
+            0.32620320855614976
+          ],
+          "correction": "register",
+          "file": "FootNear_bare.png"
+        },
+        {
+          "slot": "FootNear",
+          "bone": "FootNear",
+          "order": 11,
+          "variant": "bareLift",
+          "source": "legs",
+          "region": [
+            765,
+            290,
+            1064,
+            490
+          ],
+          "mask": null,
+          "rect": [
+            173,
+            644,
+            77,
+            61
+          ],
+          "scale": [
+            0.33047210300429186,
+            0.32620320855614976
+          ],
+          "correction": "toe flex about ball; heel fixed",
+          "file": "FootNear_bareLift.png"
+        }
+      ]
+    },
+    {
+      "name": "AnkleNear",
+      "bone": "ShinNear",
+      "side": "Near",
+      "equipment": "unshod",
+      "order": 10,
+      "left": 175,
+      "top": 495,
+      "width": 50,
+      "height": 178,
+      "jointPx": [
+        211,
+        497
+      ],
+      "pivotPx": [
+        36,
+        176
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        -11.0,
+        -87.0
+      ],
+      "fallback": "base",
+      "variants": [
+        {
+          "slot": "AnkleNear",
+          "bone": "ShinNear",
+          "order": 10,
+          "variant": "base",
+          "source": "legs",
+          "region": [
+            463,
+            0,
+            659,
+            495
+          ],
+          "mask": null,
+          "rect": [
+            177,
+            572,
+            46,
+            99
+          ],
+          "scale": [
+            0.2787878787878788,
+            0.2742382271468144
+          ],
+          "correction": "register",
+          "file": "AnkleNear_base.png"
+        }
+      ]
+    },
+    {
+      "name": "BootShaftNear",
+      "bone": "ShinNear",
+      "side": "Near",
+      "equipment": "boots",
+      "order": 5,
+      "left": 173,
+      "top": 495,
+      "width": 57,
+      "height": 171,
+      "jointPx": [
+        211,
+        497
+      ],
+      "pivotPx": [
+        38,
+        169
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        -9.5,
+        -83.5
+      ],
+      "fallback": "base",
+      "variants": [
+        {
+          "slot": "BootShaftNear",
+          "bone": "ShinNear",
+          "order": 5,
+          "variant": "base",
+          "source": "legs",
+          "region": [
+            1134,
+            120,
+            1350,
+            310
+          ],
+          "mask": null,
+          "rect": [
+            175,
+            579,
+            53,
+            85
+          ],
+          "scale": [
+            0.2774869109947644,
+            0.4521276595744681
+          ],
+          "correction": "register",
+          "file": "BootShaftNear_base.png"
+        }
+      ]
+    },
+    {
+      "name": "Spanner",
+      "bone": "HandNear",
+      "side": "Center",
+      "equipment": "selected tool in Work",
+      "order": 27,
+      "left": 151,
+      "top": 280,
+      "width": 42,
+      "height": 124,
+      "jointPx": [
+        168,
+        351
+      ],
+      "pivotPx": [
+        17,
+        53
+      ],
+      "importPivot": [
+        0.5,
+        0.5
+      ],
+      "viewOffsetPx": [
+        4.0,
+        9.0
+      ],
+      "fallback": "base",
+      "variants": [
+        {
+          "slot": "Spanner",
+          "bone": "HandNear",
+          "order": 27,
+          "variant": "base",
+          "source": "tools",
+          "region": [
+            1080,
+            848,
+            1138,
+            994
+          ],
+          "mask": null,
+          "rect": [
+            153,
+            282,
+            38,
+            120
+          ],
+          "scale": [
+            0.6909090909090909,
+            0.8823529411764706
+          ],
+          "correction": "register",
+          "file": "Spanner_base.png"
+        }
+      ]
+    }
+  ],
+  "gripNear": [
+    170,
+    371
+  ],
+  "soles": {
+    "Near": [
+      208,
+      705
+    ],
+    "Far": [
+      327,
+      705
+    ]
+  },
+  "sources": {
+    "core": {
+      "path": "ArtSource/Characters/Humanoid/Generated/SN_Humanoid_Core_V01.png",
+      "sha256": "fbd28ab552423d8b6f0b213485b447112e682f64c4337b11d056431930e05f9e"
+    },
+    "arms": {
+      "path": "ArtSource/Characters/Humanoid/Generated/SN_Humanoid_Arms_V01.png",
+      "sha256": "ea1090213e3659438ef0106d47d62f5f9863f2a3db8d3d5f85eaa944a37330b5"
+    },
+    "legs": {
+      "path": "ArtSource/Characters/Humanoid/Generated/SN_Humanoid_Legs_V01.png",
+      "sha256": "731db2ffe28a47820b908a86835a869d77f5f85164c0a4c68e92141aa83dc2d6"
+    },
+    "hero": {
+      "path": "ArtSource/References/Approved/Characters/SN_Hero_Base_V01.png",
+      "sha256": "7619f387ea6fd9ddabc9a6f3ba80d24ba613ad3f1d4ed30407fef25473b096e9"
+    },
+    "anatomy": {
+      "path": "ArtSource/References/Approved/Characters/SN_Humanoid_Anatomy_V01.png",
+      "sha256": "4ecfd2077aeff6b79ae6f9e66f0c4072334b62504ca63f438c8faecc99f35656"
+    },
+    "world": {
+      "path": "ArtSource/References/Approved/World/SN_Concept_Scene_01.png",
+      "sha256": "5264b53bef99111bcdf16dda4e94057f09c9e9bd32b386402d63ee2cdacf2bc1"
+    },
+    "head": {
+      "path": "ArtSource/Characters/Humanoid/Generated/V03/Head.png",
+      "sha256": "3a0f24b55e4c28eac91f36ea858adce1ef3692a673811bb61a3db99578e9df6f"
+    },
+    "gloves": {
+      "path": "ArtSource/Archive/Characters/SN_Concept_ArmsCatalog_02.png",
+      "sha256": "fcca2c2f65657ab6a7ad2c1f623c4cc3e4968a14810b84125a06ffb692142454"
+    },
+    "tools": {
+      "path": "ArtSource/Archive/Characters/SN_Concept_CharacterEquipment_01.png",
+      "sha256": "9daa763cacef110ccea7c65f52aba7e1ca0552aca3222d4dbbc91996d12b5935"
+    }
+  },
+  "slices": [
+    {
+      "name": "ReferenceV01",
+      "x": 4,
+      "y": 234,
+      "w": 543,
+      "h": 724
+    },
+    {
+      "name": "Shirt_base",
+      "x": 555,
+      "y": 777,
+      "w": 125,
+      "h": 181
+    },
+    {
+      "name": "Jacket_base",
+      "x": 688,
+      "y": 778,
+      "w": 134,
+      "h": 180
+    },
+    {
+      "name": "AnkleNear_base",
+      "x": 830,
+      "y": 780,
+      "w": 50,
+      "h": 178
+    },
+    {
+      "name": "BootShaftNear_base",
+      "x": 888,
+      "y": 787,
+      "w": 57,
+      "h": 171
+    },
+    {
+      "name": "AnkleFar_base",
+      "x": 953,
+      "y": 788,
+      "w": 45,
+      "h": 170
+    },
+    {
+      "name": "BootShaftFar_base",
+      "x": 1006,
+      "y": 796,
+      "w": 50,
+      "h": 162
+    },
+    {
+      "name": "Hair_base",
+      "x": 1064,
+      "y": 815,
+      "w": 155,
+      "h": 143
+    },
+    {
+      "name": "Portrait_base",
+      "x": 1227,
+      "y": 815,
+      "w": 164,
+      "h": 143
+    },
+    {
+      "name": "ThighNear_base",
+      "x": 1399,
+      "y": 815,
+      "w": 103,
+      "h": 143
+    },
+    {
+      "name": "ThighFar_base",
+      "x": 1510,
+      "y": 819,
+      "w": 87,
+      "h": 139
+    },
+    {
+      "name": "Face_base",
+      "x": 1605,
+      "y": 826,
+      "w": 105,
+      "h": 132
+    },
+    {
+      "name": "Face_blink",
+      "x": 1718,
+      "y": 826,
+      "w": 105,
+      "h": 132
+    },
+    {
+      "name": "ShinNear_base",
+      "x": 1831,
+      "y": 828,
+      "w": 85,
+      "h": 130
+    },
+    {
+      "name": "SleeveNear_base",
+      "x": 1924,
+      "y": 832,
+      "w": 84,
+      "h": 126
+    },
+    {
+      "name": "SleeveFar_base",
+      "x": 4,
+      "y": 101,
+      "w": 56,
+      "h": 125
+    },
+    {
+      "name": "Spanner_base",
+      "x": 68,
+      "y": 102,
+      "w": 42,
+      "h": 124
+    },
+    {
+      "name": "ShinFar_base",
+      "x": 118,
+      "y": 105,
+      "w": 85,
+      "h": 121
+    },
+    {
+      "name": "UpperArmNear_base",
+      "x": 211,
+      "y": 108,
+      "w": 58,
+      "h": 118
+    },
+    {
+      "name": "Goggles_bald",
+      "x": 277,
+      "y": 114,
+      "w": 131,
+      "h": 112
+    },
+    {
+      "name": "Goggles_base",
+      "x": 416,
+      "y": 114,
+      "w": 131,
+      "h": 112
+    },
+    {
+      "name": "ForearmNear_base",
+      "x": 555,
+      "y": 117,
+      "w": 64,
+      "h": 109
+    },
+    {
+      "name": "UpperArmFar_base",
+      "x": 627,
+      "y": 117,
+      "w": 53,
+      "h": 109
+    },
+    {
+      "name": "ForearmFar_base",
+      "x": 688,
+      "y": 120,
+      "w": 60,
+      "h": 106
+    },
+    {
+      "name": "Belt_base",
+      "x": 756,
+      "y": 130,
+      "w": 159,
+      "h": 96
+    },
+    {
+      "name": "Scarf_base",
+      "x": 923,
+      "y": 134,
+      "w": 129,
+      "h": 92
+    },
+    {
+      "name": "HandNear_base",
+      "x": 1060,
+      "y": 141,
+      "w": 61,
+      "h": 85
+    },
+    {
+      "name": "HandNear_grip",
+      "x": 1129,
+      "y": 141,
+      "w": 61,
+      "h": 85
+    },
+    {
+      "name": "HairBack_base",
+      "x": 1198,
+      "y": 142,
+      "w": 65,
+      "h": 84
+    },
+    {
+      "name": "HandFar_base",
+      "x": 1271,
+      "y": 146,
+      "w": 54,
+      "h": 80
+    },
+    {
+      "name": "HandFar_grip",
+      "x": 1333,
+      "y": 146,
+      "w": 54,
+      "h": 80
+    },
+    {
+      "name": "FootFar_bare",
+      "x": 1395,
+      "y": 149,
+      "w": 89,
+      "h": 77
+    },
+    {
+      "name": "FootFar_bareLift",
+      "x": 1492,
+      "y": 149,
+      "w": 89,
+      "h": 77
+    },
+    {
+      "name": "FootFar_boot",
+      "x": 1589,
+      "y": 149,
+      "w": 89,
+      "h": 77
+    },
+    {
+      "name": "FootFar_bootLift",
+      "x": 1686,
+      "y": 149,
+      "w": 89,
+      "h": 77
+    },
+    {
+      "name": "FootNear_bare",
+      "x": 1783,
+      "y": 154,
+      "w": 84,
+      "h": 72
+    },
+    {
+      "name": "FootNear_bareLift",
+      "x": 1875,
+      "y": 154,
+      "w": 84,
+      "h": 72
+    },
+    {
+      "name": "FootNear_boot",
+      "x": 4,
+      "y": 21,
+      "w": 84,
+      "h": 72
+    },
+    {
+      "name": "FootNear_bootLift",
+      "x": 96,
+      "y": 21,
+      "w": 84,
+      "h": 72
+    },
+    {
+      "name": "NeckSkin_base",
+      "x": 188,
+      "y": 39,
+      "w": 76,
+      "h": 54
+    },
+    {
+      "name": "GroundScale",
+      "x": 4,
+      "y": 4,
+      "w": 1800,
+      "h": 9
+    }
+  ]
+}
