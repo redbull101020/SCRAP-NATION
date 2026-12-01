@@ -43,3 +43,5 @@
 ## Humanoid Assembly V02
 
 [Каталог 17 оригиналов V02](Characters/Humanoid/Generated/V02/README.md) · [Инвентаризация](Characters/Humanoid/Generated/V02/Inventory.csv) · [SHA-256](SHA256SUMS_V02.txt).
+
+[V03 — четыре новых листа головы, мимики, хватов и переноса стоп](Characters/Humanoid/Generated/V03/README.md). Сохранены оригиналы генерации, задания, ссылки на референсы и SHA-256. Все четыре листа ожидают художественного утверждения.

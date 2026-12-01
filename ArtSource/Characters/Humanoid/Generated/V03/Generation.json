@@ -1,0 +1,44 @@
+[
+  {
+    "file": "Head.png",
+    "status": "candidate",
+    "provider": "ChatGPT Images",
+    "references": [
+      "ArtSource/References/Approved/Characters/SN_Hero_Base_V01.png",
+      "ArtSource/References/Approved/Characters/SN_Humanoid_Anatomy_V01.png"
+    ],
+    "prompt": "Production cutout character parts for THIS exact SCRAP NATION boy in the references. Wide 3-column sheet on real transparent alpha. Three separated objects with generous clear gutters, equal intended head scale, all facing right in exactly the reference 3/4 angle. LEFT: complete bald unadorned head from crown to underside of chin, no neck, neutral open brown eyes, same joyful determined youthful jaw, nose, near ear, bandage on near cheek, full painted scalp hidden under future hair. CENTER: ONLY his dishevelled dark brown hair wig, tufted crown and temple locks with open transparent face/ear below, draw continuous hair under where goggles normally sit; no head, no skin, no equipment in the hair. RIGHT: ONLY his two round brass goggles in forehead-worn perspective, larger near lens to left of smaller far lens, with the brown strap sweeping down left to behind near ear, self contained independent cutout, no hair, no skin. Identical warm ochre skin, dark ink contours and textured painterly light from upper left. Do not redesign. No labels, ground, cast shadows, shoulders, frames or cropped edges."
+  },
+  {
+    "file": "Grips.png",
+    "status": "candidate",
+    "provider": "ChatGPT Images",
+    "references": [
+      "ArtSource/References/Approved/Characters/SN_Hero_Base_V01.png",
+      "ArtSource/References/Approved/Characters/SN_Humanoid_Anatomy_V01.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV02/Hand_Near.png"
+    ],
+    "prompt": "Two separate game sprite cutouts of bare hands for the exact SCRAP NATION boy in the reference, for his one-handed adjustable spanner pull animation. LEFT near/right hand seen from dorsal three-quarter side, RIGHT far/left hand seen from slightly darker thumb/palm side. Both in relaxed cylindrical power grip around an invisible slender shaft oriented across the palm. Fingers closed naturally, thumb wrapped across index. EMPTY hands, no shaft or object, no gloves, no bracer. Wrist pointing straight UP with a short continuation into forearm, knuckles and fingers down, near hand thumb on viewer right. Match young slender anatomy of supplied existing hand, sun-warm tan, muted dark ink outlines, ochre watercolor/grit from reference. No new outfit. Identical scale, both fully separate, large clear gutter, real transparent alpha, no shadows, no labels."
+  },
+  {
+    "file": "Swing.png",
+    "status": "candidate",
+    "provider": "ChatGPT Images",
+    "references": [
+      "ArtSource/References/Approved/Characters/SN_Hero_Base_V01.png",
+      "ArtSource/References/Approved/Characters/SN_Humanoid_Anatomy_V01.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV02/Boot_Near.png"
+    ],
+    "prompt": "SCRAP NATION hero's feet, four carefully paired isolated cutout drawings, 2 columns by 2 rows with clear gutters and transparent background. Identical young character and 3/4 side view facing RIGHT as the references. All four are MID-SWING relaxed toe-down walking phase, ankle upper left, forefoot gently tipped down right, not planted; only shoe or foot, with a small hidden continuation above ankle. Top left near boot, top right far boot slightly more profile; match his aged brown buckled lace-up work boot with steel toe cap and one yellow stripe, slim compact sole and tapered heel. Bottom left same near bare foot, bottom right far bare foot, anatomically tapered youthful foot, matching warm ochre skin and natural soft shading, toes gently relaxed, ankle angled naturally into shin; no disembodied black cap at top. Matched scale, silhouettes fully within each cell. Preserve hand-painted grain, warm directional light, dark expressive ink. No legs above ankle, feet touching, grid, labels, frames, ground or shadow."
+  },
+  {
+    "file": "Expression.png",
+    "status": "candidate",
+    "provider": "ChatGPT Images",
+    "references": [
+      "Head.png",
+      "ArtSource/References/Approved/Characters/SN_Hero_Base_V01.png"
+    ],
+    "prompt": "Use the BALD head at the left of the first reference as the identical model and trace its proportions. Draw two equal-size cutout versions of this same bald head, same 3/4 direction facing right, same cheek bandage ear nose skin and smile, exact registration crown and chin, no hair, no goggles, no neck. Left head: eyelids naturally closed in a blink, same relaxed lips. Right head: mild work effort, focused narrowed eyes, inner brow lowered, lightly pressed lips, still recognizably the very same boy. Keep rest of face unchanged. Exact rusty ochre pen-and-painted skin, thin dark edges, left light matching the model sheet and the approved character. Only two separated entire heads with wide gutters, real transparent background, no words, frames or cast shadows."
+  }
+]

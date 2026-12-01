@@ -1,0 +1,1112 @@
+{
+  "canvas": [
+    543,
+    724
+  ],
+  "ppu": 360,
+  "pivot": "center",
+  "bones": [
+    {
+      "name": "Pelvis",
+      "parent": "",
+      "x": 273,
+      "y": 348
+    },
+    {
+      "name": "Spine",
+      "parent": "Pelvis",
+      "x": 273,
+      "y": 316
+    },
+    {
+      "name": "Neck",
+      "parent": "Spine",
+      "x": 266,
+      "y": 171
+    },
+    {
+      "name": "Head",
+      "parent": "Neck",
+      "x": 265,
+      "y": 139
+    },
+    {
+      "name": "UpperArm_Near",
+      "parent": "Spine",
+      "x": 215,
+      "y": 200
+    },
+    {
+      "name": "Forearm_Near",
+      "parent": "UpperArm_Near",
+      "x": 181,
+      "y": 278
+    },
+    {
+      "name": "Hand_Near",
+      "parent": "Forearm_Near",
+      "x": 172,
+      "y": 360
+    },
+    {
+      "name": "Thigh_Near",
+      "parent": "Pelvis",
+      "x": 247,
+      "y": 358
+    },
+    {
+      "name": "Shin_Near",
+      "parent": "Thigh_Near",
+      "x": 226,
+      "y": 463
+    },
+    {
+      "name": "Foot_Near",
+      "parent": "Shin_Near",
+      "x": 195,
+      "y": 616
+    },
+    {
+      "name": "UpperArm_Far",
+      "parent": "Spine",
+      "x": 308,
+      "y": 201
+    },
+    {
+      "name": "Forearm_Far",
+      "parent": "UpperArm_Far",
+      "x": 337,
+      "y": 280
+    },
+    {
+      "name": "Hand_Far",
+      "parent": "Forearm_Far",
+      "x": 364,
+      "y": 358
+    },
+    {
+      "name": "Thigh_Far",
+      "parent": "Pelvis",
+      "x": 291,
+      "y": 359
+    },
+    {
+      "name": "Shin_Far",
+      "parent": "Thigh_Far",
+      "x": 306,
+      "y": 467
+    },
+    {
+      "name": "Foot_Far",
+      "parent": "Shin_Far",
+      "x": 308,
+      "y": 615
+    }
+  ],
+  "slots": [
+    {
+      "name": "Face",
+      "joint": "Head",
+      "order": 52,
+      "equipment": "body",
+      "side": "Common",
+      "box": [
+        -74,
+        -131,
+        87,
+        6
+      ],
+      "offsetX": 6.5,
+      "offsetY": 62.5,
+      "variants": [
+        {
+          "pose": "neutral",
+          "path": "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Face_neutral.png",
+          "source": "ArtSource/Characters/Humanoid/Generated/V03/Head.png",
+          "sourceSHA256": "f3e64183c2c38b3fc148fa29a7f43da78b3d5ae8672c8a2e4657f5f9a967a4ce",
+          "sha256": "40e753034d85590d498d45092f2acbbd43956fbc298979a5e72b5b95e2febc37",
+          "size": [
+            161,
+            137
+          ]
+        },
+        {
+          "pose": "blink",
+          "path": "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Face_blink.png",
+          "source": "ArtSource/Characters/Humanoid/Generated/V03/Expression.png",
+          "sourceSHA256": "b6f30e68cc8ce527e23f699e448a1f842a8e02381454b05d435916e82ce8be97",
+          "sha256": "5702069715235f94e338fc40be17339a9c669d9a4a9b4e8941e9419117b66a04",
+          "size": [
+            161,
+            137
+          ]
+        },
+        {
+          "pose": "effort",
+          "path": "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Face_effort.png",
+          "source": "ArtSource/Characters/Humanoid/Generated/V03/Expression.png",
+          "sourceSHA256": "b6f30e68cc8ce527e23f699e448a1f842a8e02381454b05d435916e82ce8be97",
+          "sha256": "9b19ddbac7684cc7e628a880dac56367ed292833a41c3c392bd762b316cd707a",
+          "size": [
+            161,
+            137
+          ]
+        }
+      ],
+      "fallback": "neutral",
+      "anatomicalAnchorInSpritePx": [
+        74,
+        131
+      ],
+      "viewScale": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Hair",
+      "joint": "Head",
+      "order": 53,
+      "equipment": "Hair",
+      "side": "Common",
+      "box": [
+        -74,
+        -131,
+        87,
+        6
+      ],
+      "offsetX": 6.5,
+      "offsetY": 62.5,
+      "variants": [
+        {
+          "pose": "default",
+          "path": "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Hair_default.png",
+          "source": "ArtSource/Characters/Humanoid/Generated/V03/Head.png",
+          "sourceSHA256": "f3e64183c2c38b3fc148fa29a7f43da78b3d5ae8672c8a2e4657f5f9a967a4ce",
+          "sha256": "977e17348bcc0ca0d19eddbe7ccf091d0c418660e466caa9fe5781a1ab2211b1",
+          "size": [
+            161,
+            137
+          ]
+        }
+      ],
+      "fallback": "default",
+      "anatomicalAnchorInSpritePx": [
+        74,
+        131
+      ],
+      "viewScale": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Goggles",
+      "joint": "Head",
+      "order": 54,
+      "equipment": "Goggles",
+      "side": "Common",
+      "box": [
+        -74,
+        -131,
+        87,
+        6
+      ],
+      "offsetX": 6.5,
+      "offsetY": 62.5,
+      "variants": [
+        {
+          "pose": "default",
+          "path": "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Goggles_default.png",
+          "source": "ArtSource/Characters/Humanoid/Generated/V03/Head.png",
+          "sourceSHA256": "f3e64183c2c38b3fc148fa29a7f43da78b3d5ae8672c8a2e4657f5f9a967a4ce",
+          "sha256": "88c91dd985c0fe9bd8b51b6c842c90549e9e403186df09c8b8ea5ab4a1c877cf",
+          "size": [
+            161,
+            137
+          ]
+        }
+      ],
+      "fallback": "default",
+      "anatomicalAnchorInSpritePx": [
+        74,
+        131
+      ],
+      "viewScale": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Hand_Near",
+      "joint": "Hand_Near",
+      "order": 47,
+      "equipment": "body",
+      "side": "Near",
+      "box": [
+        -29,
+        -14,
+        57,
+        73
+      ],
+      "offsetX": 14.0,
+      "offsetY": -29.5,
+      "variants": [
+        {
+          "pose": "relaxed",
+          "path": "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Hand_Near_relaxed.png",
+          "source": "Assets/_ScrapNation/Art/HumanoidAssemblyV02/Hand_Near.png",
+          "sourceSHA256": "38babfdaa4b6b38c17fea9c9e9c9241e57ee1ff9cee4c96bc03de9c49017c8e4",
+          "sha256": "a3fcb6a4be2f4cf3a09ac9f6107cd9da932497e27580e6e0738f11b648aab76e",
+          "size": [
+            86,
+            87
+          ]
+        },
+        {
+          "pose": "grip",
+          "path": "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Hand_Near_grip.png",
+          "source": "ArtSource/Characters/Humanoid/Generated/V03/Grips.png",
+          "sourceSHA256": "b2476f27ca01573ac5f8bac8a922090c34002f08891a4c439c93b61ccdd58075",
+          "sha256": "8ae63cf683d2ef4335adc0a43fccc59d82896dab87ac55bde51c4878b1a91c78",
+          "size": [
+            86,
+            87
+          ]
+        }
+      ],
+      "fallback": "relaxed",
+      "gripPx": [
+        7,
+        23
+      ],
+      "anatomicalAnchorInSpritePx": [
+        29,
+        14
+      ],
+      "viewScale": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Boot_Near",
+      "joint": "Foot_Near",
+      "order": 25,
+      "equipment": "Boot",
+      "side": "Near",
+      "box": [
+        -42,
+        -44,
+        88,
+        82
+      ],
+      "offsetX": 23.0,
+      "offsetY": -19.0,
+      "variants": [
+        {
+          "pose": "support",
+          "path": "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Boot_Near_support.png",
+          "source": "Assets/_ScrapNation/Art/HumanoidAssemblyV02/Boot_Near.png",
+          "sourceSHA256": "6cb4bb5053faf9e804d0a8b9bdd7d598475ffc497a8254da06f026f8a139da64",
+          "sha256": "5515137222a7fd049231c03b812024ca68df32df401a3ea1781d1eb46aec478a",
+          "size": [
+            130,
+            126
+          ]
+        },
+        {
+          "pose": "swing",
+          "path": "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Boot_Near_swing.png",
+          "source": "ArtSource/Characters/Humanoid/Generated/V03/Swing.png",
+          "sourceSHA256": "6d81411cd0e37465146216370c4b7c15aed820373dfe759ed94509efc0a5d0e6",
+          "sha256": "babc0bb2fa126f30cfa9037e091bcc31ddec4aa19d3b3b6d0c90ea81a2768823",
+          "size": [
+            130,
+            126
+          ]
+        }
+      ],
+      "fallback": "support",
+      "anatomicalAnchorInSpritePx": [
+        42,
+        44
+      ],
+      "viewScale": [
+        1,
+        1
+      ],
+      "supportSoleYFromAnklePx": 72
+    },
+    {
+      "name": "Foot_Near",
+      "joint": "Foot_Near",
+      "order": 23,
+      "equipment": "Foot",
+      "side": "Near",
+      "box": [
+        -42,
+        -44,
+        88,
+        82
+      ],
+      "offsetX": 23.0,
+      "offsetY": -19.0,
+      "variants": [
+        {
+          "pose": "support",
+          "path": "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Foot_Near_support.png",
+          "source": "Assets/_ScrapNation/Art/HumanoidAssemblyV02/Foot_Near.png",
+          "sourceSHA256": "6d9c63729e334236a618c84755f596f5e4272035c0339d090741f2e0156d51f8",
+          "sha256": "1251cf7c5638a6aef9559a3af79b01127b39531b6f7b814fecb66fa84634ceff",
+          "size": [
+            130,
+            126
+          ]
+        },
+        {
+          "pose": "swing",
+          "path": "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Foot_Near_swing.png",
+          "source": "ArtSource/Characters/Humanoid/Generated/V03/Swing.png",
+          "sourceSHA256": "6d81411cd0e37465146216370c4b7c15aed820373dfe759ed94509efc0a5d0e6",
+          "sha256": "f7db4b112d36d4980ae57a555060228154d0fbf1f63c1db22ccdd9820c717735",
+          "size": [
+            130,
+            126
+          ]
+        }
+      ],
+      "fallback": "support",
+      "anatomicalAnchorInSpritePx": [
+        42,
+        44
+      ],
+      "viewScale": [
+        1,
+        1
+      ],
+      "supportSoleYFromAnklePx": 72
+    },
+    {
+      "name": "UpperArm_Near",
+      "joint": "UpperArm_Near",
+      "order": 42,
+      "equipment": "body",
+      "side": "Near",
+      "box": [
+        -54,
+        -33,
+        23,
+        99
+      ],
+      "offsetX": -15.5,
+      "offsetY": -33.0,
+      "variants": [
+        {
+          "pose": "bare",
+          "path": "Assets/_ScrapNation/Art/HumanoidAssemblyV03/UpperArm_Near_bare.png",
+          "source": "Assets/_ScrapNation/Art/HumanoidAssemblyV02/UpperArm_Near.png",
+          "sourceSHA256": "eeec86d041ddaa6a2c7fd9e4b84f6bfbd5a3d96a0100996b89501dc92d000d4e",
+          "sha256": "eeec86d041ddaa6a2c7fd9e4b84f6bfbd5a3d96a0100996b89501dc92d000d4e",
+          "size": [
+            77,
+            132
+          ]
+        },
+        {
+          "pose": "sleeved",
+          "path": "Assets/_ScrapNation/Art/HumanoidAssemblyV03/UpperArm_Near_sleeved.png",
+          "source": "Assets/_ScrapNation/Art/HumanoidAssemblyV02/UpperArm_Near.png",
+          "sourceSHA256": "eeec86d041ddaa6a2c7fd9e4b84f6bfbd5a3d96a0100996b89501dc92d000d4e",
+          "sha256": "f058d34192d6a6d6b42bbcbed9a2148d914a8b7efe82afb7c67a485dd3ec59ca",
+          "size": [
+            77,
+            132
+          ]
+        }
+      ],
+      "fallback": "bare",
+      "anatomicalAnchorInSpritePx": [
+        54,
+        33
+      ],
+      "viewScale": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Thigh_Near",
+      "joint": "Thigh_Near",
+      "order": 26,
+      "equipment": "body",
+      "side": "Near",
+      "box": [
+        -42,
+        -23,
+        32,
+        119
+      ],
+      "offsetX": -5.0,
+      "offsetY": -48.0,
+      "variants": [
+        {
+          "pose": "default",
+          "path": "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Thigh_Near_default.png",
+          "source": "Assets/_ScrapNation/Art/HumanoidAssemblyV02/Thigh_Near.png",
+          "sourceSHA256": "f5f2fa721475f854777b99ab3bea9ed7182eae7aef91f4fb44a091a10819dd9e",
+          "sha256": "f952207a8155828858a3b22eba1df5843ef933f402f5858c14c55afb87aed96a",
+          "size": [
+            74,
+            142
+          ]
+        }
+      ],
+      "fallback": "default",
+      "anatomicalAnchorInSpritePx": [
+        42,
+        23
+      ],
+      "viewScale": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Hand_Far",
+      "joint": "Hand_Far",
+      "order": 10,
+      "equipment": "body",
+      "side": "Far",
+      "box": [
+        -29,
+        -14,
+        57,
+        73
+      ],
+      "offsetX": 14.0,
+      "offsetY": -29.5,
+      "variants": [
+        {
+          "pose": "relaxed",
+          "path": "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Hand_Far_relaxed.png",
+          "source": "Assets/_ScrapNation/Art/HumanoidAssemblyV02/Hand_Far.png",
+          "sourceSHA256": "9056acbbb7ce95732bae26b6ad015be0644b156ed3ec7bfc049d5cdfd7dad584",
+          "sha256": "2a199dacd790bd80fc12119a73bc12fd58ac45f4715c044b4c5cae108b86c90d",
+          "size": [
+            86,
+            87
+          ]
+        },
+        {
+          "pose": "grip",
+          "path": "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Hand_Far_grip.png",
+          "source": "ArtSource/Characters/Humanoid/Generated/V03/Grips.png",
+          "sourceSHA256": "b2476f27ca01573ac5f8bac8a922090c34002f08891a4c439c93b61ccdd58075",
+          "sha256": "e7990e5a0c627e84753b8f90582a2ed9f5f3153789a4efdc378303d690b1edba",
+          "size": [
+            86,
+            87
+          ]
+        }
+      ],
+      "fallback": "relaxed",
+      "anatomicalAnchorInSpritePx": [
+        29,
+        14
+      ],
+      "viewScale": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Boot_Far",
+      "joint": "Foot_Far",
+      "order": 14,
+      "equipment": "Boot",
+      "side": "Far",
+      "box": [
+        -42,
+        -44,
+        88,
+        82
+      ],
+      "offsetX": 23.0,
+      "offsetY": -19.0,
+      "variants": [
+        {
+          "pose": "support",
+          "path": "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Boot_Far_support.png",
+          "source": "Assets/_ScrapNation/Art/HumanoidAssemblyV02/Boot_Far.png",
+          "sourceSHA256": "09ed707512ac2d7da5d634ed536b9c34b3d939a6c029a1c760fe6a303e78ba80",
+          "sha256": "4d6ef65039ad6c546a059a66b19928a0b7abfd9374a091bed31accf13db723ed",
+          "size": [
+            130,
+            126
+          ]
+        },
+        {
+          "pose": "swing",
+          "path": "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Boot_Far_swing.png",
+          "source": "ArtSource/Characters/Humanoid/Generated/V03/Swing.png",
+          "sourceSHA256": "6d81411cd0e37465146216370c4b7c15aed820373dfe759ed94509efc0a5d0e6",
+          "sha256": "288762f44a364f6bc9261b3aafa78eec9090a115f18bf42ec0e4752e5930bc39",
+          "size": [
+            130,
+            126
+          ]
+        }
+      ],
+      "fallback": "support",
+      "anatomicalAnchorInSpritePx": [
+        42,
+        44
+      ],
+      "viewScale": [
+        1,
+        1
+      ],
+      "supportSoleYFromAnklePx": 73
+    },
+    {
+      "name": "Foot_Far",
+      "joint": "Foot_Far",
+      "order": 12,
+      "equipment": "Foot",
+      "side": "Far",
+      "box": [
+        -42,
+        -44,
+        88,
+        82
+      ],
+      "offsetX": 23.0,
+      "offsetY": -19.0,
+      "variants": [
+        {
+          "pose": "support",
+          "path": "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Foot_Far_support.png",
+          "source": "Assets/_ScrapNation/Art/HumanoidAssemblyV02/Foot_Far.png",
+          "sourceSHA256": "8ef1b835d8b9968a67780cc6934d94c76c04aeb6b9005b2fdec03ef3df8c72ba",
+          "sha256": "9368ae6cdd2a0bdd7ecde58907cc687c2edffae0cf576f3405c6c458aec9fd2c",
+          "size": [
+            130,
+            126
+          ]
+        },
+        {
+          "pose": "swing",
+          "path": "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Foot_Far_swing.png",
+          "source": "ArtSource/Characters/Humanoid/Generated/V03/Swing.png",
+          "sourceSHA256": "6d81411cd0e37465146216370c4b7c15aed820373dfe759ed94509efc0a5d0e6",
+          "sha256": "706fee27423fffc29e401b2d67e9d9a579c0dc4dbc4a4d983ad2ea4cbebddf4d",
+          "size": [
+            130,
+            126
+          ]
+        }
+      ],
+      "fallback": "support",
+      "anatomicalAnchorInSpritePx": [
+        42,
+        44
+      ],
+      "viewScale": [
+        1,
+        1
+      ],
+      "supportSoleYFromAnklePx": 73
+    },
+    {
+      "name": "UpperArm_Far",
+      "joint": "UpperArm_Far",
+      "order": 8,
+      "equipment": "body",
+      "side": "Far",
+      "box": [
+        -20,
+        -32,
+        46,
+        102
+      ],
+      "offsetX": 13.0,
+      "offsetY": -35.0,
+      "variants": [
+        {
+          "pose": "bare",
+          "path": "Assets/_ScrapNation/Art/HumanoidAssemblyV03/UpperArm_Far_bare.png",
+          "source": "Assets/_ScrapNation/Art/HumanoidAssemblyV02/UpperArm_Far.png",
+          "sourceSHA256": "3fd04083af25ead65258d45a74255d5887cb8fe1413108958140edb155b0c83f",
+          "sha256": "3fd04083af25ead65258d45a74255d5887cb8fe1413108958140edb155b0c83f",
+          "size": [
+            66,
+            134
+          ]
+        },
+        {
+          "pose": "sleeved",
+          "path": "Assets/_ScrapNation/Art/HumanoidAssemblyV03/UpperArm_Far_sleeved.png",
+          "source": "Assets/_ScrapNation/Art/HumanoidAssemblyV02/UpperArm_Far.png",
+          "sourceSHA256": "3fd04083af25ead65258d45a74255d5887cb8fe1413108958140edb155b0c83f",
+          "sha256": "e51faaf0958326a732be94eb5e9ca6baaddf060b8f5e12a88504a2ac7b547e26",
+          "size": [
+            66,
+            134
+          ]
+        }
+      ],
+      "fallback": "bare",
+      "anatomicalAnchorInSpritePx": [
+        20,
+        32
+      ],
+      "viewScale": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Thigh_Far",
+      "joint": "Thigh_Far",
+      "order": 15,
+      "equipment": "body",
+      "side": "Far",
+      "box": [
+        -26,
+        -24,
+        42,
+        122
+      ],
+      "offsetX": 8.0,
+      "offsetY": -49.0,
+      "variants": [
+        {
+          "pose": "default",
+          "path": "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Thigh_Far_default.png",
+          "source": "Assets/_ScrapNation/Art/HumanoidAssemblyV02/Thigh_Far.png",
+          "sourceSHA256": "1ce3d06b8fcebbcf8c7da204e018edb5a5b7142400dd08d04592c1e6a253fea2",
+          "sha256": "254c28adbf06b7ed2a7d878b52127c7a3003b6b0ae954d54e374bcecac65bf92",
+          "size": [
+            68,
+            146
+          ]
+        }
+      ],
+      "fallback": "default",
+      "anatomicalAnchorInSpritePx": [
+        26,
+        24
+      ],
+      "viewScale": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Wrench",
+      "joint": "Hand_Near",
+      "order": 46,
+      "equipment": "tool",
+      "side": "Near",
+      "box": [
+        -15,
+        -64,
+        42,
+        49
+      ],
+      "offsetX": 13.5,
+      "offsetY": 7.5,
+      "variants": [
+        {
+          "pose": "default",
+          "path": "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Wrench_default.png",
+          "source": "ArtSource/Archive/Characters/SN_Concept_CharacterEquipment_01.png",
+          "sourceSHA256": "9daa763cacef110ccea7c65f52aba7e1ca0552aca3222d4dbbc91996d12b5935",
+          "sha256": "570e46b95f5b3a2ca17a2f02bd15002900367635d2c4322ff714bb35837c072b",
+          "size": [
+            57,
+            113
+          ]
+        }
+      ],
+      "fallback": "default",
+      "gripPx": [
+        7,
+        23
+      ],
+      "anatomicalAnchorInSpritePx": [
+        15,
+        64
+      ],
+      "viewScale": [
+        1,
+        1
+      ],
+      "jawPx": [
+        17,
+        -51
+      ]
+    },
+    {
+      "name": "Neck",
+      "joint": "Neck",
+      "order": 44,
+      "shared": true,
+      "offsetX": -1.5,
+      "offsetY": 22.5,
+      "source": "Assets/_ScrapNation/Art/HumanoidAssemblyV01/Neck.png",
+      "sha256": "29c92fe532427cbcea75df6e002218afbd4ec3188ae8231fb4fa875abed29e58",
+      "size": [
+        61,
+        59
+      ],
+      "box": [
+        -32.0,
+        -52.0,
+        29.0,
+        7.0
+      ],
+      "side": "Common",
+      "fallback": "default",
+      "anatomicalAnchorInSpritePx": [
+        32.0,
+        52.0
+      ],
+      "viewScale": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Torso",
+      "joint": "Spine",
+      "order": 40,
+      "shared": true,
+      "offsetX": -3.5,
+      "offsetY": 72.0,
+      "source": "Assets/_ScrapNation/Art/HumanoidAssemblyV01/Torso.png",
+      "sha256": "f00cfe685d541df8040045681be488827936ea8fe2e0b8a561428b1f26807f1b",
+      "size": [
+        131,
+        178
+      ],
+      "box": [
+        -69.0,
+        -161.0,
+        62.0,
+        17.0
+      ],
+      "side": "Common",
+      "fallback": "default",
+      "anatomicalAnchorInSpritePx": [
+        69.0,
+        161.0
+      ],
+      "viewScale": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Pelvis",
+      "joint": "Pelvis",
+      "order": 30,
+      "shared": true,
+      "offsetX": 1.5,
+      "offsetY": -14.0,
+      "source": "Assets/_ScrapNation/Art/HumanoidAssemblyV01/Pelvis.png",
+      "sha256": "eebb607b70786743642a414f9c20ccf9b7003d85713750355cf5e819dcad8662",
+      "size": [
+        109,
+        96
+      ],
+      "box": [
+        -53.0,
+        -34.0,
+        56.0,
+        62.0
+      ],
+      "side": "Common",
+      "fallback": "default",
+      "anatomicalAnchorInSpritePx": [
+        53.0,
+        34.0
+      ],
+      "viewScale": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Scarf",
+      "joint": "Neck",
+      "order": 55,
+      "shared": true,
+      "offsetX": 3.5,
+      "offsetY": -21.0,
+      "source": "Assets/_ScrapNation/Art/HumanoidAssemblyV01/Scarf.png",
+      "sha256": "dcca3dfa4aacb151efbb938621e279655d4ef26f0a228f13a156cbbf60882c36",
+      "size": [
+        63,
+        66
+      ],
+      "box": [
+        -28.0,
+        -12.0,
+        35.0,
+        54.0
+      ],
+      "side": "Common",
+      "fallback": "default",
+      "anatomicalAnchorInSpritePx": [
+        28.0,
+        12.0
+      ],
+      "viewScale": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Head",
+      "joint": "Head",
+      "order": 52,
+      "shared": true,
+      "offsetX": 6.5,
+      "offsetY": 62.5,
+      "source": "Assets/_ScrapNation/Art/HumanoidAssemblyV01/Head.png",
+      "sha256": "1849e36f3a8b5fb66edfff6105b9ca568f3916e74cdb4eab1d6b64d8ff0c1cd6",
+      "size": [
+        161,
+        137
+      ],
+      "box": [
+        -74.0,
+        -131.0,
+        87.0,
+        6.0
+      ],
+      "side": "Common",
+      "fallback": "combined reference",
+      "anatomicalAnchorInSpritePx": [
+        74.0,
+        131.0
+      ],
+      "viewScale": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Shin_Near",
+      "joint": "Shin_Near",
+      "order": 24,
+      "shared": true,
+      "offsetX": -12.5,
+      "offsetY": -74.0,
+      "source": "Assets/_ScrapNation/Art/HumanoidAssemblyV02/Shin_Near.png",
+      "sha256": "f228b991855fb3d8f8fce068ebd02629ec72938e56dba9ef0cfcbb75b0d952c7",
+      "size": [
+        63,
+        192
+      ],
+      "box": [
+        -44.0,
+        -22.0,
+        19.0,
+        170.0
+      ],
+      "side": "Near",
+      "fallback": "default",
+      "anatomicalAnchorInSpritePx": [
+        44.0,
+        22.0
+      ],
+      "viewScale": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Forearm_Near",
+      "joint": "Forearm_Near",
+      "order": 43,
+      "shared": true,
+      "offsetX": -5.5,
+      "offsetY": -40.0,
+      "source": "Assets/_ScrapNation/Art/HumanoidAssemblyV02/Forearm_Near.png",
+      "sha256": "73338d5cd9382d2ab0039cfab2b81351db0fef96a3cdbb5d77d56218b603868a",
+      "size": [
+        41,
+        108
+      ],
+      "box": [
+        -26.0,
+        -14.0,
+        15.0,
+        94.0
+      ],
+      "side": "Near",
+      "fallback": "default",
+      "anatomicalAnchorInSpritePx": [
+        26.0,
+        14.0
+      ],
+      "viewScale": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Jacket_Sleeve_Near",
+      "joint": "UpperArm_Near",
+      "order": 45,
+      "shared": true,
+      "offsetX": -8.5,
+      "offsetY": -27.5,
+      "source": "Assets/_ScrapNation/Art/HumanoidAssemblyV02/Jacket_Sleeve_Near.png",
+      "sha256": "e52df3140d0e0037e3f0282f64dc254bbe4595ac29c3d517b557e77d11b20d77",
+      "size": [
+        69,
+        107
+      ],
+      "box": [
+        -43.0,
+        -26.0,
+        26.0,
+        81.0
+      ],
+      "side": "Near",
+      "fallback": "default",
+      "anatomicalAnchorInSpritePx": [
+        43.0,
+        26.0
+      ],
+      "viewScale": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Shin_Far",
+      "joint": "Shin_Far",
+      "order": 13,
+      "shared": true,
+      "offsetX": -1.0,
+      "offsetY": -70.5,
+      "source": "Assets/_ScrapNation/Art/HumanoidAssemblyV02/Shin_Far.png",
+      "sha256": "f38287fa612f1cdfbae488559d0daa8628b637061d99f0dce1c4fe24db3ca393",
+      "size": [
+        38,
+        185
+      ],
+      "box": [
+        -20.0,
+        -22.0,
+        18.0,
+        163.0
+      ],
+      "side": "Far",
+      "fallback": "default",
+      "anatomicalAnchorInSpritePx": [
+        20.0,
+        22.0
+      ],
+      "viewScale": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Forearm_Far",
+      "joint": "Forearm_Far",
+      "order": 9,
+      "shared": true,
+      "offsetX": 12.5,
+      "offsetY": -35.5,
+      "source": "Assets/_ScrapNation/Art/HumanoidAssemblyV02/Forearm_Far.png",
+      "sha256": "f9ac2a34fc6050571b97ee97946c42cef735f636ef9de9d83f3523b77c20df2b",
+      "size": [
+        53,
+        105
+      ],
+      "box": [
+        -14.0,
+        -17.0,
+        39.0,
+        88.0
+      ],
+      "side": "Far",
+      "fallback": "default",
+      "anatomicalAnchorInSpritePx": [
+        14.0,
+        17.0
+      ],
+      "viewScale": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Jacket_Sleeve_Far",
+      "joint": "UpperArm_Far",
+      "order": 11,
+      "shared": true,
+      "offsetX": 11.5,
+      "offsetY": -29.5,
+      "source": "Assets/_ScrapNation/Art/HumanoidAssemblyV02/Jacket_Sleeve_Far.png",
+      "sha256": "fab2eac0fe9499fd804e823491a8e9838582c0eb506f65622c529fe8760cd4b9",
+      "size": [
+        69,
+        103
+      ],
+      "box": [
+        -23.0,
+        -22.0,
+        46.0,
+        81.0
+      ],
+      "side": "Far",
+      "fallback": "default",
+      "anatomicalAnchorInSpritePx": [
+        23.0,
+        22.0
+      ],
+      "viewScale": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Jacket_Torso",
+      "joint": "Spine",
+      "order": 40,
+      "shared": true,
+      "offsetX": 1.5,
+      "offsetY": 71.0,
+      "source": "Assets/_ScrapNation/Art/HumanoidAssemblyV02/Jacket_Torso.png",
+      "sha256": "75e304d8a841dea92725be5756b346c1d655d79b703981a3e2102b4d87d5fb1f",
+      "size": [
+        161,
+        194
+      ],
+      "box": [
+        -79.0,
+        -168.0,
+        82.0,
+        26.0
+      ],
+      "side": "Common",
+      "fallback": "default",
+      "anatomicalAnchorInSpritePx": [
+        79.0,
+        168.0
+      ],
+      "viewScale": [
+        1,
+        1
+      ]
+    }
+  ]
+}
