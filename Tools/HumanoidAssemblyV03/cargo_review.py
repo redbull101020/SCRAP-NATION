@@ -95,6 +95,9 @@ def make_videos(frames, destination=DEST):
         silhouettes = list(csv.DictReader(stream))
     if len(silhouettes) != len(cases) or {(r["left"],r["kit"]) for r in silhouettes} != cases:
         raise ValueError("Incomplete silhouette measurements")
+    for row in silhouettes:
+        if not 55 <= float(row["minHandSeparationPx"]) <= float(row["maxHandSeparationPx"]) <= 110:
+            raise ValueError(f"PickUp wrist interval failed: {row}")
     destination.mkdir(parents=True, exist_ok=True)
     plate = backdrop()
     previews, stills, frame_ticks = [], [], []

@@ -144,10 +144,23 @@ namespace ScrapNation.Tests
             File.WriteAllLines(Path.Combine(Output,"contacts.csv"),rows);
         }
 
+        private static void CheckHandWindow(float minimum, float maximum)
+        {
+            Assert.GreaterOrEqual(minimum, 55f, "free wrist too close to bail");
+            Assert.LessOrEqual(maximum, 110f, "free wrist reaches too far back");
+        }
+
+        [Test] public void IsolatedExcursionFailsPickupWindow()
+        {
+            // Only the middle sample violates the window. A minimum-only test would pass.
+            float[] samples = { 68f, 111f, 69f };
+            Assert.Throws<AssertionException>(() => CheckHandWindow(samples.Min(), samples.Max()));
+        }
+
         [UnityTest] public IEnumerator CargoSilhouetteAtContactAndPassingPoses()
         {
             yield return null;
-            var rows = new List<string> { "left,kit,maxShinFromVerticalDeg,minHandSeparationPx,minSwingSoleHeightPx,minHandleAheadOfBeltPx" };
+            var rows = new List<string> { "left,kit,maxShinFromVerticalDeg,minHandSeparationPx,maxHandSeparationPx,minSwingSoleHeightPx,minHandleAheadOfBeltPx" };
             var pelvis = _hero.transform.Find("Pelvis");
             foreach (bool left in new[] { false, true })
             foreach (bool boots in new[] { true, false })
@@ -155,7 +168,7 @@ namespace ScrapNation.Tests
                 _hero.FaceLeft(left);
                 _hero.Dress(boots ? HumanoidV03.Mechanic : HumanoidV03.Yard);
                 float facing = left ? -1 : 1;
-                float maxAngle = 0, minHands = float.MaxValue, minSwing = float.MaxValue, minLead = float.MaxValue;
+                float maxAngle = 0, minHands = float.MaxValue, maxHands = float.MinValue, minSwing = float.MaxValue, minLead = float.MaxValue;
                 for (int i = 40; i <= 55; i++)
                 {
                     Sample("PickUp", i / 100f);
@@ -167,7 +180,9 @@ namespace ScrapNation.Tests
                     }
                     float lead = _views["View_HandNear"].transform.parent.position.x -
                                  _views["View_HandFar"].transform.parent.position.x;
-                    minHands = Mathf.Min(minHands, facing * lead * Ppu);
+                    float distance = facing * lead * Ppu;
+                    minHands = Mathf.Min(minHands, distance);
+                    maxHands = Mathf.Max(maxHands, distance);
                     Assert.Less(_views["View_Scarf"].sortingOrder, _views["View_ForearmNear"].sortingOrder);
                     Assert.Greater(_views["View_Scarf"].sortingOrder, _views["View_Jacket"].sortingOrder);
                 }
@@ -185,13 +200,13 @@ namespace ScrapNation.Tests
                     }
                 }
                 Assert.Less(maxAngle, 42, "shin tilted across the planted boot during pickup");
-                Assert.That(minHands, Is.InRange(55f,110f), "free wrist must clear the bail without reaching behind the back");
+                CheckHandWindow(minHands, maxHands);
                 Assert.Greater(minSwing, 55, "passing foot merges with the planted boot");
                 Assert.Greater(minLead, 28, "lantern handle merges with belt");
                 Sample("Idle", 0);
                 Assert.Greater(_views["View_Scarf"].sortingOrder, _views["View_SleeveNear"].sortingOrder);
                 Assert.That(pelvis.localPosition.x * Ppu, Is.EqualTo(0).Within(.01f), "cargo hip offset leaked into Idle");
-                rows.Add(FormattableString.Invariant($"{left},{(boots ? "Workshop" : "Yard")},{maxAngle:F2},{minHands:F2},{minSwing:F2},{minLead:F2}"));
+                rows.Add(FormattableString.Invariant($"{left},{(boots ? "Workshop" : "Yard")},{maxAngle:F2},{minHands:F2},{maxHands:F2},{minSwing:F2},{minLead:F2}"));
             }
             Directory.CreateDirectory(Output);
             File.WriteAllLines(Path.Combine(Output, "silhouette.csv"), rows);

@@ -92,6 +92,7 @@ def verify(frames,edit,play,movie,project,report=REPORT):
                     {"DiscreteCutDuringBlendAndRedress", "SceneSwitchesAndRecordsWhenRequested",
                      "EquipMirrorResumeAndIndependentInstances", "SeekInterruptionAndPausedOutfit",
                      "CargoContactAndPlantedSoles","PickupFlowsIntoCarryAndRecordsWhenRequested",
+                     "ThreeActorsCrossWithOneLantern","LocalControlsAndReplay","IsolatedExcursionFailsPickupWindow",
                      "SceneTravelMatchesCarryPhaseAtHandoffAndTrackBoundary","CargoSilhouetteAtContactAndPassingPoses"})
         assert expected <= cases.keys(),(mode,expected-cases.keys())
         results[mode]=cases
