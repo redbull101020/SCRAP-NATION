@@ -1,3 +1,8 @@
 {
-  "name": "ScrapNation.HumanoidV03"
+  "name": "ScrapNation.HumanoidV03",
+  "references": [
+    "ScrapNation.Core",
+    "ScrapNation.Simulation",
+    "Unity.InputSystem"
+  ]
 }

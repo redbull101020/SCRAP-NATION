@@ -125,9 +125,14 @@ namespace ScrapNation.Tests
                 if (record)
                 {
                     // Both renders observe the same evaluated PlayerLoop frame.
-                    _review.SetContrast(false);
+                    _review.SetContrast(0);
                     if (i == 27 || i == 114 || i == 145) Capture("original", i, 640, 288);
-                    _review.SetContrast(true);
+                    if (i == 27)
+                    {
+                        _review.SetContrast(1);
+                        Capture("full", i, 640, 288);
+                    }
+                    _review.SetContrast(.5f);
                     Capture("movie", i, 640, 288);
                     if (i == 27 || i == 145) Sizes(i);
                 }
@@ -135,6 +140,11 @@ namespace ScrapNation.Tests
             Assert.True(picked && carried && crossed && changed, $"pickup={picked} carry={carried} crossed={crossed} kit={changed}");
             Assert.True(binOverlap, "foreground never intersects walker's near foot");
             Assert.That(anim[1].speed, Is.EqualTo(0), "lantern did not arrive");
+            float stoppedPhase = anim[1].GetCurrentAnimatorStateInfo(0).normalizedTime;
+            Assert.That(stoppedPhase * 2, Is.EqualTo(Mathf.Round(stoppedPhase * 2)).Within(.001f));
+            Assert.That(View(actors[1], "HandNear").sprite.name, Does.EndWith("_grip"));
+            Assert.That(View(actors[1], "FootNear").sprite.name, Does.Not.EndWith("Lift"));
+            Assert.That(View(actors[1], "FootFar").sprite.name, Does.Not.EndWith("Lift"));
             Assert.Less(actors[0].transform.position.x, startWalker - 2);
             Assert.AreEqual(HumanoidV03.Yard, actors[0].Appearance);
             Assert.AreEqual(HumanoidV03.Mechanic, actors[1].Appearance);

@@ -46,7 +46,7 @@ namespace ScrapNation.EditorArt
                 review.mutedGround = new Material(shader);
                 AssetDatabase.CreateAsset(review.mutedGround, materialPath);
             }
-            review.SetContrast(true);
+            review.SetContrast(.5f);
             if (!EditorSceneManager.SaveScene(scene, ScenePath)) throw new IOException(ScenePath);
         }
 

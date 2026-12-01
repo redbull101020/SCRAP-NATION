@@ -924,7 +924,7 @@ MonoBehaviour:
   intake: {fileID: 335685271}
   nut: {fileID: 396267461}
   reviewCamera: {fileID: 1712059873}
-  contrast: 1
+  intensity: 0.5
   originalGround: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   mutedGround: {fileID: 2100000, guid: 40f19f8b6bd40b546985037eb822e8a6, type: 2}
 --- !u!4 &2109272384

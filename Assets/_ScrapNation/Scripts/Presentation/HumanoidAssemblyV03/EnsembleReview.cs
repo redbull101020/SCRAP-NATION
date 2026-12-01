@@ -7,7 +7,7 @@ namespace ScrapNation.Presentation
         public HumanoidV03 walker, carrier, mechanic;
         public SpriteRenderer plate, bin, pile, intake, nut;
         public Camera reviewCamera;
-        public bool contrast;
+        [Range(0, 1)] public float intensity = .5f;
         public Material originalGround, mutedGround;
         private readonly HumanoidV03[] _actors = new HumanoidV03[3];
         private readonly Animator[] _animators = new Animator[3];
@@ -49,7 +49,7 @@ namespace ScrapNation.Presentation
             SetAction(1, "PickUp");
             SetAction(2, "Idle", .57f);
             nut.enabled = false;
-            SetContrast(contrast);
+            SetContrast(intensity);
         }
 
         public void SetAction(int actor, string action, float phase = 0)
@@ -64,11 +64,10 @@ namespace ScrapNation.Presentation
 
         }
 
-        public void SetContrast(bool enabled)
+        public void SetContrast(float value)
         {
-            contrast = enabled;
-            var material = enabled ? mutedGround : originalGround;
-            plate.sharedMaterial = bin.sharedMaterial = pile.sharedMaterial = intake.sharedMaterial = material;
+            intensity = Mathf.Clamp01(value);
+            GroundIntensity.Apply(intensity, mutedGround, plate, bin, pile, intake);
         }
 
         private void LateUpdate()
@@ -95,9 +94,23 @@ namespace ScrapNation.Presentation
                 var actor = _actors[i].transform;
                 var pos = actor.position;
                 pos.x += delta * stride * Mathf.Sign(actor.localScale.x);
-                if (stride > 0 && (pos.x >= 1.65f && actor.localScale.x > 0 ||
-                                   pos.x <= -2.9f && actor.localScale.x < 0))
-                    _animators[i].speed = 0;
+                float direction = Mathf.Sign(actor.localScale.x);
+                float overshoot = direction * (pos.x - (direction > 0 ? 1.65f : -2.9f));
+                if (stride > 0 && delta > 0 && overshoot >= 0)
+                {
+                    if (state.IsName("Carry"))
+                    {
+                        float boundaryPhase = state.normalizedTime - overshoot / stride;
+                        float contact = Mathf.Ceil(boundaryPhase * 2f - .0001f) * .5f;
+                        if (state.normalizedTime >= contact)
+                        {
+                            pos.x -= direction * stride * (state.normalizedTime - contact);
+                            SetAction(i, "Carry", contact);
+                            _animators[i].speed = 0;
+                        }
+                    }
+                    else _animators[i].speed = 0;
+                }
                 actor.position = pos;
             }
             nut.enabled = mechanic.Working && (mechanic.Appearance & Outfit.Tool) != 0;
@@ -115,7 +128,7 @@ namespace ScrapNation.Presentation
             if (GUILayout.Button("Kit")) actor.Dress(actor.Appearance == HumanoidV03.Mechanic ?
                 HumanoidV03.Yard | Outfit.Tool : HumanoidV03.Mechanic);
             if (GUILayout.Button("Walk")) SetAction(_selected, "Walk");
-            if (GUILayout.Button("Contrast")) SetContrast(!contrast);
+            if (GUILayout.Button($"Ground {intensity:0.0}")) SetContrast(GroundIntensity.Next(intensity));
             GUILayout.EndHorizontal();
         }
     }

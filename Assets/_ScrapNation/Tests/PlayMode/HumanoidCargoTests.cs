@@ -144,6 +144,23 @@ namespace ScrapNation.Tests
             File.WriteAllLines(Path.Combine(Output,"contacts.csv"),rows);
         }
 
+        [UnityTest] public IEnumerator LoadedStopsPlantBothSolesAndKeepHandle()
+        {
+            yield return null;
+            foreach (bool left in new[] { false, true })
+            foreach (var kit in new[] { HumanoidV03.Mechanic, HumanoidV03.Yard })
+            foreach (float contact in new[] { 0f, .5f })
+            {
+                _hero.FaceLeft(left);
+                _hero.Dress(kit);
+                Sample("Carry", contact);
+                Assert.True(_views["View_Cargo"].enabled);
+                Assert.Less(Vector2.Distance(Handle(), MarkedPoint("HandNear", false)) * Ppu, 1);
+                foreach (string side in new[] { "Near", "Far" })
+                    Assert.Less(Mathf.Abs(MarkedPoint("Foot" + side, true).y * Ppu), 4);
+            }
+        }
+
         private static void CheckHandWindow(float minimum, float maximum)
         {
             Assert.GreaterOrEqual(minimum, 55f, "free wrist too close to bail");

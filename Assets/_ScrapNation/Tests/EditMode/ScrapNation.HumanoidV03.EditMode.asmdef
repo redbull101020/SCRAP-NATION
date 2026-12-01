@@ -1,7 +1,9 @@
 {
   "name": "ScrapNation.HumanoidV03.EditMode",
   "references": [
-    "ScrapNation.HumanoidV03"
+    "ScrapNation.HumanoidV03",
+    "ScrapNation.Core",
+    "ScrapNation.Simulation"
   ],
   "includePlatforms": [
     "Editor"
