@@ -71,6 +71,95 @@ namespace ScrapNation.Tests
             }
         }
 
+        [UnityTest] public IEnumerator ReenabledViewSynchronizesWhilePaused()
+        {
+            Time.captureDeltaTime = 1f / 32; // Render between the 20 Hz simulation ticks.
+            var game = _yard.Session;
+            var view = _yard.collectors[0];
+            var animator = view.GetComponent<Animator>();
+            var hero = _yard.hero.GetComponent<Animator>();
+            var peer = _yard.collectors[1].GetComponent<Animator>();
+            var drawings = view.GetComponentsInChildren<SpriteRenderer>();
+            var hand = drawings.Single(r => r.name == "View_HandNear");
+            var cargo = drawings.Single(r => r.name == "View_Cargo");
+            var emptyHand = hand.sprite;
+
+            for (int frame = 0; frame < 400 && game.Read(0).Task != HaulTask.Carry; frame++)
+                yield return null;
+            var carrying = game.Read(0);
+            var oldPosition = view.transform.position;
+            Assert.AreEqual(HaulTask.Carry, carrying.Task);
+            Assert.Greater(carrying.Cargo, 0);
+            Assert.IsTrue(cargo.enabled && animator.GetCurrentAnimatorStateInfo(0).IsName("Carry"));
+            Assert.AreNotEqual(emptyHand, hand.sprite);
+            view.gameObject.SetActive(false);
+
+            // Pause on the return walk, with a fractional Idle sample on the active hero.
+            for (int frame = 0; frame < 600; frame++)
+            {
+                yield return null;
+                var npc = game.Read(0);
+                if (npc.Delivered > carrying.Delivered && npc.Task == HaulTask.Approach && npc.Left &&
+                    hero.GetCurrentAnimatorStateInfo(0).normalizedTime * 40f - game.Tick > .1f)
+                    break;
+            }
+            _yard.Pause(true);
+            var current = game.Read(0);
+            var other = game.Read(1);
+            int tick = game.Tick, pile = game.Pile, stock = game.Stock;
+            float heroPhase = hero.GetCurrentAnimatorStateInfo(0).normalizedTime;
+            float peerPhase = peer.GetCurrentAnimatorStateInfo(0).normalizedTime;
+            Assert.Greater(current.Delivered, carrying.Delivered);
+            Assert.AreEqual(HaulTask.Approach, current.Task);
+            Assert.IsTrue(current.Left);
+            Assert.Zero(current.Cargo);
+            Assert.AreNotEqual(carrying.X, current.X);
+            Assert.AreEqual(oldPosition, view.transform.position);
+            Assert.Greater(heroPhase * 40f - tick, .1f, "Pause must exercise a fractional sample.");
+
+            view.gameObject.SetActive(true);
+            yield return null;
+            Assert.AreEqual(current.X / (float)HaulRules.UnitsPerMetre, view.transform.position.x, .0001f);
+            Assert.Less(view.transform.localScale.x, 0);
+            var walking = animator.GetCurrentAnimatorStateInfo(0);
+            Assert.IsTrue(walking.IsName("Walk"));
+            Assert.AreEqual(current.Travel / 176f, walking.normalizedTime, .0001f);
+            Assert.AreEqual(emptyHand, hand.sprite);
+            Assert.IsFalse(cargo.enabled);
+            Assert.AreEqual(carrying.Id, game.Read(0).Id);
+            Assert.AreEqual(current, game.Read(0));
+            Assert.AreEqual(other, game.Read(1));
+            Assert.AreEqual(pile, game.Pile);
+            Assert.AreEqual(stock, game.Stock);
+            Assert.AreEqual(tick, game.Tick);
+            Assert.IsTrue(_yard.Paused);
+            Assert.AreEqual(heroPhase, hero.GetCurrentAnimatorStateInfo(0).normalizedTime, .00001f);
+            Assert.AreEqual(peerPhase, peer.GetCurrentAnimatorStateInfo(0).normalizedTime, .00001f);
+
+            Time.captureDeltaTime = 1f / HaulRules.Hz;
+            yield return null;
+            _yard.Pause(false);
+            yield return null;
+            Assert.AreEqual(tick + 1, game.Tick);
+            Assert.AreEqual(stock, game.Stock);
+            Assert.AreEqual(current.Delivered, game.Read(0).Delivered);
+            Assert.Greater(animator.GetCurrentAnimatorStateInfo(0).normalizedTime, walking.normalizedTime);
+
+            view.gameObject.SetActive(false);
+            _yard.Restart();
+            _yard.Pause(true);
+            view.gameObject.SetActive(true);
+            yield return null;
+            var fresh = _yard.Session;
+            Assert.AreNotSame(game, fresh);
+            Assert.Zero(fresh.Tick);
+            Assert.AreEqual(fresh.Read(0).X / (float)HaulRules.UnitsPerMetre, view.transform.position.x, .0001f);
+            Assert.Greater(view.transform.localScale.x, 0);
+            Assert.IsTrue(animator.GetCurrentAnimatorStateInfo(0).IsName("Idle"));
+            Assert.AreEqual(0f, animator.GetCurrentAnimatorStateInfo(0).normalizedTime, .0001f);
+            Assert.IsFalse(cargo.enabled);
+        }
+
         [UnityTest] public IEnumerator DeliveredSceneCompletesPausesRestartsAndRebinds()
         {
             var yard = _yard;

@@ -64,7 +64,13 @@ namespace ScrapNation.Presentation
 
         private void Update()
         {
-            if (Paused) return;
+            if (!Paused) AdvanceSimulation();
+            // The retained fraction keeps the displayed pose stable while a view rebinds on pause.
+            Show((float)System.Math.Min(1, _debt * HaulRules.Hz));
+        }
+
+        private void AdvanceSimulation()
+        {
             float input = _move.ReadValue<Vector2>().x;
             int axis = Mathf.Abs(input) > .15f ? System.Math.Sign(input) : 0;
             // Capture mode supplies a fixed duration per actual PlayerLoop frame.
@@ -76,8 +82,6 @@ namespace ScrapNation.Presentation
                 _debt -= 1.0 / HaulRules.Hz;
                 steps++;
             }
-            // Retain excess debt. Interpolation only advances the visual within a tick.
-            Show((float)System.Math.Min(1, _debt * HaulRules.Hz));
         }
 
         private static void Pose(HumanoidV03 view, Animator animator, int clip, float phase)
