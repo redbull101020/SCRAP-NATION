@@ -48,7 +48,7 @@ namespace ScrapNation.EditorArt
             Vector2 freeShift = points["Spine"] + hipShift +
                 (Vector2)(rotation*(freeShoulder-points["Spine"])) - freeShoulder;
             float armSwing = walking ? 1 - Mathf.Cos(2 * Mathf.PI * t) : 0;
-            var counterweight = Vector2.Lerp(new Vector2(304,-533),new Vector2(196+58*armSwing,-360+9*wave),lift);
+            var counterweight = Vector2.Lerp(new Vector2(328,-523),new Vector2(196+58*armSwing,-360+9*wave),lift);
             var freeWrist = Vector2.Lerp(points["Hand_Far"],counterweight,reach);
             Chain(points,angles,"UpperArm_Far","Forearm_Far","Hand_Far",freeWrist-freeShift,-1,lean,null);
 
