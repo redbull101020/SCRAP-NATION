@@ -31,9 +31,11 @@ namespace ScrapNation.Presentation
         private static readonly int PickUp = Animator.StringToHash("Base Layer.PickUp");
         private static readonly int Carry = Animator.StringToHash("Base Layer.Carry");
         public const float GraspPhase = .44f;
-        public const float CarryStridePx = 186;
+        public const float CarryStridePx = 228;
         public const float CarrySeconds = 1.25f;
         public const float PoseCut01 = .5f;
+        private const int ScarfAtNeck = 32;
+        private const int ScarfBehindReachingArm = 22;
         private Animator _animator;
         private Pose _pose;
         private int _blendState;
@@ -161,6 +163,11 @@ namespace ScrapNation.Presentation
                 if (slot == null || !slot.view) continue;
                 bool enabled = Valid && slot.visible;
                 if (Valid && slot.view.sprite != slot.pending) slot.view.sprite = slot.pending;
+                if (Valid && slot.name == "Scarf")
+                {
+                    int order = (_pose & Pose.Cargo) != 0 ? ScarfBehindReachingArm : ScarfAtNeck;
+                    if (slot.view.sortingOrder != order) slot.view.sortingOrder = order;
+                }
                 if (slot.view.enabled != enabled) slot.view.enabled = enabled;
             }
         }

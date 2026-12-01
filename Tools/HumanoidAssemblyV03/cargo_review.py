@@ -11,6 +11,56 @@ DEST = ROOT / "Docs/Development/Benchmarks/HumanoidCargo"
 FPS = 24
 SIZE = (768, 448)
 FLOOR = 409  # y=0 for the fixed orthographic camera at y=.96, half-height=1.16
+PLAYER_REVIEW_BASE = "c1bd467"
+
+
+def compare_silhouettes(frames, destination):
+    """Pair the same video phases, with one neutral height and one ground line."""
+    columns = (("PickUp", 15), ("PickUp", 27), ("PickUp", 38),
+               ("Carry", 7), ("Carry", 15), ("Carry", 22))
+    old_frames = {}
+    for action in ("PickUp", "Carry"):
+        path = (DEST / (action + ".mp4")).relative_to(ROOT).as_posix()
+        video = subprocess.check_output(["git", "show", PLAYER_REVIEW_BASE + ":" + path], cwd=ROOT)
+        indices = [i for name, i in columns if name == action]
+        select = "+".join(f"eq(n,{i})" for i in indices)
+        rgb = subprocess.run(["ffmpeg", "-v", "error", "-i", "pipe:0", "-vf", f"select='{select}'",
+                              "-fps_mode", "passthrough", "-pix_fmt", "rgb24", "-f", "rawvideo", "pipe:1"],
+                             input=video, check=True, stdout=subprocess.PIPE).stdout
+        size = SIZE[0]*SIZE[1]*3
+        if len(rgb) != len(indices)*size:
+            raise ValueError("Incomplete baseline recording: " + path)
+        for j, i in enumerate(indices):
+            old_frames[action, i] = Image.frombytes("RGB", SIZE, rgb[j*size:(j+1)*size])
+    with Image.open(frames/"PickUp/000.png") as neutral:
+        _, top, _, bottom = neutral.getchannel("A").getbbox()
+    pixels_per_unit = SIZE[1] / (2*1.16)
+    board = Image.new("RGB", (890, 824), "#272e30")
+    pen = ImageDraw.Draw(board)
+    font = ImageFont.load_default(size=16)
+    for row, (name, camera_x, stride) in enumerate((("Before", .38, 186), ("After", .53, 228))):
+        y = row*412
+        pen.text((10, y+4), name, font=font, fill="#ece6cf")
+        plate = backdrop()
+        for col, (action, i) in enumerate(columns):
+            if row:
+                with Image.open(frames/action/f"{i:03}.png") as actor:
+                    frame = plate.copy()
+                    frame.paste(actor, mask=actor.getchannel("A"))
+            else:
+                frame = old_frames[action, i]
+            travel = i/30*stride/360 if action == "Carry" else 0
+            root_x = round(SIZE[0]/2 + (travel-camera_x)*pixels_per_unit)
+            crop = frame.crop((root_x-155, 24, root_x+155, 422))
+            x = 72 + col*136
+            pen.text((x, y+23), f"{action} {i/FPS:.2f}s", font=font, fill="#d1d6d5")
+            for height, offset in ((160, 46), (96, 225), (64, 337)):
+                scale = height/(bottom-top)
+                image = crop.resize((round(crop.width*scale), round(crop.height*scale)), Image.Resampling.LANCZOS)
+                board.paste(image, (x+(132-image.width)//2, y+offset))
+                if col == 0:
+                    pen.text((8, y+offset), f"{height} px", font=font, fill="#d1d6d5")
+    board.save(destination/"silhouettes.jpg", quality=94)
 
 
 def backdrop():
@@ -27,7 +77,8 @@ def backdrop():
 def make_videos(frames, destination=DEST):
     with (frames / "contacts.csv").open() as stream:
         checks = list(csv.DictReader(stream))
-    if {(r["left"],r["kit"]) for r in checks} != {(f,k) for f in ("True","False") for k in ("Workshop","Yard")}:
+    cases = {(f,k) for f in ("True","False") for k in ("Workshop","Yard")}
+    if len(checks) != len(cases) or {(r["left"],r["kit"]) for r in checks} != cases:
         raise ValueError("Missing cargo contact checks")
     limits={"maxGripPx":1, "maxPlantDriftPx":1, "maxGroundMotionPx":.1, "joinPx":.3}
     for row in checks:
@@ -40,6 +91,10 @@ def make_videos(frames, destination=DEST):
         any(int(r["boundaryResets"])!=1 or not 0<=float(r["maxRootErrorPx"])<.05 or
             not 0<=float(r["handoffGripPx"])<1 for r in travel)):
         raise ValueError("Interactive scene travel check failed")
+    with (frames/"silhouette.csv").open() as stream:
+        silhouettes = list(csv.DictReader(stream))
+    if len(silhouettes) != len(cases) or {(r["left"],r["kit"]) for r in silhouettes} != cases:
+        raise ValueError("Incomplete silhouette measurements")
     destination.mkdir(parents=True, exist_ok=True)
     plate = backdrop()
     previews, stills, frame_ticks = [], [], []
@@ -58,8 +113,11 @@ def make_videos(frames, destination=DEST):
             for i, path in enumerate(files):
                 with Image.open(path) as raw:
                     actor = raw.convert("RGBA")
-                if actor.size != SIZE or not actor.getchannel("A").getbbox():
+                bounds = actor.getchannel("A").getbbox()
+                if actor.size != SIZE or not bounds:
                     raise ValueError(f"Empty or invalid camera image: {path}")
+                if min(bounds[:2]) <= 0 or bounds[2] >= SIZE[0] or bounds[3] >= SIZE[1]:
+                    raise ValueError(f"Silhouette clipped by the capture camera: {path}")
                 frame = plate.copy()
                 frame.paste(actor, (0,0), actor)
                 encoder.stdin.write(frame.tobytes())
@@ -69,7 +127,10 @@ def make_videos(frames, destination=DEST):
                 source_frame += 1
                 if i in keyframes:
                     # Identical camera crop for every key in a row, retaining ground and scale.
-                    stills.append(frame.crop((197,27,515,427)).resize((191,240), Image.Resampling.LANCZOS))
+                    crop = (160, 25, 520, 425)
+                    if bounds[0]<crop[0] or bounds[1]<crop[1] or bounds[2]>crop[2] or bounds[3]>crop[3]:
+                        raise ValueError(f"Phase sheet clips the actor: {path}")
+                    stills.append(frame.crop(crop).resize((216,240), Image.Resampling.LANCZOS))
             encoder.stdin.close()
             if encoder.wait():
                 raise RuntimeError(f"Encoding failed: {movie}")
@@ -89,7 +150,7 @@ def make_videos(frames, destination=DEST):
         encoded_ms=sum(frame.info["duration"] for frame in ImageSequence.Iterator(preview))
     if abs(encoded_ms-source_frame*1000/FPS)>5:
         raise ValueError(f"Preview timing differs from the recording: {encoded_ms} ms")
-    sheet=Image.new("RGB",(955,540),"#272e30")
+    sheet=Image.new("RGB",(1080,540),"#272e30")
     draw=ImageDraw.Draw(sheet)
     try:
         font=ImageFont.truetype("segoeui.ttf",17)
@@ -99,9 +160,10 @@ def make_videos(frames, destination=DEST):
         y=r*270
         draw.text((10,y+3),title,font=font,fill="#e6e2cf")
         for c in range(5):
-            sheet.paste(stills[r*5+c],(c*191,y+30))
+            sheet.paste(stills[r*5+c],(c*216,y+30))
     sheet.save(destination/"phases.jpg",quality=93)
-    for name in ("contacts.csv","scene-travel.csv"):
+    compare_silhouettes(frames, destination)
+    for name in ("contacts.csv","scene-travel.csv","silhouette.csv"):
         shutil.copyfile(frames/name,destination/name)
 
 

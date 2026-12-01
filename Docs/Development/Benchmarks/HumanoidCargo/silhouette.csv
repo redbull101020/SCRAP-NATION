@@ -1,0 +1,5 @@
+left,kit,maxShinFromVerticalDeg,minHandSeparationPx,minSwingSoleHeightPx,minHandleAheadOfBeltPx
+False,Workshop,33.14,215.59,71.00,33.00
+False,Yard,33.14,215.59,71.00,33.00
+True,Workshop,33.14,215.59,71.00,33.00
+True,Yard,33.14,215.59,71.00,33.00

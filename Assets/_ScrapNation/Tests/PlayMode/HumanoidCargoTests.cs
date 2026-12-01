@@ -144,6 +144,59 @@ namespace ScrapNation.Tests
             File.WriteAllLines(Path.Combine(Output,"contacts.csv"),rows);
         }
 
+        [UnityTest] public IEnumerator CargoSilhouetteAtContactAndPassingPoses()
+        {
+            yield return null;
+            var rows = new List<string> { "left,kit,maxShinFromVerticalDeg,minHandSeparationPx,minSwingSoleHeightPx,minHandleAheadOfBeltPx" };
+            var pelvis = _hero.transform.Find("Pelvis");
+            foreach (bool left in new[] { false, true })
+            foreach (bool boots in new[] { true, false })
+            {
+                _hero.FaceLeft(left);
+                _hero.Dress(boots ? HumanoidV03.Mechanic : HumanoidV03.Yard);
+                float facing = left ? -1 : 1;
+                float maxAngle = 0, minHands = float.MaxValue, minSwing = float.MaxValue, minLead = float.MaxValue;
+                for (int i = 40; i <= 55; i++)
+                {
+                    Sample("PickUp", i / 100f);
+                    foreach (string side in new[] { "Near", "Far" })
+                    {
+                        var ankle = _views["View_Foot" + side].transform.parent;
+                        float angle = Vector2.Angle(ankle.position - ankle.parent.position, Vector2.down);
+                        maxAngle = Mathf.Max(maxAngle, angle);
+                    }
+                    float lead = _views["View_HandNear"].transform.parent.position.x -
+                                 _views["View_HandFar"].transform.parent.position.x;
+                    minHands = Mathf.Min(minHands, facing * lead * Ppu);
+                    Assert.Less(_views["View_Scarf"].sortingOrder, _views["View_ForearmNear"].sortingOrder);
+                    Assert.Greater(_views["View_Scarf"].sortingOrder, _views["View_Jacket"].sortingOrder);
+                }
+                for (int i = 0; i < 96; i++)
+                {
+                    Sample("Carry", i / 96f);
+                    var belt = _views["View_Belt"].bounds;
+                    float clearance = facing * (Handle().x - (left ? belt.min.x : belt.max.x)) * Ppu;
+                    minLead = Mathf.Min(minLead, clearance);
+                    if (i == 24 || i == 72)
+                    {
+                        var swing = MarkedPoint(i == 24 ? "FootNear" : "FootFar", true);
+                        var planted = MarkedPoint(i == 24 ? "FootFar" : "FootNear", true);
+                        minSwing = Mathf.Min(minSwing, (swing.y - planted.y) * Ppu);
+                    }
+                }
+                Assert.Less(maxAngle, 42, "shin tilted across the planted boot during pickup");
+                Assert.Greater(minHands, 140, "free wrist competes with the lifting wrist");
+                Assert.Greater(minSwing, 55, "passing foot merges with the planted boot");
+                Assert.Greater(minLead, 28, "lantern handle merges with belt");
+                Sample("Idle", 0);
+                Assert.Greater(_views["View_Scarf"].sortingOrder, _views["View_SleeveNear"].sortingOrder);
+                Assert.That(pelvis.localPosition.x * Ppu, Is.EqualTo(0).Within(.01f), "cargo hip offset leaked into Idle");
+                rows.Add(FormattableString.Invariant($"{left},{(boots ? "Workshop" : "Yard")},{maxAngle:F2},{minHands:F2},{minSwing:F2},{minLead:F2}"));
+            }
+            Directory.CreateDirectory(Output);
+            File.WriteAllLines(Path.Combine(Output, "silhouette.csv"), rows);
+        }
+
         [UnityTest] public IEnumerator SceneTravelMatchesCarryPhaseAtHandoffAndTrackBoundary()
         {
             const int fps=23; // The pickup ends between displayed frames at this rate.
@@ -231,7 +284,7 @@ namespace ScrapNation.Tests
             bool record=Array.IndexOf(Environment.GetCommandLineArgs(),"-snV03Record")>=0;
             var camera=new GameObject("Cargo camera",typeof(Camera)).GetComponent<Camera>();
             camera.enabled=false; camera.orthographic=true; camera.orthographicSize=1.16f;
-            camera.transform.position=new Vector3(100.38f,.96f,-10);
+            camera.transform.position=new Vector3(100.53f,.96f,-10);
             camera.clearFlags=CameraClearFlags.SolidColor; camera.backgroundColor=Color.clear;
             camera.allowHDR=false; camera.allowMSAA=false;
             var oldRT=RenderTexture.active;
@@ -261,6 +314,8 @@ namespace ScrapNation.Tests
                         Assert.That(_views["View_HandNear"].sprite.name,Does.EndWith("_grip"));
                     }
                     if(!record) continue;
+                    // Offline capture samples several poses in one frame, before Unity's normal sorting update.
+                    UnityEngine.Rendering.SortingGroup.UpdateAllSortingGroups();
                     camera.Render(); RenderTexture.active=rt;
                     tex.ReadPixels(new Rect(0,0,width,height),0,0); tex.Apply();
                     File.WriteAllBytes(Path.Combine(Output,carry?"Carry":"PickUp",index.ToString("D3")+".png"),tex.EncodeToPNG());

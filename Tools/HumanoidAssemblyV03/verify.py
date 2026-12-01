@@ -92,7 +92,7 @@ def verify(frames,edit,play,movie,project,report=REPORT):
                     {"DiscreteCutDuringBlendAndRedress", "SceneSwitchesAndRecordsWhenRequested",
                      "EquipMirrorResumeAndIndependentInstances", "SeekInterruptionAndPausedOutfit",
                      "CargoContactAndPlantedSoles","PickupFlowsIntoCarryAndRecordsWhenRequested",
-                     "SceneTravelMatchesCarryPhaseAtHandoffAndTrackBoundary"})
+                     "SceneTravelMatchesCarryPhaseAtHandoffAndTrackBoundary","CargoSilhouetteAtContactAndPassingPoses"})
         assert expected <= cases.keys(),(mode,expected-cases.keys())
         results[mode]=cases
     evidence=dict(cameraFrames=len(list(frames.rglob("*.png"))),videoFrames=len(video_files),legacyRig=rig,
