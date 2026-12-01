@@ -67,7 +67,7 @@ namespace ScrapNation.Presentation
             var end = new WaitForEndOfFrame();
             int stages = 0, upgrades = 0, cursor = 0;
             string routeFinish = null;
-            bool cart = false, ironWorked = false, harpoonWorked = false;
+            bool cart = false, loadedCart = false, ironWorked = false, harpoonWorked = false;
             for (int frame = 0; frame < 5500; frame++)
             {
                 yield return end;
@@ -79,10 +79,16 @@ namespace ScrapNation.Presentation
                     if (!_yard.livingView.Gear(0).Cart.enabled) throw new InvalidOperationException("Missing cart");
                     Capture("cart"); cart = true;
                 }
+                if (!loadedCart && game.Read(0).Task == HaulTask.Carry && game.Read(0).Cargo > 0 && game.Read(0).Travel > 400)
+                {
+                    if (!_yard.livingView.Gear(0).Load.enabled) throw new InvalidOperationException("Missing cart load");
+                    Capture("loaded-cart");
+                    loadedCart = true;
+                }
                 for (int i = 0; i < game.Population; i++)
                 {
                     var n = game.Read(i);
-                    if (n.Trade != Trade.Picker || n.Plates == 0 || (stages & (1 << n.Plates)) != 0) continue;
+                    if (n.Trade != Trade.Picker || n.Task != HaulTask.Deposit || n.Plates == 0 || (stages & (1 << n.Plates)) != 0) continue;
                     var gear = _yard.livingView.Gear(i);
                     if (!gear.Shoulder.enabled || gear.Bracer.enabled != (n.Plates >= 2) || gear.Chest.enabled != (n.Plates >= 3))
                         throw new InvalidOperationException("Fittings diverged");
@@ -105,7 +111,7 @@ namespace ScrapNation.Presentation
                     if (e.Kind == YardEventKind.deposit && e.Trade == Trade.Harpooner) harpoonWorked = true;
                 }
                 if (!ironWorked || !harpoonWorked || game.Population != 4 || upgrades < 3) continue;
-                if (!cart || stages != 14) throw new InvalidOperationException("Incomplete equipment sequence");
+                if (!loadedCart || stages != 14) throw new InvalidOperationException("Incomplete equipment sequence");
                 if (routeFinish == null)
                 {
                     Capture("working");
