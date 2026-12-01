@@ -100,7 +100,7 @@ def main(revision, out, spike, baseline):
           "sourceSHA256":files, "evidenceSHA256":table, "color":color,"ensembleStop":end, "unity":(ROOT/"ProjectSettings/ProjectVersion.txt").read_text().strip(),
           "testCases":{m:tests(work/("P0"+m+".xml")) for m in ("Edit","Play")},
           "domainReload":False,"simulationHz":20,"initialPile":12,"capacity":1,"collectors":2,
-          "player":"Windows x64 Development","playerSHA256":digest(Path("ScrapNation.exe"),(work/"P0Player/ScrapNation.exe").read_bytes()),
+          "player":"Windows x64 Development","playerSHA256":digest(Path("ScrapNation.exe"),(ROOT/"Builds/P0Windows/ScrapNation.exe").read_bytes()),
           "smoke":(smoke/"success.txt").read_text(),"video":{"frames":312,"fps":24,"source":"Development Player framebuffer after HUD, consecutive frames from start"},
           "finish":rows[-1],"firstEmpty":next(r for r in rows if r["pile"]=="0"),"firstDeposit":next(r for r in rows if int(r["stock"])>0)}
     (out/"qa.json").write_text(json.dumps(qa,indent=2)+"\n",encoding="utf-8",newline="\n")

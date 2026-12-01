@@ -57,11 +57,11 @@ namespace ScrapNation.EditorArt
         public static void BuildWindows()
         {
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
-                scenes = new[] { ScenePath }, locationPathName = "Library/P0Player/ScrapNation.exe",
+                scenes = new[] { ScenePath }, locationPathName = "Builds/P0Windows/ScrapNation.exe",
                 target = BuildTarget.StandaloneWindows64, options = BuildOptions.Development
             });
-            if (report.summary.result != BuildResult.Succeeded)
-                throw new IOException("Player build: " + report.summary.result);
+            if (report == null || report.summary.result != BuildResult.Succeeded)
+                throw new IOException("Windows Player build failed; see the Editor build log.");
         }
     }
 }
