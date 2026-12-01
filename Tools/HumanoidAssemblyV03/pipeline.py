@@ -4,6 +4,7 @@ import subprocess
 import time
 from datetime import datetime, timezone
 
+from cargo_review import make_videos
 from prepare import ROOT, prepare
 from review import draw_review
 from verify import verify
@@ -30,12 +31,15 @@ def run(unity_cli="unity"):
         options = ["--", "-snV03Record"] if mode == "PlayMode" else []
         unity("test", ".", "--mode", mode, "--filter", "ScrapNation.Tests",
               "--timeout", "500", "--output", output / (mode + ".xml"), *options)
-    for directory in (frames, movie):
+    cargo = ROOT / "Library/HumanoidCargoFrames"
+    for directory in (frames, movie, cargo):
         for path in directory.rglob("*.png"):
             if path.stat().st_mtime < start - 1:
                 raise RuntimeError(f"Previous capture found in current evidence: {path}")
-    verify(frames, output / "EditMode.xml", output / "PlayMode.xml", movie, ROOT)
-    draw_review(frames, movie)
+    legacy = output / "IdleWalkWork"
+    verify(frames, output / "EditMode.xml", output / "PlayMode.xml", movie, ROOT, legacy)
+    draw_review(frames, movie, legacy)
+    make_videos(cargo)
     print(f"Unity logs and XML: {output.relative_to(ROOT)}")
 
 

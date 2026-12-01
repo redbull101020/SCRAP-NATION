@@ -9,9 +9,9 @@
 | Unity | Universal 2D, редактор [6000.6.11f1](ProjectSettings/ProjectVersion.txt), ревизия `34837772f4f8` |
 | Проект в main | [Assets](Assets/), [Packages](Packages/) и [ProjectSettings](ProjectSettings/) хранятся вместе с документацией. Версии зависимостей зафиксированы в [packages-lock.json](Packages/packages-lock.json). |
 | Backend симуляции | Не выбран; решение после P0 ECS-spike |
-| Арт-направление | Закреплены [гибридная анимация](Docs/Architecture/Decisions/0002-hybrid-humanoid-animation.md) и [пайплайн героя](Docs/Development/CharacterAnimationPipeline.md). В исправленной V03 один совместимый rig обслуживает два комплекта и три действия. Арт-кандидат ожидает просмотра. |
+| Арт-направление | Закреплены [гибридная анимация](Docs/Architecture/Decisions/0002-hybrid-humanoid-animation.md) и [пайплайн героя](Docs/Development/CharacterAnimationPipeline.md). В исправленной V03 один совместимый rig обслуживает два комплекта и пять действий, включая [подъём и перенос фонаря](Docs/Development/Benchmarks/003-cargo-actions.md). Арт-кандидат ожидает просмотра. |
 | Импорт и компиляция | Unity 6000.6.11f1 дважды собрала текущую V03 в диагностической копии. Подтверждены 16 исторических Transform и все пути клипов Idle/Walk/Work. |
-| Play Mode и автоматические тесты | Прошли 12/12 EditMode и 4/4 PlayMode, включая два входа с выключенным Domain Reload. Сняты 557 изображений и [9 секунд Play Mode](Docs/Development/Benchmarks/HumanoidAssemblyV03Revision/assembly.mp4). [Измерения и ограничения](Docs/Development/Benchmarks/002-hybrid-animation-validation.md). |
+| Play Mode и автоматические тесты | Прошли 12/12 EditMode и 6/6 PlayMode, включая два входа с выключенным Domain Reload. Проверены хват, неподвижность груза до отрыва, стык двух новых действий и опора стоп в двух комплектах и направлениях. [Подъём, переноска и измерения](Docs/Development/Benchmarks/003-cargo-actions.md). |
 | Играбельный билд / плейтесты | Не подтверждены |
 
 ## Текущая цель

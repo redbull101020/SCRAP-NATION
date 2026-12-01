@@ -26,7 +26,8 @@ namespace ScrapNation.EditorArt
         [Serializable] public class Variant { public string variant,file; public Markers markers; }
         [Serializable] public class Slot { public string name,bone; public int order,left,top,width,height; public Variant[] variants; }
         [Serializable] public class Slice { public string name; public int x,y,w,h; }
-        [Serializable] public class Layout { public Joint[] joints; public Slot[] slots; public Slice[] slices; public int ppu; public int[] ground; }
+        [Serializable] public class Cargo { public string file; public int[] grip; public int soleY,order; }
+        [Serializable] public class Layout { public Cargo cargo; public Joint[] joints; public Slot[] slots; public Slice[] slices; public int ppu; public int[] ground; }
         public static Layout ReadLayout() => JsonUtility.FromJson<Layout>(File.ReadAllText("Tools/HumanoidAssemblyV03/layout.json"));
 
         // The versioned serializer updates known assets in place; unknown destinations are rejected.
@@ -85,7 +86,7 @@ namespace ScrapNation.EditorArt
             Layout layout = ReadLayout();
             ValidateLayout(layout);
             string controllerPath = Output + "HumanoidV03.controller";
-            string[] actions = {"Idle","Walk","Work"};
+            string[] actions = {"Idle","Walk","Work","PickUp","Carry"};
             var outputs=actions.Select(a=>Output+a+".anim").Concat(new[]{Prefab,ScenePath,controllerPath}).ToArray();
             foreach (string path in outputs) EnsureOutput(path);
             if (File.Exists(Receipt))
@@ -109,8 +110,8 @@ namespace ScrapNation.EditorArt
                 bool top = string.IsNullOrEmpty(j.parent);
                 bone.SetParent(top ? root.transform : bones[j.parent],false);
                 var point = new Vector2(j.x,-j.y);
-                var origin = top ? new Vector2(layout.ground[0],-layout.ground[1]) : coords[j.parent];
-                bone.localPosition = (point-origin)/layout.ppu;
+                var parentOrigin = top ? new Vector2(layout.ground[0],-layout.ground[1]) : coords[j.parent];
+                bone.localPosition = (point-parentOrigin)/layout.ppu;
                 bones.Add(j.name,bone);
                 coords.Add(j.name,point);
                 paths.Add(j.name, AnimationUtility.CalculateTransformPath(bone,root.transform));
@@ -142,6 +143,20 @@ namespace ScrapNation.EditorArt
                     throw new InvalidDataException("Missing required drawing in "+s.name);
                 drawingSlots.Add(slot);
             }
+            var cargo = layout.cargo;
+            var lantern = sprites[cargo.file];
+            var anchor = new GameObject("CargoAnchor").transform;
+            anchor.SetParent(root.transform, false);
+            var origin = new Vector2(layout.ground[0], -layout.ground[1]);
+            var floorGrip = new Vector2(397, origin.y + cargo.soleY - cargo.grip[1]);
+            anchor.localPosition = (floorGrip - origin) / layout.ppu;
+            var load = new GameObject("View_Cargo", typeof(SpriteRenderer)).GetComponent<SpriteRenderer>();
+            load.transform.SetParent(anchor, false);
+            var grip = new Vector2(cargo.grip[0], lantern.rect.height - cargo.grip[1]);
+            load.transform.localPosition = (lantern.pivot - grip) / layout.ppu;
+            load.sortingOrder = cargo.order;
+            load.sharedMaterial = AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
+            drawingSlots.Add(new DrawingSlot {name="Cargo", view=load, basic=lantern});
             root.GetComponent<HumanoidV03>().Configure(drawingSlots.ToArray());
             var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(controllerPath);
             if (!controller) controller = AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
@@ -154,7 +169,7 @@ namespace ScrapNation.EditorArt
                 if (!clip) { clip = new AnimationClip(); AssetDatabase.CreateAsset(clip,path); }
                 clip.ClearCurves();
                 clip.name = action;
-                V03Motion.Author(clip,action,coords,paths,bones["Pelvis"].localPosition.y);
+                V03Motion.Author(clip,action,coords,paths,bones["Pelvis"].localPosition.y,origin,floorGrip);
                 Mark(path);
                 EditorUtility.SetDirty(clip);
                 var state = machine.states.Select(s=>s.state).FirstOrDefault(s=>s.name==action) ?? machine.AddState(action);
@@ -171,9 +186,20 @@ namespace ScrapNation.EditorArt
                     var transition = source.AddTransition(target);
                     transition.hasExitTime = false;
                     transition.hasFixedDuration = true;
-                    transition.duration = .16f;
+                    bool cargoCut = source.name == "PickUp" || target.name == "PickUp" ||
+                                    source.name == "Carry" || target.name == "Carry";
+                    transition.duration = cargoCut ? 0 : .16f;
                     transition.AddCondition(AnimatorConditionMode.If,0,target.name);
                 }
+            }
+            var pickup = machine.states.Single(s => s.state.name == "PickUp").state;
+            var carry = machine.states.Single(s => s.state.name == "Carry").state;
+            if (!pickup.transitions.Any(t => t.destinationState == carry && t.hasExitTime))
+            {
+                var finish = pickup.AddTransition(carry);
+                finish.hasExitTime = true;
+                finish.exitTime = 1;
+                finish.duration = 0;
             }
             var animator = root.GetComponent<Animator>();
             animator.runtimeAnimatorController = controller;

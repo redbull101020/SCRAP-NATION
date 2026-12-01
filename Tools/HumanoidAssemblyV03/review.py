@@ -32,8 +32,8 @@ def paste(im,layer,x,y):
 def scaled(im,factor):
     return im.resize((round(im.width*factor),round(im.height*factor)),Image.Resampling.LANCZOS)
 
-def draw_review(frames,movie):
-    REPORT.mkdir(parents=True,exist_ok=True)
+def draw_review(frames,movie,report=REPORT):
+    report.mkdir(parents=True,exist_ok=True)
     def frame(action="Idle",kit="Shop",direction="R",i=0):
         return Image.open(frames/f"{action}_{kit}_{direction}/{i:03}.png").convert("RGBA")
     neutral=frame()
@@ -54,7 +54,7 @@ def draw_review(frames,movie):
                     x,y=i%8*118,i//8*160+52
                     hero(sheet,frame(act,kit,side,i),x+59,y+134,126)
                     label(sheet,(x+8,y+139),f"{i:02}  ·  {i/count:.2f}",11,MUTED)
-                sheet.save(REPORT/f"{act}-{kit}-{side}.jpg",quality=92)
+                sheet.save(report/f"{act}-{kit}-{side}.jpg",quality=92)
         edges={"Idle":[.68,.75],"Walk":[.05,.44,.55,.94],"Work":[.29,.71]}[act]
         sheet=Image.new("RGB",(len(edges)*238,436),BG)
         label(sheet,(12,8),act+"   ·   key −0.001 / +0.001",18)
@@ -64,7 +64,7 @@ def draw_review(frames,movie):
                     x,y=n*238+k*116,38+j*198
                     hero(sheet,frame(act,kit,"R",count+n*2+k),x+58,y+164,155)
                     label(sheet,(x+6,y+169),f"{kit}   {e+(.001 if k else -.001):.3f}",11)
-        sheet.save(REPORT/f"{act}-edges.jpg",quality=94)
+        sheet.save(report/f"{act}-edges.jpg",quality=94)
     world=Image.open(SOURCES["world"]).convert("RGB")
     sizes=Image.new("RGB",(900,674),BG)
     label(sizes,(20,10),"Camera readability   /   one neutral scale",23)
@@ -80,7 +80,7 @@ def draw_review(frames,movie):
                 hero(panel,frame(act,kit,"R",COUNTS[act]//3),col*300+48+100*k,178,h)
             label(panel,(col*300+12,183),f"{h} px",13,"#483c34" if row==0 else INK)
         sizes.paste(panel,(0,y))
-    sizes.save(REPORT/"readability.png")
+    sizes.save(report/"readability.png")
     compare=Image.new("RGB",(1040,490),BG)
     label(compare,(20,12),"SCRAP NATION    /    Humanoid assembly V03",26)
     ref=Image.open(REGISTERED/"ReferenceV01.png")
@@ -90,7 +90,7 @@ def draw_review(frames,movie):
         hero(compare,frame(act,kit,"R",idx),col*208+104,421,350)
     for i,title in enumerate(["V01 · approved art","V03 · neutral","Walk · transfer","Work · torque","Yard · stance"]):
         label(compare,(14+208*i,440),title,16)
-    compare.save(REPORT/"comparison.png")
+    compare.save(report/"comparison.png")
     previous=Image.open(REPORT.parent/"HumanoidAssemblyV03/comparison.png")
     revision=Image.new("RGB",(832,884),BG)
     for row,(material,caption) in enumerate(((previous,"V03  /  4621c25"),(compare,"V03  /  revised"))):
@@ -99,7 +99,7 @@ def draw_review(frames,movie):
         revision.paste(material.crop((208,48,1040,438)),(0,y+28))
         for col,caption in enumerate(("Idle  0.000","Walk  0.625","Work  0.500","Yard walk  0.375")):
             label(revision,(col*208+12,y+417),caption,14)
-    revision.save(REPORT/"revision.png")
+    revision.save(report/"revision.png")
     # Archived V02 tiles used one neutral scale: 160 px scaled from 150 to 104 px wide.
     legacy=Image.new("RGB",(600,362),BG)
     for col,(action,phase) in enumerate((("Idle",0),("Walk",.625),("Work",.5))):
@@ -113,7 +113,7 @@ def draw_review(frames,movie):
         label(legacy,(col*200+42,335),f"{action}   {phase:.3f}",14)
     label(legacy,(12,8),"V02  /  archived phase sheets",20)
     label(legacy,(12,184),"V03  /  revised camera",20)
-    legacy.save(REPORT/"v02-v03.png")
+    legacy.save(report/"v02-v03.png")
     heads=Image.new("RGB",(1000,270),"#56534c")
     for i in range(5):
         img=Image.open(frames/(f"Head{i}.png" if i<4 else "Portrait.png"))
@@ -121,7 +121,7 @@ def draw_review(frames,movie):
         head=img.crop((112,8,242,115)).resize((194,171),Image.Resampling.LANCZOS)
         paste(heads,head,i*200,45)
         label(heads,(i*200+8,225),["Face","Hair","Goggles","Both","V01 fallback"][i])
-    heads.save(REPORT/"head.png")
+    heads.save(report/"head.png")
     layout=json.loads((HERE/"layout.json").read_text())
     rig=Image.new("RGB",(900,776),BG)
     author=Image.open(REGISTERED/"ReferenceV01.png")
@@ -140,10 +140,10 @@ def draw_review(frames,movie):
     for i,j in enumerate(joints.values()):
         label(rig,(500,64+i*32),f"{j['name']}  ({j['x']}, {j['y']})",17)
     label(rig,(500,610),"Near wrist → glove + spanner"); label(rig,(500,642),"Ankle → bare / boot × plant / lift")
-    rig.save(REPORT/"rig.png")
+    rig.save(report/"rig.png")
     # Only the labels are composited. The scene, movement and switches below
     # were recorded on the same two instances during a PlayMode run.
-    output=REPORT/"assembly.mp4"
+    output=report/"assembly.mp4"
     cmd=["ffmpeg","-v","error","-y","-f","rawvideo","-pixel_format","rgb24","-video_size","896x480","-framerate","24","-i","-","-c:v","libx264","-crf","18","-pix_fmt","yuv420p","-movflags","+faststart",str(output)]
     with subprocess.Popen(cmd,stdin=subprocess.PIPE) as proc:
         cues={0:"Idle",48:"Walk   /   travel",72:"Walk   /   mirror",96:"Work   /   spanner",

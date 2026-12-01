@@ -240,6 +240,22 @@ def prepare():
     pen.regular_polygon((16,16,5),6,rotation=30,fill="#c29359",outline="#352a20",width=1)
     pen.ellipse((15,15,17,17),fill="#56483d")
     outputs[REGISTERED/"ReviewNut.png"]=encode(nut)
+    region=[1323,836,1410,1003]
+    lantern=images["tools"].crop(region)
+    outline=[(17,13),(30,9),(50,9),(62,12),(68,19),(71,48),(68,54),(73,58),
+             (83,64),(84,74),(81,79),(81,118),(77,128),(68,134),(70,149),
+             (63,154),(46,157),(24,153),(19,149),(19,134),(12,128),(9,121),
+             (8,79),(4,76),(5,65),(12,60),(20,54),(17,50)]
+    mask=Image.new("L",lantern.size)
+    pen=ImageDraw.Draw(mask)
+    pen.polygon(outline,fill=255)
+    pen.polygon([(31,26),(53,26),(55,38),(45,36),(39,37),(29,43)],fill=0)
+    lantern.putalpha(ImageChops.multiply(lantern.getchannel("A"),mask))
+    lantern=lantern.resize((102,196),Image.Resampling.LANCZOS)
+    outputs[REGISTERED/"SalvagedLantern.png"]=encode(lantern)
+    base=lantern.getchannel("A").point(lambda a:255 if a>127 else 0).getbbox()[3]
+    layout["cargo"]=dict(file="SalvagedLantern",source="tools",region=region,outline=outline,
+                         size=[102,196],grip=[50,21],soleY=base,order=26)
     # A single texture also avoids per-renderer texture aliasing observed in URP 2D.
     pieces=[(path.stem,Image.open(BytesIO(data))) for path,data in outputs.items()]
     atlas=Image.new("RGBA",(2048,2048))

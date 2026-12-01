@@ -41,6 +41,7 @@
   "ArtSource/Characters/Humanoid/Generated/V03/Registered/ReferenceV01.png": "3489febed0259c24bbbc74e524206d06b464f6fdd7498e68b2ffde661321a967",
   "ArtSource/Characters/Humanoid/Generated/V03/Registered/GroundScale.png": "eba1132b538264049c3dd2caf0834a0d1d57db6d70a7c83672ede06d87fe45a4",
   "ArtSource/Characters/Humanoid/Generated/V03/Registered/ReviewNut.png": "a5c7568886eae8a9b50f4a0291db52547ba16e04fba3e329054c35f112a028ca",
-  "Assets/_ScrapNation/Art/HumanoidAssemblyV03/AssemblyAtlas.png": "2f97c564fd1f45638347e33d8465fb146ce76e16b904a7ebae0766e9d7bb3448",
-  "Tools/HumanoidAssemblyV03/layout.json": "7c5d0d644258fdfc3f4042ca316ca60b78726ca2982ef52d9e748cd6822b028f"
+  "ArtSource/Characters/Humanoid/Generated/V03/Registered/SalvagedLantern.png": "be2b33cbbac306e1b6dea0dcb3d0e1287e5032a2c7180e6218c50d3ba6f5b934",
+  "Assets/_ScrapNation/Art/HumanoidAssemblyV03/AssemblyAtlas.png": "cf984018d2989d4ec5948c704d67e4220703827ac969f3ed1062aa1e5a728c9e",
+  "Tools/HumanoidAssemblyV03/layout.json": "ab20cd2567fbff8afcf7fbd09efecef512e6b0dd88df885db03919bd5a80ad91"
 }

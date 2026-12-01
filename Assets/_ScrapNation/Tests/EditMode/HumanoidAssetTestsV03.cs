@@ -29,7 +29,7 @@ namespace ScrapNation.Tests
         [Test] public void AllBindingsResolveAndClipsOwnOnlyPose()
         {
             var clips=_hero.GetComponent<Animator>().runtimeAnimatorController.animationClips;
-            Assert.That(clips.Select(c=>c.name),Is.EquivalentTo(new[]{"Idle","Walk","Work"}));
+            Assert.That(clips.Select(c=>c.name),Is.EquivalentTo(new[]{"Idle","Walk","Work","PickUp","Carry"}));
             foreach(var c in clips)
             {
                 Assert.IsEmpty(AnimationUtility.GetObjectReferenceCurveBindings(c));
@@ -107,14 +107,19 @@ namespace ScrapNation.Tests
         {
             for(int i=0;i<2;i++)
             {
-                yield return new EnterPlayMode();
+                bool reload = !EditorSettings.enterPlayModeOptionsEnabled ||
+                    (EditorSettings.enterPlayModeOptions & EnterPlayModeOptions.DisableDomainReload) == 0;
+                yield return new EnterPlayMode(reload);
+                Assert.True(Application.isPlaying, "Editor did not enter session " + (i+1));
                 var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_ScrapNation/Experiments/HumanoidAssemblyV03/SN_Humanoid_V03.prefab");
                 var actor=Object.Instantiate(prefab).GetComponent<HumanoidV03>();
                 Assert.AreEqual(HumanoidV03.Mechanic,actor.Appearance);
                 actor.Dress(HumanoidV03.Yard);
                 yield return null;
-                Object.Destroy(actor.gameObject);
+                Assert.AreEqual(HumanoidV03.Yard,actor.Appearance);
                 yield return new ExitPlayMode();
+                Assert.False(Application.isPlaying);
+                Assert.True(!actor, "Exiting Play Mode must release the instance");
             }
         }
     }

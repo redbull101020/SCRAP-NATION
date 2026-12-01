@@ -8,10 +8,10 @@ from PIL import Image, ImageChops, ImageStat
 from verify_rig import verify_rig, PREFAB
 from prepare import ART, HERE, REGISTERED, REPORT, ROOT, digest
 
-def verify(frames,edit,play,movie,project):
+def verify(frames,edit,play,movie,project,report=REPORT):
     rig = verify_rig(project / PREFAB)
     receipt=(project/"Tools/HumanoidAssemblyV03/baked.sha256").read_text().splitlines()
-    assert len(receipt)==6, "Expected prefab, scene, controller and three clips"
+    assert len(receipt)==8, "Expected prefab, scene, controller and five clips"
     for line in receipt:
         fingerprint,path=line.split(" ",1)
         assert digest((project/path).read_text(encoding="utf-8-sig").encode("utf-8"))==fingerprint,path
@@ -25,6 +25,13 @@ def verify(frames,edit,play,movie,project):
         x,y,w,h=s["x"],atlas.height-s["y"]-s["h"],s["w"],s["h"]
         piece=Image.open(REGISTERED/(s["name"]+".png"))
         assert atlas.crop((x,y,x+w,y+h)).tobytes()==piece.tobytes(),s["name"]
+    cargo=layout["cargo"]
+    with Image.open(REGISTERED/(cargo["file"]+".png")) as lamp:
+        alpha=lamp.getchannel("A")
+        assert list(lamp.size)==cargo["size"] and alpha.getpixel(tuple(cargo["grip"]))>127, "Handle marker outside lantern"
+        assert alpha.point(lambda v:255 if v>127 else 0).getbbox()[3]==cargo["soleY"], "Lantern ground registration"
+    order={s["name"]:s["order"] for s in layout["slots"]}
+    assert cargo["order"] not in order.values() and order["SleeveNear"] < cargo["order"] < order["HandNear"]
     neutral=Image.new("RGBA",tuple(layout["canvas"]))
     for s in sorted(layout["slots"],key=lambda row:row["order"]):
         name=s["name"]
@@ -83,14 +90,15 @@ def verify(frames,edit,play,movie,project):
         expected = ({"AllBindingsResolveAndClipsOwnOnlyPose", "MissingMandatoryGripHidesWholeActorAndRecovers",
                      "TwoConsecutivePlaySessions"} if mode=="EditMode" else
                     {"DiscreteCutDuringBlendAndRedress", "SceneSwitchesAndRecordsWhenRequested",
-                     "EquipMirrorResumeAndIndependentInstances", "SeekInterruptionAndPausedOutfit"})
+                     "EquipMirrorResumeAndIndependentInstances", "SeekInterruptionAndPausedOutfit",
+                     "CargoContactAndPlantedSoles","PickupFlowsIntoCarryAndRecordsWhenRequested"})
         assert expected <= cases.keys(),(mode,expected-cases.keys())
         results[mode]=cases
     evidence=dict(cameraFrames=len(list(frames.rglob("*.png"))),videoFrames=len(video_files),legacyRig=rig,
                   neutralMeanRgbError=[round(e,2) for e in rgb_error],contacts=checks,tests=results)
-    REPORT.mkdir(parents=True,exist_ok=True)
-    (REPORT/"contacts.csv").write_bytes((frames/"contacts.csv").read_bytes())
-    (REPORT/"checks.json").write_text(json.dumps(evidence,indent=2)+"\n",encoding="utf-8")
+    report.mkdir(parents=True,exist_ok=True)
+    (report/"contacts.csv").write_bytes((frames/"contacts.csv").read_bytes())
+    (report/"checks.json").write_text(json.dumps(evidence,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(evidence,indent=2))
 
 if __name__=="__main__":

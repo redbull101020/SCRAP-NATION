@@ -1,0 +1,186 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using NUnit.Framework;
+using ScrapNation.Presentation;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.TestTools;
+using Object = UnityEngine.Object;
+
+namespace ScrapNation.Tests
+{
+    public sealed class HumanoidCargoTests
+    {
+        private const string Folder = "Assets/_ScrapNation/Experiments/HumanoidAssemblyV03/";
+        private const string Output = "Library/HumanoidCargoFrames";
+        private const float Ppu = 360;
+        [Serializable] private class Markers { public int[] grip, sole; }
+        [Serializable] private class Variant { public string file; public Markers markers; }
+        [Serializable] private class Slot { public Variant[] variants; }
+        [Serializable] private class Cargo { public int[] grip; public int soleY; }
+        [Serializable] private class Layout { public Slot[] slots; public Cargo cargo; }
+        private HumanoidV03 _hero;
+        private Animator _anim;
+        private Dictionary<string,SpriteRenderer> _views;
+        private Dictionary<string,Markers> _markers;
+        private Layout _layout;
+
+        [SetUp] public void CreateHero()
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(Folder+"SN_Humanoid_V03.prefab");
+            _hero = Object.Instantiate(prefab).GetComponent<HumanoidV03>();
+            _anim = _hero.GetComponent<Animator>();
+            _views = _hero.GetComponentsInChildren<SpriteRenderer>().ToDictionary(v=>v.name);
+            _layout = JsonUtility.FromJson<Layout>(File.ReadAllText("Tools/HumanoidAssemblyV03/layout.json"));
+            _markers = _layout.slots.SelectMany(s=>s.variants).ToDictionary(v=>Path.GetFileNameWithoutExtension(v.file),v=>v.markers);
+        }
+        [TearDown] public void RemoveHero() => Object.Destroy(_hero.gameObject);
+
+        private Vector2 Pixel(string name, int[] marker)
+        {
+            var view=_views["View_"+name];
+            var sprite=view.sprite;
+            return view.transform.TransformPoint((new Vector2(marker[0],sprite.rect.height-marker[1])-sprite.pivot)/sprite.pixelsPerUnit);
+        }
+        private Vector2 MarkedPoint(string name, bool sole)
+        {
+            var markers=_markers[_views["View_"+name].sprite.name];
+            return Pixel(name,sole ? markers.sole : markers.grip);
+        }
+        private Vector2 Handle() => Pixel("Cargo",_layout.cargo.grip);
+        private void Sample(string name,float phase)
+        {
+            _anim.Play(Animator.StringToHash("Base Layer."+name),0,phase);
+            _anim.Update(0);
+            _hero.SyncPose();
+        }
+
+        [UnityTest] public IEnumerator CargoContactAndPlantedSoles()
+        {
+            yield return null;
+            Directory.CreateDirectory(Output);
+            var rows=new List<string>{"left,kit,maxGripPx,maxPlantDriftPx,maxGroundMotionPx,joinPx"};
+            foreach (bool left in new[]{false,true})
+            foreach (bool boots in new[]{true,false})
+            {
+                _hero.transform.position=Vector3.zero;
+                _hero.FaceLeft(left);
+                _hero.Dress(boots ? HumanoidV03.Mechanic : HumanoidV03.Yard);
+                Sample("PickUp",0);
+                Vector2 ground=Handle();
+                Assert.That(Pixel("Cargo",new[]{_layout.cargo.grip[0],_layout.cargo.soleY}).y*Ppu,Is.EqualTo(0).Within(.1));
+                Vector2[] planted={MarkedPoint("FootNear",true),MarkedPoint("FootFar",true)};
+                float maxGrip=0, maxPlant=0, maxGround=0;
+                for (int i=0;i<=99;i++)
+                {
+                    float t=i/100f;
+                    Sample("PickUp",t);
+                    Assert.True(_views["View_Cargo"].enabled);
+                    Assert.AreEqual(t>=HumanoidV03.GraspPhase,_views["View_HandNear"].sprite.name.EndsWith("_grip"));
+                    if (t >= .40f && t <= .55f)
+                    {
+                        var wrist=_views["View_HandFar"].transform.parent;
+                        Assert.Less(Quaternion.Angle(wrist.localRotation,Quaternion.identity),5,"free glove folded back across forearm");
+                        var freeHand=_views["View_HandFar"].bounds;
+                        var boot=_views["View_FootFar"].bounds;
+                        Assert.Greater((freeHand.min.y-boot.max.y)*Ppu,35,"free hand overlaps far footwear");
+                    }
+                    if(t<=.52f) maxGround=Mathf.Max(maxGround,Vector2.Distance(ground,Handle())*Ppu);
+                    if(t>=HumanoidV03.GraspPhase) maxGrip=Mathf.Max(maxGrip,Vector2.Distance(Handle(),MarkedPoint("HandNear",false))*Ppu);
+                    maxPlant=Mathf.Max(maxPlant,Vector2.Distance(planted[0],MarkedPoint("FootNear",true))*Ppu,
+                        Vector2.Distance(planted[1],MarkedPoint("FootFar",true))*Ppu);
+                }
+                var end=Handle();
+                var transforms=_hero.GetComponentsInChildren<Transform>().Where(t=>t!=_hero.transform && !t.name.StartsWith("View_")).ToArray();
+                var positions=transforms.Select(t=>t.position).ToArray();
+                Sample("Carry",0);
+                float join=Vector2.Distance(end,Handle())*Ppu;
+                for(int i=0;i<positions.Length;i++)
+                    Assert.Less(Vector3.Distance(transforms[i].position,positions[i])*Ppu,.3f,transforms[i].name+" handoff");
+                Vector2 stance=Vector2.zero;
+                for(int i=0;i<96;i++)
+                {
+                    float t=i/96f;
+                    _hero.transform.position=Vector3.right*(left?-1:1)*t*HumanoidV03.CarryStridePx/Ppu;
+                    Sample("Carry",t);
+                    maxGrip=Mathf.Max(maxGrip,Vector2.Distance(Handle(),MarkedPoint("HandNear",false))*Ppu);
+                    string foot=t<.5f ? "FootFar" : "FootNear";
+                    Vector2 sole=MarkedPoint(foot,true);
+                    if(i==0 || i==48) stance=sole;
+                    maxPlant=Mathf.Max(maxPlant,Vector2.Distance(sole,stance)*Ppu);
+                    Assert.Less(Mathf.Abs(sole.y*Ppu),4,foot);
+                }
+                Assert.Less(maxGrip,1,"hand / handle, author pixels");
+                Assert.Less(maxGround,.1f,"cargo moved before lift");
+                Assert.Less(maxPlant,1,"sole drift, author pixels");
+                Assert.Less(join,.3f,"handoff moved cargo");
+                rows.Add(FormattableString.Invariant($"{left},{(boots?"Workshop":"Yard")},{maxGrip:F5},{maxPlant:F5},{maxGround:F5},{join:F5}"));
+                var cargo=_views["View_Cargo"].transform;
+                var saved=cargo.localPosition;
+                cargo.localPosition+=Vector3.right*4/Ppu;
+                Assert.Greater(Vector2.Distance(Handle(),MarkedPoint("HandNear",false))*Ppu,3);
+                cargo.localPosition=saved;
+                Sample("Idle",0); Assert.False(_views["View_Cargo"].enabled);
+            }
+            File.WriteAllLines(Path.Combine(Output,"contacts.csv"),rows);
+        }
+
+        [UnityTest] public IEnumerator PickupFlowsIntoCarryAndRecordsWhenRequested()
+        {
+            yield return null;
+            const int fps=24, width=768, height=448;
+            bool record=Array.IndexOf(Environment.GetCommandLineArgs(),"-snV03Record")>=0;
+            var camera=new GameObject("Cargo camera",typeof(Camera)).GetComponent<Camera>();
+            camera.enabled=false; camera.orthographic=true; camera.orthographicSize=1.16f;
+            camera.transform.position=new Vector3(100.38f,.96f,-10);
+            camera.clearFlags=CameraClearFlags.SolidColor; camera.backgroundColor=Color.clear;
+            camera.allowHDR=false; camera.allowMSAA=false;
+            var oldRT=RenderTexture.active;
+            var rt=record ? new RenderTexture(width,height,24,RenderTextureFormat.ARGB32) : null;
+            var tex=record ? new Texture2D(width,height,TextureFormat.RGBA32,false) : null;
+            try
+            {
+                if(record)
+                {
+                    camera.targetTexture=rt;
+                    foreach(string action in new[]{"PickUp","Carry"}) Directory.CreateDirectory(Path.Combine(Output,action));
+                }
+                _hero.transform.position=Vector3.right*100;
+                Sample("PickUp",0);
+                int pickupFrames=0,carryFrames=0;
+                for(int i=0;i<160 && carryFrames<90;i++)
+                {
+                    if(i>0) { _anim.Update(1f/fps); _hero.SyncPose(); }
+                    var state=_anim.GetCurrentAnimatorStateInfo(0);
+                    bool carry=state.IsName("Carry");
+                    Assert.True(carry || state.IsName("PickUp"));
+                    Assert.True(_views["View_Cargo"].enabled);
+                    int index=carry ? carryFrames++ : pickupFrames++;
+                    if(carry)
+                    {
+                        _hero.transform.position=Vector3.right*(100+state.normalizedTime*HumanoidV03.CarryStridePx/Ppu);
+                        Assert.That(_views["View_HandNear"].sprite.name,Does.EndWith("_grip"));
+                    }
+                    if(!record) continue;
+                    camera.Render(); RenderTexture.active=rt;
+                    tex.ReadPixels(new Rect(0,0,width,height),0,0); tex.Apply();
+                    File.WriteAllBytes(Path.Combine(Output,carry?"Carry":"PickUp",index.ToString("D3")+".png"),tex.EncodeToPNG());
+                }
+                Assert.That(pickupFrames,Is.InRange(59,62));
+                Assert.AreEqual(90,carryFrames,"three carry cycles");
+            }
+            finally
+            {
+                camera.targetTexture=null; RenderTexture.active=oldRT;
+                if(rt){rt.Release(); Object.Destroy(rt);}
+                if(tex) Object.Destroy(tex);
+                Object.Destroy(camera.gameObject);
+            }
+        }
+    }
+}
+#endif

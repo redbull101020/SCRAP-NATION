@@ -24,10 +24,15 @@ namespace ScrapNation.Presentation
         public const Outfit Yard = Outfit.Hair;
         [SerializeField] private Outfit _outfit = Mechanic;
         [SerializeField] private DrawingSlot[] _slots = Array.Empty<DrawingSlot>();
-        [Flags] private enum Pose { Rest=0, Blink=1, LiftNear=2, LiftFar=4, Work=8, Brace=16 }
+        [Flags] private enum Pose { Rest=0, Blink=1, LiftNear=2, LiftFar=4, Work=8, Brace=16, Cargo=32, Holding=64 }
         private static readonly int Idle = Animator.StringToHash("Base Layer.Idle");
         private static readonly int Walk = Animator.StringToHash("Base Layer.Walk");
         private static readonly int Work = Animator.StringToHash("Base Layer.Work");
+        private static readonly int PickUp = Animator.StringToHash("Base Layer.PickUp");
+        private static readonly int Carry = Animator.StringToHash("Base Layer.Carry");
+        public const float GraspPhase = .44f;
+        public const float CarryStridePx = 186;
+        public const float CarrySeconds = 1.25f;
         public const float PoseCut01 = .5f;
         private Animator _animator;
         private Pose _pose;
@@ -53,6 +58,14 @@ namespace ScrapNation.Presentation
             }
             if (stateHash == Work)
                 pose = Pose.Work | (phase >= .29f && phase < .71f ? Pose.Brace : Pose.Rest);
+            if (stateHash == PickUp)
+                pose = Pose.Cargo | (normalizedTime >= GraspPhase ? Pose.Holding : Pose.Rest);
+            if (stateHash == Carry)
+            {
+                pose = Pose.Cargo | Pose.Holding;
+                if (phase >= .05f && phase < .44f) pose |= Pose.LiftNear;
+                if (phase >= .55f && phase < .94f) pose |= Pose.LiftFar;
+            }
             if (_pose == pose) return;
             _pose = pose;
             ApplyDrawings();
@@ -118,7 +131,11 @@ namespace ScrapNation.Presentation
                     case "Jacket": case "SleeveNear": case "SleeveFar": visible = Has(Outfit.Jacket); break;
                     case "Scarf": visible = Has(Outfit.Scarf); break;
                     case "Spanner": visible = Has(Outfit.Tool) && (_pose & Pose.Work) != 0; break;
-                    case "HandNear": selected = (_pose & Pose.Work) != 0 && Has(Outfit.Tool) ? slot.alternate : slot.basic; break;
+                    case "Cargo": visible = (_pose & Pose.Cargo) != 0; break;
+                    case "HandNear":
+                        bool grip = (_pose & Pose.Holding) != 0 || (Working && Has(Outfit.Tool));
+                        selected = grip ? slot.alternate : slot.basic;
+                        break;
                     case "HandFar": selected = (_pose & Pose.Brace) != 0 ? slot.alternate : slot.basic; break;
                     case "AnkleNear": case "AnkleFar": visible = !Has(Outfit.Boots); break;
                     case "BootShaftNear": case "BootShaftFar": visible = Has(Outfit.Boots); break;

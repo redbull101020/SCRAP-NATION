@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEditor;
+using ScrapNation.Presentation;
 using UnityEngine;
 
 namespace ScrapNation.EditorArt
@@ -10,7 +11,7 @@ namespace ScrapNation.EditorArt
         private static float Heading(Vector2 v) => Mathf.Atan2(v.y,v.x)*Mathf.Rad2Deg;
         // Solve in rest-canvas coordinates (y up), then store only local Transform keys.
         private static void Chain(Dictionary<string,Vector2> p, Dictionary<string,float> angles,
-            string upper,string lower,string end,Vector2 target,float bendSign,float parentAngle,float endAngle)
+            string upper,string lower,string end,Vector2 target,float bendSign,float parentAngle,float? endAngle)
         {
             Vector2 a=p[lower]-p[upper], b=p[end]-p[lower], reach=target-p[upper];
             float d=Mathf.Clamp(reach.magnitude,Mathf.Abs(a.magnitude-b.magnitude)+.01f,a.magnitude+b.magnitude-.01f);
@@ -21,12 +22,73 @@ namespace ScrapNation.EditorArt
             float lowerAngle=Mathf.DeltaAngle(Heading(b),Heading(reach.normalized*d-knee));
             angles[upper]=upperAngle-parentAngle;
             angles[lower]=Mathf.DeltaAngle(upperAngle,lowerAngle);
-            angles[end]=Mathf.DeltaAngle(lowerAngle,endAngle);
+            // Unconstrained free hands keep the natural wrist angle relative to the forearm.
+            angles[end]=endAngle.HasValue ? Mathf.DeltaAngle(lowerAngle,endAngle.Value) : 0;
         }
-        public static void Author(AnimationClip clip,string action,Dictionary<string,Vector2> points,
-            Dictionary<string,string> paths,float pelvisRestY)
+        // Targets use the same authoring canvas as the rig, with positive Y pointing up.
+        private static float CargoPose(bool walking, float t, Dictionary<string,Vector2> points,
+            Dictionary<string,float> angles, Vector2 floorGrip, out Vector2 grip, out float tilt)
         {
-            float length=action=="Walk"?1:action=="Idle"?2:1.5f;
+            float reach = walking ? 1 : Mathf.SmoothStep(0, 1, Mathf.Clamp01(t / .42f));
+            float lift = walking ? 1 : Mathf.SmoothStep(0, 1, Mathf.Clamp01((t - .53f) / .43f));
+            float wave = walking ? Mathf.Sin(2 * Mathf.PI * t) : 0;
+            float crouch = reach * (1 - lift);
+            float rise = -172 * crouch - 16 * lift - 7 * wave * wave;
+            float lean = -64 * crouch - 14 * lift;
+            angles["Spine"] = lean;
+            angles["Head"] = 28 * crouch + 3 * lift;
+            // Balance with the free arm above the knee. A hanging wrist cuts through
+            // the far boot at the bottom of the squat.
+            var freeShoulder = points["UpperArm_Far"];
+            var rotation = Quaternion.Euler(0,0,lean);
+            Vector2 freeShift = points["Spine"] + Vector2.up*rise +
+                (Vector2)(rotation*(freeShoulder-points["Spine"])) - freeShoulder;
+            var counterweight = Vector2.Lerp(new Vector2(476,-489),new Vector2(301+17*wave,-345),lift);
+            var freeWrist = Vector2.Lerp(points["Hand_Far"],counterweight,reach);
+            Chain(points,angles,"UpperArm_Far","Forearm_Far","Hand_Far",freeWrist-freeShift,-1,lean,null);
+
+
+            foreach (bool near in new[] {true, false})
+            {
+                string side = near ? "_Near" : "_Far";
+                float u = walking ? Mathf.Repeat(t + (near ? 0 : .5f), 1) : 0;
+                float step = 0, height = 0, pitch = 0;
+                if (walking)
+                {
+                    // Start in the exact stance at the end of the lift. During contact,
+                    // backward ankle speed cancels forward root travel.
+                    step = HumanoidV03.CarryStridePx * (Mathf.SmoothStep(0, 1, Mathf.Clamp01(2*u)) - u);
+                    if (!near) step -= HumanoidV03.CarryStridePx * .5f;
+                    if (u < .5f)
+                    {
+                        float swing = Mathf.Sin(2*Mathf.PI*u);
+                        height = 29 * swing * swing;
+                        pitch = 6 * Mathf.Sin(4*Mathf.PI*u);
+                    }
+                }
+                Vector2 foot = points["Foot"+side] + new Vector2(step, height-rise);
+                Chain(points,angles,"Thigh"+side,"Shin"+side,"Foot"+side,foot,1,0,pitch);
+            }
+            var carryGrip = new Vector2(374 + 5*wave, -299 - 7*wave*wave);
+            grip = Vector2.Lerp(floorGrip, carryGrip, lift);
+            tilt = 8 * wave + 6 * Mathf.Sin(Mathf.PI*lift);
+            var shoulder = points["UpperArm_Near"];
+            Vector2 shoulderShift = points["Spine"] + Vector2.up*rise +
+                (Vector2)(Quaternion.Euler(0,0,lean)*(shoulder-points["Spine"])) - shoulder;
+            Vector2 wrist = Vector2.Lerp(points["Hand_Near"], grip + Vector2.up*12, reach);
+            Chain(points,angles,"UpperArm_Near","Forearm_Near","Hand_Near",wrist-shoulderShift,-1,lean,0);
+            return rise;
+        }
+
+        public static void Author(AnimationClip clip,string action,Dictionary<string,Vector2> points,
+            Dictionary<string,string> paths,float pelvisRestY,Vector2 origin,Vector2 floorGrip)
+        {
+            bool cargo = action=="PickUp" || action=="Carry";
+            float length = action=="PickUp" ? 2.5f : action=="Carry" ? HumanoidV03.CarrySeconds :
+                action=="Walk" ? 1 : action=="Idle" ? 2 : 1.5f;
+            var cargoX=new AnimationCurve();
+            var cargoY=new AnimationCurve();
+            var cargoAngle=new AnimationCurve();
             var curves=new Dictionary<string,AnimationCurve>();
             foreach(var key in points.Keys) curves[key]=new AnimationCurve();
             var pelvisY=new AnimationCurve();
@@ -36,7 +98,14 @@ namespace ScrapNation.EditorArt
                 float t=(float)i/samples, wave=Mathf.Sin(2*Mathf.PI*t);
                 var angles=new Dictionary<string,float>();
                 float rise=0;
-                if(action=="Walk")
+                if (cargo)
+                {
+                    rise = CargoPose(action=="Carry",t,points,angles,floorGrip,out var grip,out float tilt);
+                    cargoX.AddKey(t*length,(grip.x-origin.x)/360);
+                    cargoY.AddKey(t*length,(grip.y-origin.y)/360);
+                    cargoAngle.AddKey(t*length,tilt);
+                }
+                else if(action=="Walk")
                 {
                     rise=-16-4*Mathf.Cos(4*Mathf.PI*t);
                     angles["Spine"]=-2-wave; angles["Head"]=1+wave;
@@ -82,8 +151,14 @@ namespace ScrapNation.EditorArt
             foreach(var kv in curves)
                 AnimationUtility.SetEditorCurve(clip,EditorCurveBinding.FloatCurve(paths[kv.Key],typeof(Transform),"localEulerAnglesRaw.z"),kv.Value);
             AnimationUtility.SetEditorCurve(clip,EditorCurveBinding.FloatCurve(paths["Pelvis"],typeof(Transform),"m_LocalPosition.y"),pelvisY);
+            if (cargo)
+            {
+                AnimationUtility.SetEditorCurve(clip,EditorCurveBinding.FloatCurve("CargoAnchor",typeof(Transform),"m_LocalPosition.x"),cargoX);
+                AnimationUtility.SetEditorCurve(clip,EditorCurveBinding.FloatCurve("CargoAnchor",typeof(Transform),"m_LocalPosition.y"),cargoY);
+                AnimationUtility.SetEditorCurve(clip,EditorCurveBinding.FloatCurve("CargoAnchor",typeof(Transform),"localEulerAnglesRaw.z"),cargoAngle);
+            }
             var settings=AnimationUtility.GetAnimationClipSettings(clip);
-            settings.loopTime=true; AnimationUtility.SetAnimationClipSettings(clip,settings);
+            settings.loopTime=action!="PickUp"; AnimationUtility.SetAnimationClipSettings(clip,settings);
             clip.frameRate=48;
         }
     }
