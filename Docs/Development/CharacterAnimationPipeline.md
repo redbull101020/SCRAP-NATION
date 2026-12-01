@@ -48,3 +48,22 @@ python -B Tools/HumanoidAssemblyV03/polish_review.py Library/PolishBase Library 
 ```
 
 [Постановка, сравнения и ограничения](Benchmarks/004-walk-pickup-polish.md).
+
+## Совместная проверка в окружении
+
+Открыть `SN_Humanoid_Ensemble_V03` и войти в Play Mode. Кнопка Replay восстанавливает маршруты, комплекты, направления, начальные фазы и скорости трёх персонажей. Кнопка с именем меняет выбранный экземпляр. Contrast переключает оформление окружения. Сравнивать перчатку и ручку в момент захвата, ноги проходящего персонажа за контейнером и силуэты при пересечении.
+
+В диагностической копии с установленными Unity CLI, редактором версии проекта, Python/Pillow и FFmpeg выполнить из корня:
+
+```powershell
+python -B Tools/HumanoidAssemblyV03/pipeline.py
+```
+
+Пайплайн подготавливает четыре изображения окружения, пересобирает сцену, выполняет EditMode и PlayMode. Папка `Library/HumanoidV03Runs/<UTC>/Ensemble` содержит видео, парные кадры, лист размеров и журнал движения. Для повторной записи непосредственно поставляемой сцены:
+
+```powershell
+unity test . --mode PlayMode --filter ScrapNation.Tests.EnsemblePlaybackTests --timeout 500 --output Library/ensemble.xml -- -snV03Record
+python -B Tools/HumanoidAssemblyV03/ensemble_review.py Library/EnsembleFrames Library/EnsembleReview
+```
+
+При проверке PickUp сохранять оба экстремума горизонтального расстояния между запястьями по всем 16 отсчётам окна 0,40–0,55 для каждого направления и комплекта. При сравнении оформления снимать два варианта в одном оценённом кадре Animator. Для смены масштаба менять разрешение фиксированной камеры; кадрирование листа выполняется без ресэмплинга. Ручная оценка остаётся отдельной от численных проверок.

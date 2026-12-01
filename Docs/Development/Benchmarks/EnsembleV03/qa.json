@@ -1,0 +1,510 @@
+{
+  "base": "2817116cd087f6f9d7f5a730353fc50315045506",
+  "testedCommit": "adcd2bf8a859881284b022392acfd0cda2ad7983",
+  "branch": "art/v03-ensemble",
+  "artStatus": "Candidate",
+  "simulation": false,
+  "graphicsDevice": "NVIDIA GeForce RTX 3060, Direct3D",
+  "sourceTrees": {
+    "Assets": "ad83aa4f62c3e1e33f6be5436a96cf3aa0834560",
+    "Tools": "b70d00fdf311255eca8cbaf4145d3cee178ac58e",
+    "Packages": "71dffa49409928d0544b57570687ceaf2fda8d8d",
+    "ProjectSettings": "a0e34038ffec8120be4289371836696b03213d53",
+    "ArtSource": "cc83abd4190e781a4e63ae9b7a7b8acd0fb108a6"
+  },
+  "sceneGitBlob": "e661cfcb6375967970abcf4c29ee493ec038d05b",
+  "filesSHA256": {
+    "ArtSource/QA/Environment/EnsembleV03/IntakeAssembly.png": "7b1dc0d19d687a719daf549f870e8ea8c3ebb6a25482b5f205a6822a38bdf0d6",
+    "ArtSource/QA/Environment/EnsembleV03/PileAssembly.png": "396bb84cc30de50811f14ee0e8f3c4c6a116140c000354f84b122507c106d6ec",
+    "Assets/_ScrapNation/Art/HumanoidAssemblyV03/EnsembleBin.png": "d2058002a7f79252738543a34e8b6f9081b64ad95e67736d1d201043d9e49787",
+    "Assets/_ScrapNation/Art/HumanoidAssemblyV03/EnsembleGround.mat": "0227795317859151bcafa254c48ed40e83d19c3b6bbc8b10db48eb0871535a24",
+    "Assets/_ScrapNation/Art/HumanoidAssemblyV03/EnsembleGround.shader": "dae4b7c1ef924e81a49cba38e8fc83e6eb45272c8d32b88d9186c27eb56676bc",
+    "Assets/_ScrapNation/Art/HumanoidAssemblyV03/EnsemblePlate.png": "35b0317ba652551da1a925e7385250b3bcbe9da69dc1a8e4b218671155703a63",
+    "Assets/_ScrapNation/Art/HumanoidAssemblyV03/IntakeAssembly.png": "b9c5afd4984a29ae70efc49bafeb2e8b938b99381d648b663aaf576c33d7feb8",
+    "Assets/_ScrapNation/Art/HumanoidAssemblyV03/PileAssembly.png": "22cebc16f8ee615ee6506a214be4df13296c50a872849072d701ceecbed640a4",
+    "Assets/_ScrapNation/Editor/EnsembleBaker.cs": "3e906ae555b56a65bccd35a03cfa44103f502f05c95692f940e01de3467bbba6",
+    "Assets/_ScrapNation/Experiments/HumanoidAssemblyV03/SN_Humanoid_Ensemble_V03.unity": "d3a4b779f280472342e43511ebe303a2c468669ec1a1c1855243e486cc943039",
+    "Assets/_ScrapNation/Scripts/Presentation/HumanoidAssemblyV03/EnsembleReview.cs": "53f8c88e4d41beeca5460c4ac7560c72f1e426f5bf363063ef12d7da207d4b7f",
+    "Assets/_ScrapNation/Tests/PlayMode/EnsemblePlaybackTests.cs": "3b91083682785920e206f952c661a40fe881ceeaeee75325a99d218ccce7dbe3",
+    "Assets/_ScrapNation/Tests/PlayMode/HumanoidCargoTests.cs": "e4be4e63710d68814cca42a7b942ddcc71ca45b18292a4d2077eea1230009402",
+    "Tools/HumanoidAssemblyV03/cargo_review.py": "bc454d7b2eddfb53dea3e0e4bfe38dd013782b5d8d67f92b76e307a95ffe87de",
+    "Tools/HumanoidAssemblyV03/ensemble_art.py": "c9c8d61b5b8536e3462b8f4e5eab81f72dcc432ec463e6761c68dcc6b8ceaadf",
+    "Tools/HumanoidAssemblyV03/ensemble_review.py": "7a3e0eef5741e71fd72ae4e52fb8aef93729c209bd6196f0caf911d8c4dbc8bb",
+    "Tools/HumanoidAssemblyV03/pipeline.py": "48689da957ea482bbad29a216b44c2fa4bf10658ae6847e4d85efb604ca9a880",
+    "Tools/HumanoidAssemblyV03/verify.py": "981a66f1f80ad1016241365ef74ae21c39ace0429695f87b85c3d87bbd6deec2"
+  },
+  "version": "6000.6.11f1 (34837772f4f8)",
+  "packages": {
+    "com.unity.2d.animation": "16.0.1",
+    "com.unity.2d.psdimporter": "15.0.1",
+    "com.unity.inputsystem": "1.20.1",
+    "com.unity.render-pipelines.universal": "17.6.0",
+    "com.unity.test-framework": "1.8.0"
+  },
+  "settings": {
+    "enterPlayModeOptionsEnabled": 1,
+    "enterPlayModeOptions": 1,
+    "domainReload": false
+  },
+  "verification": {
+    "buildRun": "20261201T180915707673Z",
+    "fullPipelineWorkspace": "Isolated warm copy. Regenerated historical scene IDs and receipt. User checkout was not opened.",
+    "warmTrackedDifferences": {
+      "Assets/_ScrapNation/Experiments/HumanoidAssemblyV03/SN_Humanoid_Assembly_V03.unity": "content differs",
+      "ProjectSettings/EditorBuildSettings.asset": [
+        "+    com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}"
+      ],
+      "ProjectSettings/Packages/com.unity.learn.iet-framework/Settings.json": [
+        "-                \"value\": \"{\\\"m_Value\\\":true}\"",
+        "+                \"value\": \"{\\\"m_Value\\\":false}\""
+      ],
+      "ProjectSettings/ProjectSettings.asset": [
+        "-    Standalone: SENTIS_ANALYTICS_ENABLED",
+        "+    Standalone: APP_UI_EDITOR_ONLY"
+      ],
+      "Tools/HumanoidAssemblyV03/baked.sha256": "content differs"
+    },
+    "warmExtraFiles": [
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/AnkleFar_base.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/AnkleFar_base.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/AnkleNear_base.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/AnkleNear_base.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Belt_base.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Belt_base.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Face_base.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Face_base.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Face_blink.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Face_blink.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/FootFar_bare.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/FootFar_bare.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/FootFar_bareLift.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/FootFar_bareLift.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/FootFar_boot.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/FootFar_boot.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/FootFar_bootLift.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/FootFar_bootLift.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/FootNear_bare.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/FootNear_bare.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/FootNear_bareLift.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/FootNear_bareLift.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/FootNear_boot.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/FootNear_boot.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/FootNear_bootLift.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/FootNear_bootLift.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/ForearmFar_base.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/ForearmFar_base.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/ForearmNear_base.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/ForearmNear_base.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Goggles_base.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Goggles_base.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/GroundScale.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/GroundScale.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/HairBack_base.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/HairBack_base.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Hair_base.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Hair_base.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/HandFar_base.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/HandFar_base.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/HandFar_grip.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/HandFar_grip.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/HandNear_base.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/HandNear_base.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/HandNear_grip.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/HandNear_grip.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Jacket_base.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Jacket_base.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Portrait_base.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Portrait_base.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/ReferenceV01.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/ReferenceV01.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Scarf_base.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Scarf_base.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/ShinFar_base.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/ShinFar_base.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/ShinNear_base.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/ShinNear_base.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Shirt_base.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Shirt_base.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/SleeveFar_base.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/SleeveFar_base.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/SleeveNear_base.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/SleeveNear_base.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Spanner_base.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/Spanner_base.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/ThighFar_base.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/ThighFar_base.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/ThighNear_base.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/ThighNear_base.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/UpperArmFar_base.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/UpperArmFar_base.png.meta",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/UpperArmNear_base.png",
+      "Assets/_ScrapNation/Art/HumanoidAssemblyV03/UpperArmNear_base.png.meta",
+      "ProjectSettings/SceneTemplateSettings.json"
+    ],
+    "shippedWorkspace": "Fresh git archive of testedCommit. No imported cache or copied user settings before opening. Repository-normalized comparison after closing Unity.",
+    "shippedTrackedDifferences": {
+      "ProjectSettings/EditorBuildSettings.asset": [
+        "+    com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}"
+      ],
+      "ProjectSettings/ProjectSettings.asset": [
+        "-    Standalone: SENTIS_ANALYTICS_ENABLED",
+        "+    Standalone: APP_UI_EDITOR_ONLY"
+      ]
+    },
+    "shippedExtraFiles": [
+      "ProjectSettings/SceneTemplateSettings.json"
+    ],
+    "authoringWorktree": "Code committed, only report/documentation pending during verification.",
+    "originalCheckout": "Four existing ProjectSettings changes, local attachments and source zip excluded."
+  },
+  "tests": {
+    "fullEdit": {
+      "total": 13,
+      "passed": 13,
+      "failed": 0,
+      "result": "Passed",
+      "cases": {
+        "AllBindingsResolveAndClipsOwnOnlyPose": "Passed",
+        "BlinkAtCutAndLoop(0.679f,False)": "Passed",
+        "BlinkAtCutAndLoop(0.68f,True)": "Passed",
+        "BlinkAtCutAndLoop(0.681f,True)": "Passed",
+        "BlinkAtCutAndLoop(0.75f,False)": "Passed",
+        "BlinkAtCutAndLoop(0.9999f,False)": "Passed",
+        "BlinkAtCutAndLoop(1.0f,False)": "Passed",
+        "DirectSamplingRestoresDrawingsAndTogglePrecedence": "Passed",
+        "FeetRetainAnkleAcrossEquipmentAndPhaseChanges": "Passed",
+        "MissingMandatoryGripHidesWholeActorAndRecovers": "Passed",
+        "OptionalLiftFallbackKeepsEquipment": "Passed",
+        "WalkAlternatesLeadingFootAndLoadsTheStance": "Passed",
+        "TwoConsecutivePlaySessions": "Passed"
+      }
+    },
+    "fullPlay": {
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "result": "Passed",
+      "cases": {
+        "LocalControlsAndReplay": "Passed",
+        "ThreeActorsCrossWithOneLantern": "Passed",
+        "CargoContactAndPlantedSoles": "Passed",
+        "CargoSilhouetteAtContactAndPassingPoses": "Passed",
+        "IsolatedExcursionFailsPickupWindow": "Passed",
+        "PickupFlowsIntoCarryAndRecordsWhenRequested": "Passed",
+        "SceneTravelMatchesCarryPhaseAtHandoffAndTrackBoundary": "Passed",
+        "DiscreteCutDuringBlendAndRedress": "Passed",
+        "EquipMirrorResumeAndIndependentInstances": "Passed",
+        "SeekInterruptionAndPausedOutfit": "Passed",
+        "SceneSwitchesAndRecordsWhenRequested": "Passed"
+      }
+    },
+    "archivedPlay": {
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "result": "Passed",
+      "cases": {
+        "LocalControlsAndReplay": "Passed",
+        "ThreeActorsCrossWithOneLantern": "Passed",
+        "CargoContactAndPlantedSoles": "Passed",
+        "CargoSilhouetteAtContactAndPassingPoses": "Passed",
+        "IsolatedExcursionFailsPickupWindow": "Passed",
+        "PickupFlowsIntoCarryAndRecordsWhenRequested": "Passed",
+        "SceneTravelMatchesCarryPhaseAtHandoffAndTrackBoundary": "Passed",
+        "DiscreteCutDuringBlendAndRedress": "Passed",
+        "EquipMirrorResumeAndIndependentInstances": "Passed",
+        "SeekInterruptionAndPausedOutfit": "Passed",
+        "SceneSwitchesAndRecordsWhenRequested": "Passed"
+      }
+    },
+    "archivedEdit": {
+      "total": 13,
+      "passed": 13,
+      "failed": 0,
+      "result": "Passed",
+      "cases": {
+        "AllBindingsResolveAndClipsOwnOnlyPose": "Passed",
+        "BlinkAtCutAndLoop(0.679f,False)": "Passed",
+        "BlinkAtCutAndLoop(0.68f,True)": "Passed",
+        "BlinkAtCutAndLoop(0.681f,True)": "Passed",
+        "BlinkAtCutAndLoop(0.75f,False)": "Passed",
+        "BlinkAtCutAndLoop(0.9999f,False)": "Passed",
+        "BlinkAtCutAndLoop(1.0f,False)": "Passed",
+        "DirectSamplingRestoresDrawingsAndTogglePrecedence": "Passed",
+        "FeetRetainAnkleAcrossEquipmentAndPhaseChanges": "Passed",
+        "MissingMandatoryGripHidesWholeActorAndRecovers": "Passed",
+        "OptionalLiftFallbackKeepsEquipment": "Passed",
+        "WalkAlternatesLeadingFootAndLoadsTheStance": "Passed",
+        "TwoConsecutivePlaySessions": "Passed"
+      }
+    },
+    "initialHandFilter": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "result": "Passed",
+      "cases": {
+        "CargoContactAndPlantedSoles": "Passed",
+        "CargoSilhouetteAtContactAndPassingPoses": "Passed",
+        "IsolatedExcursionFailsPickupWindow": "Passed",
+        "PickupFlowsIntoCarryAndRecordsWhenRequested": "Passed",
+        "SceneTravelMatchesCarryPhaseAtHandoffAndTrackBoundary": "Passed"
+      }
+    }
+  },
+  "camera": {
+    "orthographicHalfHeight": 2.895,
+    "worldPosition": [
+      0,
+      1,
+      -10
+    ],
+    "fps": 24,
+    "frames": 216,
+    "videoFrameSize": [
+      640,
+      288
+    ],
+    "initialNeutralAlphaBounds": [
+      101,
+      19,
+      249,
+      433
+    ],
+    "neutralWorldHeight": 1.9320000000000002,
+    "neutralHeightAtOutput": {
+      "192": 64.07,
+      "288": 96.1,
+      "480": 160.17
+    },
+    "comparisonFrameNumbers": [
+      27,
+      114,
+      145
+    ],
+    "sizeFrameNumbers": [
+      27,
+      145
+    ]
+  },
+  "scenario": {
+    "firstCarryFrame": {
+      "frame": "61",
+      "walkerX": "1.407407",
+      "carrierX": "-1.328889",
+      "carrierState": "Carry",
+      "carrierPhase": "0.033333",
+      "workerPhase": "1.027778",
+      "workerKit": "63"
+    },
+    "wardrobeFrame": {
+      "frame": "87",
+      "walkerX": "0.877777",
+      "carrierX": "-0.780000",
+      "carrierState": "Carry",
+      "carrierPhase": "0.900000",
+      "workerPhase": "1.750001",
+      "workerKit": "36"
+    },
+    "firstCrossedFrame": {
+      "frame": "127",
+      "walkerX": "0.062965",
+      "carrierX": "0.064444",
+      "carrierState": "Carry",
+      "carrierPhase": "2.233332",
+      "workerPhase": "2.861109",
+      "workerKit": "36"
+    },
+    "stoppedCarrierFrame": {
+      "frame": "204",
+      "walkerX": "-1.505551",
+      "carrierX": "1.668888",
+      "carrierState": "Carry",
+      "carrierPhase": "4.766663",
+      "workerPhase": "4.999990",
+      "workerKit": "36"
+    },
+    "finalFrame": {
+      "frame": "215",
+      "walkerX": "-1.729627",
+      "carrierX": "1.668888",
+      "carrierState": "Carry",
+      "carrierPhase": "4.766663",
+      "workerPhase": "5.305544",
+      "workerKit": "36"
+    }
+  },
+  "wristWindow": {
+    "start": 0.4,
+    "end": 0.55,
+    "step": 0.01,
+    "units": "facing-relative horizontal author px, wrist origins, 360 PPU",
+    "rows": [
+      {
+        "left": "False",
+        "kit": "Workshop",
+        "maxShinFromVerticalDeg": "33.14",
+        "minHandSeparationPx": "67.28",
+        "maxHandSeparationPx": "69.84",
+        "minSwingSoleHeightPx": "71.00",
+        "minHandleAheadOfBeltPx": "33.00"
+      },
+      {
+        "left": "False",
+        "kit": "Yard",
+        "maxShinFromVerticalDeg": "33.14",
+        "minHandSeparationPx": "67.28",
+        "maxHandSeparationPx": "69.84",
+        "minSwingSoleHeightPx": "71.00",
+        "minHandleAheadOfBeltPx": "33.00"
+      },
+      {
+        "left": "True",
+        "kit": "Workshop",
+        "maxShinFromVerticalDeg": "33.14",
+        "minHandSeparationPx": "67.28",
+        "maxHandSeparationPx": "69.84",
+        "minSwingSoleHeightPx": "71.00",
+        "minHandleAheadOfBeltPx": "33.00"
+      },
+      {
+        "left": "True",
+        "kit": "Yard",
+        "maxShinFromVerticalDeg": "33.14",
+        "minHandSeparationPx": "67.28",
+        "maxHandSeparationPx": "69.84",
+        "minSwingSoleHeightPx": "71.00",
+        "minHandleAheadOfBeltPx": "33.00"
+      }
+    ],
+    "injectedSingleBadSample": [
+      68,
+      111,
+      69
+    ]
+  },
+  "contacts": [
+    {
+      "left": "False",
+      "kit": "Workshop",
+      "maxGripPx": "0.00031",
+      "maxPlantDriftPx": "0.01067",
+      "maxGroundMotionPx": "0.00019",
+      "joinPx": "0.00000"
+    },
+    {
+      "left": "False",
+      "kit": "Yard",
+      "maxGripPx": "0.00031",
+      "maxPlantDriftPx": "0.01067",
+      "maxGroundMotionPx": "0.00019",
+      "joinPx": "0.00000"
+    },
+    {
+      "left": "True",
+      "kit": "Workshop",
+      "maxGripPx": "0.00031",
+      "maxPlantDriftPx": "0.01067",
+      "maxGroundMotionPx": "0.00019",
+      "joinPx": "0.00000"
+    },
+    {
+      "left": "True",
+      "kit": "Yard",
+      "maxGripPx": "0.00031",
+      "maxPlantDriftPx": "0.01067",
+      "maxGroundMotionPx": "0.00019",
+      "joinPx": "0.00000"
+    }
+  ],
+  "travel": [
+    {
+      "left": "False",
+      "speed": "1.0",
+      "maxRootErrorPx": "0.00000",
+      "boundaryResets": "1",
+      "handoffRootPx": "3.96541",
+      "handoffHandleWorldPx": "4.62133",
+      "handoffGripPx": "0.00004"
+    },
+    {
+      "left": "True",
+      "speed": "0.5",
+      "maxRootErrorPx": "0.00000",
+      "boundaryResets": "1",
+      "handoffRootPx": "3.96542",
+      "handoffHandleWorldPx": "4.62133",
+      "handoffGripPx": "0.00004"
+    }
+  ],
+  "rig": {
+    "revision": "43b7a44e143d47ad9a7db26a0c427e6ca3b6d8e5",
+    "restTransforms": 16,
+    "legacyClipPaths": {
+      "Idle": 7,
+      "Walk": 13,
+      "Work": 7
+    }
+  },
+  "sampledFrames": 557,
+  "fullPipelineCapture": {
+    "sole_Shop_near_leftTrue": 0.0004,
+    "ground_Shop_near_leftTrue": 1.0001,
+    "sole_Shop_far_leftTrue": 0.0004,
+    "ground_Shop_far_leftTrue": 2.0002,
+    "gripPx_Shop_leftTrue": 1.1e-05,
+    "axisDeg_Shop_leftTrue": 0.019782,
+    "targetPx_Shop_leftTrue": 0.000215,
+    "sole_Yard_near_leftTrue": 0.0004,
+    "ground_Yard_near_leftTrue": 1.0001,
+    "sole_Yard_far_leftTrue": 0.0004,
+    "ground_Yard_far_leftTrue": 2.0002,
+    "gripPx_Yard_leftTrue": 1.1e-05,
+    "axisDeg_Yard_leftTrue": 0.019782,
+    "targetPx_Yard_leftTrue": 0.000215,
+    "sole_Shop_near_leftFalse": 0.0004,
+    "ground_Shop_near_leftFalse": 1.0001,
+    "sole_Shop_far_leftFalse": 0.0004,
+    "ground_Shop_far_leftFalse": 2.0002,
+    "gripPx_Shop_leftFalse": 1.1e-05,
+    "axisDeg_Shop_leftFalse": 0.019782,
+    "targetPx_Shop_leftFalse": 0.000215,
+    "sole_Yard_near_leftFalse": 0.0004,
+    "ground_Yard_near_leftFalse": 1.0001,
+    "sole_Yard_far_leftFalse": 0.0004,
+    "ground_Yard_far_leftFalse": 2.0002,
+    "gripPx_Yard_leftFalse": 1.1e-05,
+    "axisDeg_Yard_leftFalse": 0.019782,
+    "targetPx_Yard_leftFalse": 0.000215
+  },
+  "commands": [
+    "python -B Tools/HumanoidAssemblyV03/pipeline.py",
+    "git archive --format=tar adcd2bf8a859881284b022392acfd0cda2ad7983",
+    "unity test <archived-project> --mode PlayMode --filter ScrapNation.Tests --timeout 900 --output <archived-project>/shipped-play.xml -- -snV03Record",
+    "unity test <archived-project> --mode EditMode --filter ScrapNation.Tests --timeout 500 --output <archived-project>/shipped-edit.xml",
+    "python -B Tools/HumanoidAssemblyV03/ensemble_review.py <archived-project>/Library/EnsembleFrames <evidence>"
+  ],
+  "validation": {
+    "environmentPngByteMatches": 4,
+    "localSceneGuidsResolved": 9,
+    "prefabInstances": 3,
+    "warmAndShippedMovieFramesWithEqualBytes": 215,
+    "warmAndShippedLedgerIdentical": true,
+    "differentMovieFrame": 0,
+    "firstFrameDifference": "Warm capture differed on environment modules. Shipped video uses archive capture. Remaining 215 frames and all 3 before/after times matched.",
+    "fullRunFreshPngCounts": {
+      "EnsembleFrames": 237,
+      "HumanoidCargoFrames": 151,
+      "HumanoidV03Frames": 557,
+      "HumanoidV03Movie": 216
+    },
+    "negativeReplayFixtureDuringDevelopment": "Initial independence test captured origin after playback had advanced; corrected to call Replay immediately before measuring.",
+    "reviewMethod": "Camera frames and contact sheets, no real-time human playtest."
+  },
+  "evidenceDigests": {
+    "comparison.jpg": "f63a8b86d1585b006fc20a764c5ee4ea95c2f37862563962143f9a8f278d5350",
+    "ensemble.mp4": "2056590180044b66444b1cda5a3b98d62030f58853a807a13156b9c68b0aa17c",
+    "playback.csv": "05bf786ff8b7837c33ca9ff92636e9ed4f1e8402d26f47d7394dd260c1ce740c",
+    "sizes.png": "d303de499da943fededaf09f8755e432eab8c0eb1d2e764e0f8540dc417fb6ec"
+  }
+}
