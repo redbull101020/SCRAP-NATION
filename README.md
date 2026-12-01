@@ -66,7 +66,7 @@ flowchart TD
 ## Техническое направление
 
 - **Hybrid / ECS-ready.** Правила симуляции не зависят от наличия визуальных объектов и сцены.
-- На P0 сравниваем минимальный C#-цикл и небольшой Unity Entities spike на одинаковой задаче. Принимаем решение до разрастания NPC-систем; не поддерживаем две production-реализации.
+- Для Prototype A утверждён Pure C#. Unity Entities использовался в отдельном сравнении на цикле доставки. [ADR-0003](Docs/Architecture/Decisions/0003-p0-simulation-backend.md).
 - Три стартовых модуля: Core (контракты), Simulation (состояние и системы), Presentation (Unity-интеграции, ввод, виды). Bootstrap находится на внешней стороне; persistence выделяется по мере необходимости.
 - Фиксированный tick: предварительно 20 Hz. FSM для задач NPC; профессия, задача, активность и боевой режим разделены. Постоянные ID; ScriptableObject для авторинга.
 - SpriteRenderer + SortingGroup для сложных персонажей. RenderSprite/RenderSpriteInstanced, Jobs/Burst и Physics Core 2D оцениваем отдельно по измерениям.

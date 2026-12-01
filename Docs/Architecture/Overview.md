@@ -15,7 +15,7 @@
 | Камера и анимация | Cinemachine по необходимости; модульная 2D-скелетная анимация, Unity 2D Animation — первый кандидат |
 | AI | FSM и простые приоритеты |
 | Данные | ScriptableObject authoring → runtime definitions; состояние отдельно |
-| Simulation | В сцене P0 работает Pure C# reference на 20 Hz. Выбор для Prototype A предложен в [ADR-0003](Decisions/0003-p0-simulation-backend.md) |
+| Simulation | В сцене P0 работает Pure C# reference на 20 Hz. Pure C# утверждён для Prototype A в [ADR-0003](Decisions/0003-p0-simulation-backend.md) |
 | Представление | GameObjects, SpriteRenderer, Animator; отдельный эксперимент с instancing |
 
 Не менять обязательные зависимости без согласования. Использовать установленный manifest и lock, а не предположения о версии пакета. Unity 6.7 LTS проверять в отдельной ветке после стабильного релиза: импорт, compile, тесты и тот же benchmark. Не строить MVP на экспериментальном CoreCLR или Physics Core 2D.
@@ -33,7 +33,7 @@ flowchart TD
 Стрелки с полными линиями — ссылки сборок, пунктир — поток данных, не зависимость кода.
 
 - **Core:** чистые C# ID, value types, определения, команды и минимальные read contracts. Без UnityEngine, Entity handles, сцен и UI.
-- **Simulation:** авторитетное состояние, правила, очереди, системы, session/tick. Чистый C# для managed backend; при выборе Entities допустимы зависимости от DOTS в Simulation, но не GameObjects/Scene/UI. Не нужно делать все функции интерфейсами.
+- **Simulation:** авторитетное состояние, правила, очереди, системы, session/tick. В Prototype A правила реализуются на чистом C# и выполняются независимо от сцены и UI. Не нужно делать все функции интерфейсами.
 - **Presentation:** Unity input, player/camera, views, анимации, UI, authoring адаптеры и composition root. Инициализирует одну сессию, читает состояние, отправляет команды. Animator не наносит урон, UI не выдаёт хлам.
 
 Persistence/Infrastructure, отдельный Editor и Bootstrap выделяются по реальной потребности; не обязаны быть самостоятельными сборками A. Порты хранения определяются на внутренней стороне при появлении сохранений; внешняя реализация не диктует правила. Не переносить игровую логику в «сервисы» ради схемы.

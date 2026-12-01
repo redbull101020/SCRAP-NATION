@@ -2,7 +2,7 @@
 
 [Обзор](Overview.md) · [Симуляция](Simulation.md) · [MVP](../GameDesign/MVP.md)
 
-**Статус:** P0-сравнение выполнено. Рабочая сцена использует C# reference. Отдельный Development Player сравнивает её с четырьмя системами Entities на той же конечной куче. [Измерения и ограничения](../Development/Benchmarks/006-p0-salvage.md) · [Предложение по production-backend](Decisions/0003-p0-simulation-backend.md).
+**Статус:** P0-сравнение выполнено. Для Prototype A утверждён Pure C#. Отдельный Development Player сравнивает реализацию на C# с четырьмя системами Entities на той же конечной куче. [Измерения и ограничения](../Development/Benchmarks/006-p0-salvage.md) · [Утверждённое решение](Decisions/0003-p0-simulation-backend.md).
 
 
 ## P0 spike
