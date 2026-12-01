@@ -12,6 +12,28 @@ namespace ScrapNation.Tests
 {
     public sealed class YardLifecycleTests
     {
+        [UnityTest] public IEnumerator LivingYardStartsCleanInTwoPlaySessions()
+        {
+            const string path = "Assets/_ScrapNation/Experiments/PrototypeA/SN_Prototype_A.unity";
+            for (int i = 0; i < 2; i++)
+            {
+                bool reload = !EditorSettings.enterPlayModeOptionsEnabled ||
+                    (EditorSettings.enterPlayModeOptions & EnterPlayModeOptions.DisableDomainReload) == 0;
+                yield return new EnterPlayMode(reload);
+                yield return EditorSceneManager.LoadSceneAsyncInPlayMode(path, new LoadSceneParameters(LoadSceneMode.Additive));
+                var root = SceneManager.GetSceneByPath(path).GetRootGameObjects();
+                var yard = root.Select(go => go.GetComponent<SalvageYard>()).Single(x => x);
+                Assert.AreEqual(2, yard.Session.Population);
+                Assert.AreEqual(12, yard.Session.Stock);
+                Assert.False(yard.Session.PawnActive);
+                Assert.AreEqual(2, root.SelectMany(go => go.GetComponentsInChildren<ResidentGear>()).Count());
+                yard.Session.SetPriority(ScrapNation.Core.Site.Metalworks);
+                yard.Pause(true);
+                yield return new ExitPlayMode();
+                Assert.False(yard);
+            }
+        }
+
         [UnityTest] public IEnumerator NewYardInTwoPlaySessions()
         {
             for (int i = 0; i < 2; i++)
