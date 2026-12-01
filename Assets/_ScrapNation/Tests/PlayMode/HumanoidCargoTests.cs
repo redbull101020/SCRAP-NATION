@@ -185,7 +185,7 @@ namespace ScrapNation.Tests
                     }
                 }
                 Assert.Less(maxAngle, 42, "shin tilted across the planted boot during pickup");
-                Assert.Greater(minHands, 140, "free wrist competes with the lifting wrist");
+                Assert.That(minHands, Is.InRange(55f,110f), "free wrist must clear the bail without reaching behind the back");
                 Assert.Greater(minSwing, 55, "passing foot merges with the planted boot");
                 Assert.Greater(minLead, 28, "lantern handle merges with belt");
                 Sample("Idle", 0);

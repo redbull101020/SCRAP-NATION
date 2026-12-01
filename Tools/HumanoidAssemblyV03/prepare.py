@@ -47,6 +47,23 @@ def encode(image):
 def digest(data):
     return sha256(data).hexdigest()
 
+def blend_ankle_outline(image, top, bottom):
+    # Two overlapping source cuts have different widths at their join. Interpolate
+    # their silhouettes across the join while retaining the painted edge and skin.
+    alpha = image.getchannel("A").point(lambda a: 255 if a > 127 else 0)
+    def bounds(y):
+        left, _, right, _ = alpha.crop((0,y,image.width,y+1)).getbbox()
+        return left, right
+    start, end = bounds(top), bounds(bottom)
+    for y in range(top+1,bottom):
+        t = (y-top)/(bottom-top)
+        left, right = bounds(y)
+        x0, x1 = (round(a+(b-a)*t) for a,b in zip(start,end))
+        row = image.crop((left-2,y,right+2,y+1))
+        row = row.resize((x1-x0+4,1),Image.Resampling.LANCZOS)
+        image.paste((0,0,0,0),(0,y,image.width,y+1))
+        image.paste(row,(x0-2,y))
+
 def serialize(value):
     return (json.dumps(value, indent=2, ensure_ascii=False) + "\n").encode()
 
@@ -177,6 +194,9 @@ def prepare():
             for foot_recipe,foot_image in entries:
                 if foot_recipe["slot"]==foot and foot_recipe["variant"].startswith(prefix):
                     joined=Image.alpha_composite(lower,foot_image)
+                    if prefix=="bare":
+                        blend_ankle_outline(joined,632,667)
+                        foot_recipe["outlineBlendRows"]=[632,667]
                     foot_image.paste(joined)
                     foot_recipe["lowerSection"]=dict(source=recipe["source"],region=recipe["region"],
                         rect=recipe["rect"],startY=ay-13,fadePx=6,attachment=joint(foot))

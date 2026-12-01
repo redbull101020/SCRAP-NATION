@@ -1933,6 +1933,10 @@
             0.4025157232704403
           ],
           "correction": "register",
+          "outlineBlendRows": [
+            632,
+            667
+          ],
           "lowerSection": {
             "source": "legs",
             "region": [
@@ -1991,6 +1995,10 @@
             0.4025157232704403
           ],
           "correction": "toe flex about ball; heel fixed",
+          "outlineBlendRows": [
+            632,
+            667
+          ],
           "lowerSection": {
             "source": "legs",
             "region": [
@@ -2733,6 +2741,10 @@
             0.32620320855614976
           ],
           "correction": "register",
+          "outlineBlendRows": [
+            632,
+            667
+          ],
           "lowerSection": {
             "source": "legs",
             "region": [
@@ -2791,6 +2803,10 @@
             0.32620320855614976
           ],
           "correction": "toe flex about ball; heel fixed",
+          "outlineBlendRows": [
+            632,
+            667
+          ],
           "lowerSection": {
             "source": "legs",
             "region": [

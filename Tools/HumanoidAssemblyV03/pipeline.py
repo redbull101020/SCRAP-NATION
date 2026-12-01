@@ -39,7 +39,7 @@ def run(unity_cli="unity"):
     legacy = output / "IdleWalkWork"
     verify(frames, output / "EditMode.xml", output / "PlayMode.xml", movie, ROOT, legacy)
     draw_review(frames, movie, legacy)
-    make_videos(cargo)
+    make_videos(cargo, output / "Cargo")
     print(f"Unity logs and XML: {output.relative_to(ROOT)}")
 
 

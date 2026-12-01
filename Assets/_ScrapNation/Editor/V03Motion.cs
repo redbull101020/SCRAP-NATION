@@ -40,14 +40,15 @@ namespace ScrapNation.EditorArt
             Vector2 hipShift = new Vector2(hipX, rise);
             float lean = -83 * crouch - 22 * lift + 4 * wave;
             angles["Spine"] = lean;
-            angles["Head"] = 43 * crouch + 9 * lift - 2 * wave;
-            // Open the silhouette behind the belt, leaving the front hand alone on the bail.
+            float lookDown = walking ? 0 : Mathf.Sin(Mathf.PI * reach);
+            angles["Head"] = 43 * crouch + 9 * lift - 2 * wave - 7 * lookDown;
+            // Fold the free arm toward the far thigh as the working hand reaches the bail.
             var freeShoulder = points["UpperArm_Far"];
             var rotation = Quaternion.Euler(0,0,lean);
             Vector2 freeShift = points["Spine"] + hipShift +
                 (Vector2)(rotation*(freeShoulder-points["Spine"])) - freeShoulder;
             float armSwing = walking ? 1 - Mathf.Cos(2 * Mathf.PI * t) : 0;
-            var counterweight = Vector2.Lerp(new Vector2(170,-389),new Vector2(196+58*armSwing,-360+9*wave),lift);
+            var counterweight = Vector2.Lerp(new Vector2(304,-533),new Vector2(196+58*armSwing,-360+9*wave),lift);
             var freeWrist = Vector2.Lerp(points["Hand_Far"],counterweight,reach);
             Chain(points,angles,"UpperArm_Far","Forearm_Far","Hand_Far",freeWrist-freeShift,-1,lean,null);
 
@@ -115,19 +116,29 @@ namespace ScrapNation.EditorArt
                 }
                 else if(action=="Walk")
                 {
-                    rise=-16-4*Mathf.Cos(4*Mathf.PI*t);
-                    angles["Spine"]=-2-wave; angles["Head"]=1+wave;
+                    float half = Mathf.Repeat(t,.5f);
+                    // Heel contact, weight acceptance, passing and push-off.
+                    rise = half < .12f ? Mathf.SmoothStep(-23,-38,half/.12f) :
+                           half < .27f ? Mathf.SmoothStep(-38,-21,(half-.12f)/.15f) :
+                           half < .39f ? Mathf.SmoothStep(-21,-16,(half-.27f)/.12f) :
+                                        Mathf.SmoothStep(-16,-23,(half-.39f)/.11f);
+                    float load = Mathf.Clamp01((-23-rise)/15);
+                    angles["Spine"]=-5-4*load+2*wave;
+                    angles["Head"]=3+2*load-wave;
                     foreach(bool near in new[]{true,false})
                     {
                         string s=near?"_Near":"_Far";
                         float u=Mathf.Repeat(t+(near?0:.5f),1);
                         bool planted=u<.5f;
-                        float step=planted?44-176*u:-44*Mathf.Cos(Mathf.PI*(u-.5f)*2);
-                        float lift=planted?0:29*Mathf.Sin(Mathf.PI*(u-.5f)*2);
+                        float swing=Mathf.Clamp01(2*u-1);
+                        float arc=Mathf.Pow(Mathf.Sin(Mathf.PI*swing),2);
+                        float step=(near?49:-49)+44-176*u+176*(Mathf.SmoothStep(0,1,swing)+.13f*arc);
+                        float lift=51*arc;
                         Vector2 ankle=points["Foot"+s]+new Vector2(step,lift-rise);
-                        Chain(points,angles,"Thigh"+s,"Shin"+s,"Foot"+s,ankle,1,0,planted?0:8*Mathf.Sin(4*Mathf.PI*u));
-                        angles["UpperArm"+s]=(near?-1:1)*19*Mathf.Cos(2*Mathf.PI*t);
-                        angles["Forearm"+s]=6+(near?1:-1)*5*wave;
+                        Chain(points,angles,"Thigh"+s,"Shin"+s,"Foot"+s,ankle,1,0,planted?0:-12*Mathf.Sin(2*Mathf.PI*swing));
+                        float arm = -Mathf.Cos(2*Mathf.PI*(u-.025f));
+                        angles["UpperArm"+s]=(near ? 7 : -9)+16*arm-angles["Spine"];
+                        angles["Forearm"+s]=9+8*arm;
                     }
                 }
                 else if(action=="Work")

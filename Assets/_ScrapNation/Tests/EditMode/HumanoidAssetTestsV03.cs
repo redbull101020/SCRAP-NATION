@@ -43,6 +43,28 @@ namespace ScrapNation.Tests
             Assert.AreEqual(views.Length,views.Select(v=>v.sortingOrder).Distinct().Count());
             foreach(var r in views) Assert.NotNull(r.sprite,r.name);
         }
+        [Test] public void WalkAlternatesLeadingFootAndLoadsTheStance()
+        {
+            var near = Slot("FootNear").transform.parent;
+            var far = Slot("FootFar").transform.parent;
+            var pelvis = _hero.transform.Find("Pelvis");
+            foreach (bool left in new[] { false, true })
+            {
+                _view.FaceLeft(left);
+                float sign = left ? -1 : 1;
+                Sample("Walk",0);
+                var contact = near.position;
+                float contactY = pelvis.position.y;
+                Assert.Greater(sign*(near.position.x-far.position.x)*360,40);
+                Sample("Walk",.12f);
+                Assert.Less(pelvis.position.y,contactY-8/360f);
+                Sample("Walk",.5f);
+                Assert.Greater(sign*(far.position.x-near.position.x)*360,40);
+                Sample("Walk",1);
+                Assert.Less(Vector3.Distance(near.position,contact)*360,.1f);
+            }
+        }
+
         [Test] public void FeetRetainAnkleAcrossEquipmentAndPhaseChanges()
         {
             var foot=Slot("FootNear"); var anchor=foot.transform.localPosition;

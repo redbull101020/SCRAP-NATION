@@ -117,6 +117,7 @@ namespace ScrapNation.EditorArt
                 }
                 hero.Dress(HumanoidV03.Mechanic|Outfit.Portrait);
                 Save(camera,rt,tex,Path.Combine(Frames,"Portrait.png"));
+                RecordWorldPreview(hero, camera);
             }
             finally
             {
@@ -124,6 +125,55 @@ namespace ScrapNation.EditorArt
                 UnityEngine.Object.DestroyImmediate(tex); rt.Release(); UnityEngine.Object.DestroyImmediate(rt);
                 if (previous.Length>0 && previous.All(s=>!string.IsNullOrEmpty(s.path))) EditorSceneManager.RestoreSceneManagerSetup(previous);
                 else EditorSceneManager.OpenScene(HumanoidBakerV03.ScenePath);
+            }
+        }
+        // Fixed camera and ungraded world fragment. Position the painted ground at world Y=0.
+        private static void RecordWorldPreview(HumanoidV03 hero, Camera camera)
+        {
+            const string folder = "Library/HumanoidPolishWorld";
+            Directory.CreateDirectory(folder);
+            var backdrop = new Texture2D(2, 2);
+            if (!backdrop.LoadImage(File.ReadAllBytes("ArtSource/References/Approved/World/SN_Concept_Scene_01.png")))
+                throw new InvalidDataException("Could not decode the approved world reference.");
+            var sprite = Sprite.Create(backdrop, new Rect(0,0,backdrop.width,backdrop.height),
+                new Vector2(.5f,(backdrop.height-728f)/backdrop.height), 88);
+            var view = new GameObject("Diagnostic world plate").AddComponent<SpriteRenderer>();
+            view.sprite = sprite;
+            view.sharedMaterial = AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
+            view.sortingOrder = -100;
+            var target = new RenderTexture(576,240,24,RenderTextureFormat.ARGB32);
+            var pixels = new Texture2D(576,240,TextureFormat.RGBA32,false);
+            var old = camera.targetTexture;
+            try
+            {
+                camera.targetTexture = target;
+                camera.orthographicSize = 2.41f;
+                camera.transform.position = new Vector3(.6f,1.65f,-10);
+                hero.Dress(HumanoidV03.Mechanic);
+                foreach (string action in new[] { "Walk", "PickUp", "Carry" })
+                {
+                    var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(HumanoidBakerV03.Output+action+".anim");
+                    int cycle = Mathf.RoundToInt(24*clip.length);
+                    int count = action == "Walk" ? 3*cycle : cycle;
+                    Directory.CreateDirectory(Path.Combine(folder, action));
+                    for (int i=0; i<count; i++)
+                    {
+                        float phase=(i%cycle)/(float)cycle;
+                        float travel=action=="Walk" ? i/(float)cycle*176 : action=="Carry" ? phase*HumanoidV03.CarryStridePx : 0;
+                        hero.transform.position=Vector3.right*travel/360;
+                        clip.SampleAnimation(hero.gameObject,phase*clip.length);
+                        hero.SamplePose(Animator.StringToHash("Base Layer."+action),phase);
+                        UnityEngine.Rendering.SortingGroup.UpdateAllSortingGroups();
+                        Save(camera,target,pixels,Path.Combine(folder,action,i.ToString("D3")+".png"));
+                    }
+                }
+            }
+            finally
+            {
+                camera.targetTexture=old; RenderTexture.active=old;
+                target.Release(); UnityEngine.Object.DestroyImmediate(target); UnityEngine.Object.DestroyImmediate(pixels);
+                UnityEngine.Object.DestroyImmediate(view.gameObject); UnityEngine.Object.DestroyImmediate(sprite);
+                UnityEngine.Object.DestroyImmediate(backdrop);
             }
         }
         private static void Save(Camera camera,RenderTexture rt,Texture2D texture,string path)
