@@ -43,6 +43,13 @@ namespace ScrapNation.Presentation
         private bool _resumeBlend;
         private string _missing;
         public bool Valid => _missing == null;
+        private bool _hideLantern;
+        public void SetLanternHidden(bool hidden)
+        {
+            if (_hideLantern == hidden) return;
+            _hideLantern = hidden;
+            ApplyDrawings();
+        }
         public bool Working => (_pose & Pose.Work) != 0;
         public Outfit Appearance => _outfit;
         public void Configure(DrawingSlot[] slots) { _slots = slots; ApplyDrawings(); }
@@ -133,7 +140,7 @@ namespace ScrapNation.Presentation
                     case "Jacket": case "SleeveNear": case "SleeveFar": visible = Has(Outfit.Jacket); break;
                     case "Scarf": visible = Has(Outfit.Scarf); break;
                     case "Spanner": visible = Has(Outfit.Tool) && (_pose & Pose.Work) != 0; break;
-                    case "Cargo": visible = (_pose & Pose.Cargo) != 0; break;
+                    case "Cargo": visible = !_hideLantern && (_pose & Pose.Cargo) != 0; break;
                     case "HandNear":
                         bool grip = (_pose & Pose.Holding) != 0 || (Working && Has(Outfit.Tool));
                         selected = grip ? slot.alternate : slot.basic;

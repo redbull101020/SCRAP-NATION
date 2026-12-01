@@ -9,6 +9,10 @@ namespace ScrapNation.Presentation
         [Min(1)] public int slots = 2, capacity = 1;
         public int pileX = -720, depotX = 648, speed = 12;
 
-        public HaulRules Copy() => new HaulRules(supply, slots, capacity, 2, pileX, depotX, speed);
+        public bool livingYard;
+        public int initialResidents = 2;
+        public LivingRules development = LivingRules.FirstPlaytest;
+
+        public HaulRules Copy() => new HaulRules(supply, slots, capacity, initialResidents, pileX, depotX, speed, livingYard ? development : (LivingRules?)null);
     }
 }

@@ -13,6 +13,8 @@ namespace ScrapNation.Presentation
         public SpriteRenderer[] ground;
         public Material mutedGround;
         public Camera yardCamera;
+        public LivingYardView livingView;
+        public int SessionNumber { get; private set; }
         public HaulSession Session { get; private set; }
         public bool Paused { get; private set; }
         public float Intensity { get; private set; }
@@ -30,16 +32,23 @@ namespace ScrapNation.Presentation
         private void Awake()
         {
             _move = InputSystem.actions.FindAction("Player/Move", true);
+            CacheAnimators();
+            _heroAnimator = hero.GetComponent<Animator>();
+            Restart();
+        }
+
+        private void CacheAnimators()
+        {
             _animators = new Animator[collectors.Length];
             for (int i = 0; i < collectors.Length; i++)
                 _animators[i] = collectors[i].GetComponent<Animator>();
-            _heroAnimator = hero.GetComponent<Animator>();
-            Restart();
         }
 
         public void Restart()
         {
             Session = new HaulSession(preset.Copy());
+            SessionNumber++;
+            if (livingView) livingView.ResetSession(this);
             _debt = 0;
             _previousHeroX = 0;
             _heroPhase = 0;
@@ -64,6 +73,7 @@ namespace ScrapNation.Presentation
 
         private void Update()
         {
+            if (livingView) livingView.ReadCommands(this);
             if (!Paused) AdvanceSimulation();
             // The retained fraction keeps the displayed pose stable while a view rebinds on pause.
             Show((float)System.Math.Min(1, _debt * HaulRules.Hz));
@@ -95,6 +105,7 @@ namespace ScrapNation.Presentation
 
         private void Show(float fraction)
         {
+            if (livingView && livingView.BindResidents(this)) CacheAnimators();
             if (_lastHeroTick != Session.Tick)
             {
                 int dx = Session.HeroX - _previousHeroX;
@@ -117,6 +128,7 @@ namespace ScrapNation.Presentation
                 var view = collectors[i];
                 if (!view.isActiveAndEnabled) continue;
                 var npc = Session.Read(i);
+                if (livingView) livingView.ShowResident(view, npc);
                 var pos = view.transform.position;
                 pos.x = npc.X / 360f;
                 view.transform.position = pos;
@@ -125,6 +137,10 @@ namespace ScrapNation.Presentation
                 float phase = (Session.Tick + fraction) / 40f;
                 switch (npc.Task)
                 {
+                    case HaulTask.Search:
+                        clip = Animator.StringToHash("Base Layer.Work");
+                        phase = (npc.Age + fraction) / 30f;
+                        break;
                     case HaulTask.Approach:
                         clip = Walk;
                         phase = npc.Travel / 176f;
@@ -143,7 +159,7 @@ namespace ScrapNation.Presentation
                     case HaulTask.Carry:
                     case HaulTask.Deposit:
                         clip = Carry;
-                        float distance = Session.Rules.DepotX - Session.Rules.PileX;
+                        float distance = Mathf.Max(1, Mathf.Abs(Session.Destination(i) - HaulRules.Lane(i) - Session.Rules.PileX));
                         float halfSteps = Mathf.Max(1, Mathf.Round(distance * 2 / HumanoidV03.CarryStridePx));
                         phase = npc.Travel / distance * halfSteps * .5f;
                         break;
@@ -161,10 +177,16 @@ namespace ScrapNation.Presentation
         {
             if (Session.Pile == 0) return false;
             var npc = Session.Read(i);
-            var other = Session.Read(1 - i);
-            bool otherFirst = other.Task == HaulTask.PickUp &&
-                (other.Age > npc.Age || other.Age == npc.Age && other.Id < npc.Id);
-            return !otherFirst || Session.Pile > Session.Rules.Capacity;
+            int remaining = Session.Pile;
+            for (int j = 0; j < Session.Population; j++)
+            {
+                if (i == j) continue;
+                var other = Session.Read(j);
+                if (other.Task == HaulTask.PickUp && (other.Age > npc.Age || other.Age == npc.Age && other.Id < npc.Id))
+                    remaining -= other.Trade == Trade.Picker ? 1 : Session.Capacity(j);
+            }
+            return remaining > 0;
+
         }
 
         public string HudLine(int i)
@@ -185,6 +207,7 @@ namespace ScrapNation.Presentation
 
         private void OnGUI()
         {
+            if (livingView) { livingView.DrawHud(this); return; }
             GUILayout.BeginArea(new Rect(10, 8, 380, 170), GUI.skin.box);
             GUILayout.Label($"Куча {Session.Pile}     Ломбард {Session.Stock}/{Session.Rules.Supply}     " +
                 ((Paused ? "Пауза " : "") + (Session.Complete ? "Доставка завершена" : "")));
