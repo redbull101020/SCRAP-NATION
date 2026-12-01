@@ -21,11 +21,9 @@ namespace ScrapNation.Simulation
             Pile = rules.Supply;
             _collectors = new Collector[rules.Workers];
             for (int i = 0; i < rules.Workers; i++)
-                _collectors[i] = new Collector { Id = i + 1, X = rules.PileX + Lane(i) + 240 + (i % 2) * 180 };
+                _collectors[i] = new Collector { Id = i + 1, X = rules.StartX(i) };
         }
 
-        // Parallel lanes have matching approach and arrival offsets.
-        private static int Lane(int i) => i % 2 * 196;
         public void Step(int heroDirection = 0)
         {
             Tick++;
@@ -48,7 +46,7 @@ namespace ScrapNation.Simulation
                         }
                         break;
                     case HaulTask.Approach:
-                        if (Move(ref npc, Rules.PileX + Lane(i)))
+                        if (Move(ref npc, Rules.PileX + HaulRules.Lane(i)))
                         {
                             npc.Left = false;
                             Begin(ref npc, HaulTask.PickUp);
@@ -65,7 +63,7 @@ namespace ScrapNation.Simulation
                             Begin(ref npc, HaulTask.Carry);
                         break;
                     case HaulTask.Carry:
-                        if (Move(ref npc, Rules.DepotX + Lane(i)))
+                        if (Move(ref npc, Rules.DepotX + HaulRules.Lane(i)))
                         {
                             // Preserve exact path distance for the final animated stance.
                             int distance = npc.Travel;

@@ -58,7 +58,7 @@ def main(revision, out, spike, baseline):
     work = ROOT / "Library"
     smoke = work / "P0Smoke"
     verified = git("rev-parse", revision).decode().strip()
-    names = git("diff", "--name-only", BASE, verified, "--", "Assets", "Tools", "Packages", "ProjectSettings").decode().splitlines()
+    names = git("diff", "--name-only", BASE, verified, "--", "Assets", "Tools/P0Spike", "Packages", "ProjectSettings").decode().splitlines()
     files = {}
     for name in names:
         p = ROOT / name
@@ -86,10 +86,22 @@ def main(revision, out, spike, baseline):
     with (out / "ledger.csv").open() as f:
         rows = list(csv.DictReader(f))
     assert all(sum(int(r[k]) for k in ("pile","cargo1","cargo2","stock")) == 12 for r in rows)
+    shared_carry = [abs(float(r["collector1WorldPx"]) - float(r["collector2WorldPx"])) for r in rows
+                    if r["task1"] == r["task2"] == "Carry"]
+    assert shared_carry and min(shared_carry) >= 180, "Loaded silhouettes overlap on the same route"
     assert int(rows[-1]["stock"]) == 12
     assert "RestartPile=12" in (smoke / "success.txt").read_text()
     frames = sorted((smoke / "movie").glob("*.png"))
     assert [p.name for p in frames] == [f"{i:04}.png" for i in range(312)]
+    previews = set()
+    for path in frames + [out / name for name in ("arrival.png", "complete.png", "restart.png")]:
+        with Image.open(path) as image:
+            sample = np.asarray(image.convert("L").resize((64,36)))
+            if image.size != (960,540) or sample.std() < 8:
+                raise ValueError("Empty or unexpected Player framebuffer: " + str(path))
+            previews.add(sample.tobytes())
+    if len(previews) < 100:
+        raise ValueError("Insufficient motion in the Player recording")
     subprocess.run(["ffmpeg","-y","-loglevel","error","-framerate","24","-i",str(smoke/"movie/%04d.png"),
                     "-frames:v","312","-c:v","libx264","-crf","17","-pix_fmt","yuv420p","-movflags","+faststart",
                     str(out/"delivery.mp4")],check=True)
@@ -103,6 +115,23 @@ def main(revision, out, spike, baseline):
           "player":"Windows x64 Development","playerSHA256":digest(Path("ScrapNation.exe"),(ROOT/"Builds/P0Windows/ScrapNation.exe").read_bytes()),
           "smoke":(smoke/"success.txt").read_text(),"video":{"frames":312,"fps":24,"source":"Development Player framebuffer after HUD, consecutive frames from start"},
           "finish":rows[-1],"firstEmpty":next(r for r in rows if r["pile"]=="0"),"firstDeposit":next(r for r in rows if int(r["stock"])>0)}
+    qa["minConcurrentCarrySeparationAuthoredPx"] = min(shared_carry)
+    player_dir = ROOT / "Builds/P0Windows/ScrapNation_Data/Managed"
+    qa["playerAssembliesSHA256"] = {p.name: digest(p, p.read_bytes()) for p in sorted(player_dir.glob("ScrapNation*.dll"))}
+    assert qa["playerAssembliesSHA256"], "Expected managed game assemblies"
+    qa["firstOwnership"] = next(r for r in rows if int(r["cargo1"]) + int(r["cargo2"]) > 0)
+    qa["qaToolSHA256"] = digest(Path(__file__), Path(__file__).read_bytes())
+    qa["distinctFramePreviewsIncludingStills"] = len(previews)
+    lock = json.loads((ROOT/"Packages/packages-lock.json").read_text())["dependencies"]
+    qa["packageVersions"] = {name: lock[name]["version"] for name in (
+        "com.unity.render-pipelines.universal", "com.unity.2d.animation", "com.unity.inputsystem", "com.unity.test-framework")}
+    qa["settingsAtVerification"] = {}
+    for name in git("ls-tree", "-r", "--name-only", verified, "ProjectSettings", "Packages", "Assets/Settings").decode().splitlines():
+        p = ROOT / name
+        committed = digest(p, git("show", verified + ":" + name))
+        current = digest(p, p.read_bytes())
+        if current != committed:
+            qa["settingsAtVerification"][name] = {"committed": committed, "afterUnity": current}
     (out/"qa.json").write_text(json.dumps(qa,indent=2)+"\n",encoding="utf-8",newline="\n")
 
 

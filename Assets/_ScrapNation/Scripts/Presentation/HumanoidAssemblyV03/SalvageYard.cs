@@ -168,29 +168,29 @@ namespace ScrapNation.Presentation
             var n = Session.Read(i);
             string action = n.Task switch
             {
-                HaulTask.Approach => "Идёт к куче",
-                HaulTask.PickUp => "Подбирает",
-                HaulTask.Lift => "Поднимает хлам",
-                HaulTask.Carry => "Несёт в ломбард",
-                HaulTask.Deposit => "Сдаёт",
-                _ => n.Wait == WaitReason.PileEmpty ? "Куча пуста" :
-                    n.Wait == WaitReason.SlotBusy ? "Ждёт место" : "Ищет работу"
+                HaulTask.Approach => "РРґС‘С‚ Рє РєСѓС‡Рµ",
+                HaulTask.PickUp => "РџРѕРґР±РёСЂР°РµС‚",
+                HaulTask.Lift => "РџРѕРґРЅРёРјР°РµС‚ С…Р»Р°Рј",
+                HaulTask.Carry => "РќРµСЃС‘С‚ РІ Р»РѕРјР±Р°СЂРґ",
+                HaulTask.Deposit => "РЎРґР°С‘С‚",
+                _ => n.Wait == WaitReason.PileEmpty ? "РљСѓС‡Р° РїСѓСЃС‚Р°" :
+                    n.Wait == WaitReason.SlotBusy ? "Р–РґС‘С‚ РјРµСЃС‚Рѕ" : "РС‰РµС‚ СЂР°Р±РѕС‚Сѓ"
             };
-            return $"#{n.Id}   {action}   |   Груз {n.Cargo}   |   Сдал {n.Delivered}";
+            return $"#{n.Id}   {action}   |   Р“СЂСѓР· {n.Cargo}   |   РЎРґР°Р» {n.Delivered}";
         }
 
         private void OnGUI()
         {
             GUILayout.BeginArea(new Rect(10, 8, 380, 170), GUI.skin.box);
-            GUILayout.Label($"Куча {Session.Pile}     Ломбард {Session.Stock}/{Session.Rules.Supply}     " +
-                ((Paused ? "Пауза " : "") + (Session.Complete ? "Доставка завершена" : "")));
+            GUILayout.Label($"РљСѓС‡Р° {Session.Pile}     Р›РѕРјР±Р°СЂРґ {Session.Stock}/{Session.Rules.Supply}     " +
+                ((Paused ? "РџР°СѓР·Р° " : "") + (Session.Complete ? "Р”РѕСЃС‚Р°РІРєР° Р·Р°РІРµСЂС€РµРЅР°" : "")));
             for (int i = 0; i < collectors.Length; i++) GUILayout.Label(HudLine(i));
             GUILayout.BeginHorizontal();
-            if (GUILayout.Button(Paused ? "Продолжить" : "Пауза")) Pause(!Paused);
-            if (GUILayout.Button("Заново")) Restart();
-            if (GUILayout.Button($"Фон {Intensity:0.0}")) SetIntensity(GroundIntensity.Next(Intensity));
+            if (GUILayout.Button(Paused ? "РџСЂРѕРґРѕР»Р¶РёС‚СЊ" : "РџР°СѓР·Р°")) Pause(!Paused);
+            if (GUILayout.Button("Р—Р°РЅРѕРІРѕ")) Restart();
+            if (GUILayout.Button($"Р¤РѕРЅ {Intensity:0.0}")) SetIntensity(GroundIntensity.Next(Intensity));
             GUILayout.EndHorizontal();
-            GUILayout.Label("Движение героя: A / D или стрелки");
+            GUILayout.Label("Р”РІРёР¶РµРЅРёРµ РіРµСЂРѕСЏ: A / D РёР»Рё СЃС‚СЂРµР»РєРё");
             GUILayout.EndArea();
         }
     }

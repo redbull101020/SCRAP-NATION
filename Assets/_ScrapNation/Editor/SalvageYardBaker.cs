@@ -28,10 +28,18 @@ namespace ScrapNation.EditorArt
             yard.hero.name = "Player";
             yard.collectors[0].name = "Collector 1";
             yard.collectors[1].name = "Collector 2";
+            string path = Folder + "SalvagePreset.asset";
+            yard.preset = AssetDatabase.LoadAssetAtPath<YardPreset>(path);
+            if (!yard.preset)
+            {
+                yard.preset = ScriptableObject.CreateInstance<YardPreset>();
+                AssetDatabase.CreateAsset(yard.preset, path);
+            }
+            var rules = yard.preset.Copy();
             for (int i = 0; i < yard.collectors.Length; i++)
             {
                 var go = yard.collectors[i];
-                go.transform.position = new Vector3((-480 + i * 376) / 360f, -.08f + i * .14f, 0);
+                go.transform.position = new Vector3(rules.StartX(i) / (float)ScrapNation.Core.HaulRules.UnitsPerMetre, -.08f + i * .14f, 0);
                 go.GetComponent<SortingGroup>().sortingOrder = 2 - i;
                 PrefabUtility.RecordPrefabInstancePropertyModifications(go.GetComponent<SortingGroup>());
                 PrefabUtility.RecordPrefabInstancePropertyModifications(go.transform);
@@ -41,13 +49,6 @@ namespace ScrapNation.EditorArt
             yard.ground = new[] { review.plate, review.bin, review.pile, review.intake };
             yard.mutedGround = review.mutedGround;
             yard.yardCamera = review.reviewCamera;
-            string path = Folder + "SalvagePreset.asset";
-            yard.preset = AssetDatabase.LoadAssetAtPath<YardPreset>(path);
-            if (!yard.preset)
-            {
-                yard.preset = ScriptableObject.CreateInstance<YardPreset>();
-                AssetDatabase.CreateAsset(yard.preset, path);
-            }
             Object.DestroyImmediate(review.nut.gameObject);
             Object.DestroyImmediate(review);
             if (!EditorSceneManager.SaveScene(scene, ScenePath)) throw new IOException(ScenePath);

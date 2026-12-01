@@ -68,7 +68,7 @@ namespace ScrapNation.Spike
                 ref var npc = ref a.Npc;
                 bool approach = a.Prior == HaulTask.Approach;
                 if (!approach && a.Prior != HaulTask.Carry) continue;
-                int target = (approach ? Rules.PileX : Rules.DepotX) + (npc.Id - 1) % 2 * 196;
+                int target = (approach ? Rules.PileX : Rules.DepotX) + HaulRules.Lane(npc.Id - 1);
                 int dx = target - npc.X;
                 int step = math.min(math.abs(dx), Rules.Speed);
                 if (dx != 0) npc.Left = dx < 0;
@@ -148,7 +148,7 @@ namespace ScrapNation.Spike
             _manager.CreateEntity(_manager.CreateArchetype(typeof(Agent)), _order);
             for (int i = 0; i < _order.Length; i++)
                 _manager.SetComponentData(_order[i], new Agent { Npc = new Collector {
-                    Id = i + 1, X = rules.PileX + i % 2 * 196 + 240 + i % 2 * 180 } });
+                    Id = i + 1, X = rules.StartX(i) } });
             _systems = new YardSystem[] { _world.GetOrCreateSystemManaged<JobSelectionSystem>(),
                 _world.GetOrCreateSystemManaged<MovementSystem>(), _world.GetOrCreateSystemManaged<ScavengingSystem>(),
                 _world.GetOrCreateSystemManaged<DepositSystem>() };
