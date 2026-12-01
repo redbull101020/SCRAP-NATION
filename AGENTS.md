@@ -59,6 +59,7 @@ v0.2 · 26.11.2026. Действует во всём репозитории, е�
 | Модули, структура, Unity baseline | [Overview](Docs/Architecture/Overview.md) |
 | ECS-spike, выбор backend, profiling, рендер | [ECS](Docs/Architecture/ECS.md) |
 | Tick, ID, команды, сохранения | [Simulation](Docs/Architecture/Simulation.md) |
+| Модульная анимация, подгонка рисунков и приёмка | [Пайплайн персонажа](Docs/Development/CharacterAnimationPipeline.md) |
 | Стиль C#, lifecycle, Unity-ассеты, Git | [CodingStandards](Docs/Architecture/CodingStandards.md) |
 | Тесты, regression, запуск, Done | [Testing](Docs/Architecture/Testing.md) |
 

@@ -5,6 +5,13 @@ namespace ScrapNation.Presentation
     public sealed class AssemblyReview : MonoBehaviour
     {
         public HumanoidV03 first, second;
+        public SpriteRenderer firstNut, secondNut;
+        private void LateUpdate()
+        {
+            first.SyncPose(); second.SyncPose();
+            firstNut.enabled = first.Valid && first.Working && (first.Appearance & Outfit.Tool) != 0;
+            secondNut.enabled = second.Valid && second.Working && (second.Appearance & Outfit.Tool) != 0;
+        }
         private HumanoidV03 _actor;
         private Animator _animator;
         private bool _paused, _travel;
@@ -24,9 +31,22 @@ namespace ScrapNation.Presentation
         public void Travel(bool enabled) => _travel = enabled;
         public void Play(string action)
         {
-            _animator.Play(action,0,0);
+            bool interrupt = _animator.IsInTransition(0);
+            foreach (string name in Actions) _animator.ResetTrigger(name);
+            int target = Animator.StringToHash("Base Layer."+action);
+            if (_paused || interrupt || _animator.GetCurrentAnimatorStateInfo(0).fullPathHash == target)
+                _animator.Play(target,0,0);
+            else
+                _animator.SetTrigger(action);
             _animator.Update(0);
-            _actor.ApplyDrawings();
+            _actor.SyncPose();
+        }
+        public void Seek(int stateHash, float phase)
+        {
+            foreach (string name in Actions) _animator.ResetTrigger(name);
+            _animator.Play(stateHash, 0, phase);
+            _animator.Update(0);
+            _actor.SyncPose();
         }
         private void Update()
         {
@@ -62,9 +82,7 @@ namespace ScrapNation.Presentation
                 float next = GUILayout.HorizontalSlider(phase,0,.9999f);
                 if (!Mathf.Approximately(next,phase))
                 {
-                    _animator.Play(state.fullPathHash,0,next);
-                    _animator.Update(0);
-                    _actor.ApplyDrawings();
+                    Seek(state.fullPathHash, next);
                 }
             }
             GUILayout.EndArea();

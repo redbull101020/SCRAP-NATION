@@ -6,6 +6,7 @@ namespace ScrapNation.EditorArt
 {
     internal static class V03Motion
     {
+        internal static readonly Vector2 WorkTarget=new Vector2(390,-200);
         private static float Heading(Vector2 v) => Mathf.Atan2(v.y,v.x)*Mathf.Rad2Deg;
         // Solve in rest-canvas coordinates (y up), then store only local Transform keys.
         private static void Chain(Dictionary<string,Vector2> p, Dictionary<string,float> angles,
@@ -29,7 +30,7 @@ namespace ScrapNation.EditorArt
             var curves=new Dictionary<string,AnimationCurve>();
             foreach(var key in points.Keys) curves[key]=new AnimationCurve();
             var pelvisY=new AnimationCurve();
-            const int samples=48;
+            const int samples=96;
             for(int i=0;i<=samples;i++)
             {
                 float t=(float)i/samples, wave=Mathf.Sin(2*Mathf.PI*t);
@@ -37,11 +38,11 @@ namespace ScrapNation.EditorArt
                 float rise=0;
                 if(action=="Walk")
                 {
-                    rise=-13+3*Mathf.Cos(4*Mathf.PI*t);
+                    rise=-16-4*Mathf.Cos(4*Mathf.PI*t);
                     angles["Spine"]=-2-wave; angles["Head"]=1+wave;
                     foreach(bool near in new[]{true,false})
                     {
-                        string s=near?"Near":"Far";
+                        string s=near?"_Near":"_Far";
                         float u=Mathf.Repeat(t+(near?0:.5f),1);
                         bool planted=u<.5f;
                         float step=planted?44-176*u:-44*Mathf.Cos(Mathf.PI*(u-.5f)*2);
@@ -55,21 +56,25 @@ namespace ScrapNation.EditorArt
                 else if(action=="Work")
                 {
                     // Approach, seat jaw, turn, release and recover. During the turn the jaw
-                    // centre stays on one imaginary nut; a single hand owns the spanner.
+                    // centre stays on the fixed review nut; a single hand owns the spanner.
                     float approach=Mathf.SmoothStep(0,1,Mathf.Clamp01(t/.26f))*
                         (1-Mathf.SmoothStep(0,1,Mathf.Clamp01((t-.73f)/.27f)));
                     float turn=Mathf.SmoothStep(0,1,Mathf.Clamp01((t-.30f)/.33f));
                     float tilt=Mathf.Lerp(-32,26,turn)*approach;
-                    Vector2 jawOffset=new Vector2(3,64);
-                    var jaw=new Vector2(320,-231);
-                    Vector2 wrist=Vector2.Lerp(points["HandNear"],jaw-(Vector2)(Quaternion.Euler(0,0,tilt)*jawOffset),approach);
-                    Chain(points,angles,"UpperArmNear","ForearmNear","HandNear",wrist,-1,0,tilt);
-                    angles["Head"]=-5*approach; angles["UpperArmFar"]=-9*approach; angles["ForearmFar"]=20*approach;
+                    float lean=-24*approach;
+                    angles["Spine"]=lean;
+                    Vector2 shoulder=points["UpperArm_Near"];
+                    Vector2 shoulderDelta=points["Spine"]+(Vector2)(Quaternion.Euler(0,0,lean)*(shoulder-points["Spine"]))-shoulder;
+                    Vector2 jawOffset=new Vector2(5,63);
+                    var jaw=WorkTarget;
+                    Vector2 wrist=Vector2.Lerp(points["Hand_Near"],jaw-(Vector2)(Quaternion.Euler(0,0,tilt)*jawOffset),approach);
+                    Chain(points,angles,"UpperArm_Near","Forearm_Near","Hand_Near",wrist-shoulderDelta,-1,lean,tilt);
+                    angles["Head"]=-5*approach; angles["UpperArm_Far"]=-9*approach; angles["Forearm_Far"]=20*approach;
                 }
                 else
                 {
                     angles["Spine"]=1.1f*wave; angles["Head"]=-1.8f*wave;
-                    angles["UpperArmNear"]=1.7f*wave; angles["UpperArmFar"]=-wave;
+                    angles["UpperArm_Near"]=1.7f*wave; angles["UpperArm_Far"]=-wave;
                 }
                 foreach(var pair in curves) pair.Value.AddKey(t*length,angles.TryGetValue(pair.Key,out float value)?value:0);
                 pelvisY.AddKey(t*length,pelvisRestY+rise/360);
@@ -77,22 +82,9 @@ namespace ScrapNation.EditorArt
             foreach(var kv in curves)
                 AnimationUtility.SetEditorCurve(clip,EditorCurveBinding.FloatCurve(paths[kv.Key],typeof(Transform),"localEulerAnglesRaw.z"),kv.Value);
             AnimationUtility.SetEditorCurve(clip,EditorCurveBinding.FloatCurve(paths["Pelvis"],typeof(Transform),"m_LocalPosition.y"),pelvisY);
-            Step(clip,"_blink",length,action=="Idle"?new[]{.68f,.75f}:new float[0],false);
-            Step(clip,"_liftNear",length,action=="Walk"?new[]{.55f,.94f}:new float[0],false);
-            Step(clip,"_liftFar",length,action=="Walk"?new[]{.05f,.44f}:new float[0],false);
-            Step(clip,"_workGrip",length,new float[0],action=="Work");
-            Step(clip,"_farGrip",length,action=="Work"?new[]{.29f,.71f}:new float[0],false);
             var settings=AnimationUtility.GetAnimationClipSettings(clip);
             settings.loopTime=true; AnimationUtility.SetAnimationClipSettings(clip,settings);
             clip.frameRate=48;
-        }
-        private static void Step(AnimationClip clip,string property,float length,float[] phases,bool on)
-        {
-            var curve=new AnimationCurve(); curve.AddKey(0,on?1:0);
-            foreach(float phase in phases) { on=!on; curve.AddKey(phase*length,on?1:0); }
-            curve.AddKey(length,on?1:0);
-            for(int i=0;i<curve.length;i++) AnimationUtility.SetKeyRightTangentMode(curve,i,AnimationUtility.TangentMode.Constant);
-            AnimationUtility.SetEditorCurve(clip,EditorCurveBinding.FloatCurve("",typeof(ScrapNation.Presentation.HumanoidV03),property),curve);
         }
     }
 }

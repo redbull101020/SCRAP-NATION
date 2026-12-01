@@ -1,0 +1,107 @@
+{
+  "rigId": "SN_Humanoid",
+  "version": 1,
+  "origin": [
+    273,
+    703
+  ],
+  "ppu": 360,
+  "bones": [
+    {
+      "name": "Pelvis",
+      "parent": "",
+      "x": 273,
+      "y": 348
+    },
+    {
+      "name": "Spine",
+      "parent": "Pelvis",
+      "x": 273,
+      "y": 316
+    },
+    {
+      "name": "Neck",
+      "parent": "Spine",
+      "x": 266,
+      "y": 171
+    },
+    {
+      "name": "Head",
+      "parent": "Neck",
+      "x": 265,
+      "y": 139
+    },
+    {
+      "name": "UpperArm_Near",
+      "parent": "Spine",
+      "x": 215,
+      "y": 200
+    },
+    {
+      "name": "Forearm_Near",
+      "parent": "UpperArm_Near",
+      "x": 181,
+      "y": 278
+    },
+    {
+      "name": "Hand_Near",
+      "parent": "Forearm_Near",
+      "x": 172,
+      "y": 360
+    },
+    {
+      "name": "Thigh_Near",
+      "parent": "Pelvis",
+      "x": 247,
+      "y": 358
+    },
+    {
+      "name": "Shin_Near",
+      "parent": "Thigh_Near",
+      "x": 226,
+      "y": 463
+    },
+    {
+      "name": "Foot_Near",
+      "parent": "Shin_Near",
+      "x": 195,
+      "y": 616
+    },
+    {
+      "name": "UpperArm_Far",
+      "parent": "Spine",
+      "x": 308,
+      "y": 201
+    },
+    {
+      "name": "Forearm_Far",
+      "parent": "UpperArm_Far",
+      "x": 337,
+      "y": 280
+    },
+    {
+      "name": "Hand_Far",
+      "parent": "Forearm_Far",
+      "x": 364,
+      "y": 358
+    },
+    {
+      "name": "Thigh_Far",
+      "parent": "Pelvis",
+      "x": 291,
+      "y": 359
+    },
+    {
+      "name": "Shin_Far",
+      "parent": "Thigh_Far",
+      "x": 306,
+      "y": 467
+    },
+    {
+      "name": "Foot_Far",
+      "parent": "Shin_Far",
+      "x": 308,
+      "y": 615
+    }
+  ]
+}

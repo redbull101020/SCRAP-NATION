@@ -5,105 +5,107 @@
   ],
   "ppu": 360,
   "ground": [
-    271,
-    705
+    273,
+    703
   ],
+  "rigId": "SN_Humanoid",
+  "rigVersion": 1,
   "joints": [
     {
       "name": "Pelvis",
       "parent": "",
-      "x": 271,
-      "y": 365
+      "x": 273,
+      "y": 348
     },
     {
       "name": "Spine",
       "parent": "Pelvis",
       "x": 273,
-      "y": 322
+      "y": 316
     },
     {
       "name": "Neck",
       "parent": "Spine",
-      "x": 277,
-      "y": 168
+      "x": 266,
+      "y": 171
     },
     {
       "name": "Head",
       "parent": "Neck",
-      "x": 277,
-      "y": 142
+      "x": 265,
+      "y": 139
     },
     {
-      "name": "UpperArmFar",
+      "name": "UpperArm_Near",
       "parent": "Spine",
-      "x": 324,
-      "y": 193
+      "x": 215,
+      "y": 200
     },
     {
-      "name": "ForearmFar",
-      "parent": "UpperArmFar",
-      "x": 342,
-      "y": 273
+      "name": "Forearm_Near",
+      "parent": "UpperArm_Near",
+      "x": 181,
+      "y": 278
     },
     {
-      "name": "HandFar",
-      "parent": "ForearmFar",
-      "x": 369,
-      "y": 349
+      "name": "Hand_Near",
+      "parent": "Forearm_Near",
+      "x": 172,
+      "y": 360
     },
     {
-      "name": "UpperArmNear",
+      "name": "Thigh_Near",
+      "parent": "Pelvis",
+      "x": 247,
+      "y": 358
+    },
+    {
+      "name": "Shin_Near",
+      "parent": "Thigh_Near",
+      "x": 226,
+      "y": 463
+    },
+    {
+      "name": "Foot_Near",
+      "parent": "Shin_Near",
+      "x": 195,
+      "y": 616
+    },
+    {
+      "name": "UpperArm_Far",
       "parent": "Spine",
-      "x": 214,
-      "y": 190
+      "x": 308,
+      "y": 201
     },
     {
-      "name": "ForearmNear",
-      "parent": "UpperArmNear",
-      "x": 190,
-      "y": 276
+      "name": "Forearm_Far",
+      "parent": "UpperArm_Far",
+      "x": 337,
+      "y": 280
     },
     {
-      "name": "HandNear",
-      "parent": "ForearmNear",
-      "x": 168,
-      "y": 351
+      "name": "Hand_Far",
+      "parent": "Forearm_Far",
+      "x": 364,
+      "y": 358
     },
     {
-      "name": "ThighFar",
+      "name": "Thigh_Far",
       "parent": "Pelvis",
-      "x": 302,
-      "y": 382
+      "x": 291,
+      "y": 359
     },
     {
-      "name": "ShinFar",
-      "parent": "ThighFar",
-      "x": 311,
-      "y": 501
+      "name": "Shin_Far",
+      "parent": "Thigh_Far",
+      "x": 306,
+      "y": 467
     },
     {
-      "name": "FootFar",
-      "parent": "ShinFar",
-      "x": 313,
-      "y": 650
-    },
-    {
-      "name": "ThighNear",
-      "parent": "Pelvis",
-      "x": 244,
-      "y": 381
-    },
-    {
-      "name": "ShinNear",
-      "parent": "ThighNear",
-      "x": 211,
-      "y": 497
-    },
-    {
-      "name": "FootNear",
-      "parent": "ShinNear",
-      "x": 200,
-      "y": 655
+      "name": "Foot_Far",
+      "parent": "Shin_Far",
+      "x": 308,
+      "y": 615
     }
   ],
   "slots": [
@@ -118,22 +120,22 @@
       "width": 105,
       "height": 132,
       "jointPx": [
-        277,
-        142
+        265,
+        139
       ],
       "pivotPx": [
-        48,
-        28
+        36,
+        31
       ],
       "importPivot": [
         0.5,
         0.5
       ],
       "viewOffsetPx": [
-        4.5,
-        38.0
+        16.5,
+        35.0
       ],
-      "fallback": "base",
+      "fallback": null,
       "variants": [
         {
           "slot": "Face",
@@ -159,7 +161,8 @@
             0.27467811158798283
           ],
           "correction": "register",
-          "file": "Face_base.png"
+          "file": "Face_base.png",
+          "markers": {}
         },
         {
           "slot": "Face",
@@ -185,7 +188,8 @@
             0.27467811158798283
           ],
           "correction": "register",
-          "file": "Face_blink.png"
+          "file": "Face_blink.png",
+          "markers": {}
         }
       ]
     },
@@ -200,22 +204,22 @@
       "width": 155,
       "height": 143,
       "jointPx": [
-        277,
-        142
+        265,
+        139
       ],
       "pivotPx": [
-        84,
-        7
+        72,
+        10
       ],
       "importPivot": [
         0.5,
         0.5
       ],
       "viewOffsetPx": [
-        -6.5,
-        64.5
+        5.5,
+        61.5
       ],
-      "fallback": "base",
+      "fallback": null,
       "variants": [
         {
           "slot": "Hair",
@@ -241,7 +245,8 @@
             0.24645390070921985
           ],
           "correction": "register",
-          "file": "Hair_base.png"
+          "file": "Hair_base.png",
+          "markers": {}
         }
       ]
     },
@@ -253,14 +258,14 @@
       "order": 30,
       "left": 215,
       "top": 61,
-      "width": 65,
-      "height": 84,
+      "width": 60,
+      "height": 81,
       "jointPx": [
-        277,
-        142
+        265,
+        139
       ],
       "pivotPx": [
-        62,
+        50,
         3
       ],
       "importPivot": [
@@ -268,10 +273,10 @@
         0.5
       ],
       "viewOffsetPx": [
-        -29.5,
-        39.0
+        -20.0,
+        37.5
       ],
-      "fallback": "base",
+      "fallback": null,
       "variants": [
         {
           "slot": "HairBack",
@@ -334,7 +339,8 @@
             0.2426470588235294
           ],
           "correction": "register",
-          "file": "HairBack_base.png"
+          "file": "HairBack_base.png",
+          "markers": {}
         }
       ]
     },
@@ -347,13 +353,13 @@
       "left": 217,
       "top": 33,
       "width": 131,
-      "height": 112,
+      "height": 109,
       "jointPx": [
-        277,
-        142
+        265,
+        139
       ],
       "pivotPx": [
-        60,
+        48,
         3
       ],
       "importPivot": [
@@ -361,10 +367,10 @@
         0.5
       ],
       "viewOffsetPx": [
-        5.5,
-        53.0
+        17.5,
+        51.5
       ],
-      "fallback": "base",
+      "fallback": null,
       "variants": [
         {
           "slot": "Goggles",
@@ -390,7 +396,8 @@
             0.25732899022801303
           ],
           "correction": "register",
-          "file": "Goggles_base.png"
+          "file": "Goggles_base.png",
+          "markers": {}
         },
         {
           "slot": "Goggles",
@@ -416,7 +423,8 @@
             0.2280130293159609
           ],
           "correction": "register",
-          "file": "Goggles_bald.png"
+          "file": "Goggles_bald.png",
+          "markers": {}
         }
       ]
     },
@@ -431,22 +439,22 @@
       "width": 164,
       "height": 143,
       "jointPx": [
-        277,
-        142
+        265,
+        139
       ],
       "pivotPx": [
-        83,
-        7
+        71,
+        10
       ],
       "importPivot": [
         0.5,
         0.5
       ],
       "viewOffsetPx": [
-        -1.0,
-        64.5
+        11.0,
+        61.5
       ],
-      "fallback": "base",
+      "fallback": null,
       "variants": [
         {
           "slot": "Portrait",
@@ -509,7 +517,8 @@
             0.4809688581314879
           ],
           "correction": "register",
-          "file": "Portrait_base.png"
+          "file": "Portrait_base.png",
+          "markers": {}
         }
       ]
     },
@@ -524,22 +533,22 @@
       "width": 129,
       "height": 92,
       "jointPx": [
-        277,
-        168
+        266,
+        171
       ],
       "pivotPx": [
-        68,
-        59
+        57,
+        56
       ],
       "importPivot": [
         0.5,
         0.5
       ],
       "viewOffsetPx": [
-        -3.5,
-        -13.0
+        7.5,
+        -10.0
       ],
-      "fallback": "base",
+      "fallback": null,
       "variants": [
         {
           "slot": "Scarf",
@@ -565,7 +574,8 @@
             0.546583850931677
           ],
           "correction": "register",
-          "file": "Scarf_base.png"
+          "file": "Scarf_base.png",
+          "markers": {}
         }
       ]
     },
@@ -580,22 +590,22 @@
       "width": 76,
       "height": 54,
       "jointPx": [
-        277,
-        168
+        266,
+        171
       ],
       "pivotPx": [
-        44,
-        17
+        33,
+        14
       ],
       "importPivot": [
         0.5,
         0.5
       ],
       "viewOffsetPx": [
-        -6.0,
-        10.0
+        5.0,
+        13.0
       ],
-      "fallback": "base",
+      "fallback": null,
       "variants": [
         {
           "slot": "NeckSkin",
@@ -654,7 +664,8 @@
             0.5102040816326531
           ],
           "correction": "register",
-          "file": "NeckSkin_base.png"
+          "file": "NeckSkin_base.png",
+          "markers": {}
         }
       ]
     },
@@ -670,11 +681,11 @@
       "height": 181,
       "jointPx": [
         273,
-        322
+        316
       ],
       "pivotPx": [
         64,
-        15
+        21
       ],
       "importPivot": [
         0.5,
@@ -682,9 +693,9 @@
       ],
       "viewOffsetPx": [
         -1.5,
-        75.5
+        69.5
       ],
-      "fallback": "base",
+      "fallback": null,
       "variants": [
         {
           "slot": "Shirt",
@@ -779,7 +790,8 @@
             0.5042735042735043
           ],
           "correction": "register",
-          "file": "Shirt_base.png"
+          "file": "Shirt_base.png",
+          "markers": {}
         }
       ]
     },
@@ -795,11 +807,11 @@
       "height": 180,
       "jointPx": [
         273,
-        322
+        316
       ],
       "pivotPx": [
         63,
-        16
+        22
       ],
       "importPivot": [
         0.5,
@@ -807,9 +819,9 @@
       ],
       "viewOffsetPx": [
         4.0,
-        74.0
+        68.0
       ],
-      "fallback": "base",
+      "fallback": null,
       "variants": [
         {
           "slot": "Jacket",
@@ -868,7 +880,8 @@
             0.6027397260273972
           ],
           "correction": "register",
-          "file": "Jacket_base.png"
+          "file": "Jacket_base.png",
+          "markers": {}
         }
       ]
     },
@@ -883,22 +896,22 @@
       "width": 159,
       "height": 96,
       "jointPx": [
-        271,
-        365
+        273,
+        348
       ],
       "pivotPx": [
-        78,
-        49
+        80,
+        66
       ],
       "importPivot": [
         0.5,
         0.5
       ],
       "viewOffsetPx": [
-        1.5,
-        -1.0
+        -0.5,
+        -18.0
       ],
-      "fallback": "base",
+      "fallback": null,
       "variants": [
         {
           "slot": "Belt",
@@ -973,41 +986,42 @@
             0.48677248677248675
           ],
           "correction": "register",
-          "file": "Belt_base.png"
+          "file": "Belt_base.png",
+          "markers": {}
         }
       ]
     },
     {
       "name": "ThighNear",
-      "bone": "ThighNear",
+      "bone": "Thigh_Near",
       "side": "Near",
       "equipment": "both kits",
       "order": 12,
-      "left": 181,
-      "top": 367,
-      "width": 103,
-      "height": 143,
+      "left": 191,
+      "top": 345,
+      "width": 101,
+      "height": 134,
       "jointPx": [
-        244,
-        381
+        247,
+        358
       ],
       "pivotPx": [
-        63,
-        129
+        56,
+        121
       ],
       "importPivot": [
         0.5,
         0.5
       ],
       "viewOffsetPx": [
-        -11.5,
-        -57.5
+        -5.5,
+        -54.0
       ],
-      "fallback": "base",
+      "fallback": null,
       "variants": [
         {
           "slot": "ThighNear",
-          "bone": "ThighNear",
+          "bone": "Thigh_Near",
           "order": 12,
           "variant": "base",
           "source": "hero",
@@ -1060,51 +1074,52 @@
             ]
           ],
           "rect": [
-            183,
-            369,
-            99,
-            139
+            186,
+            347,
+            104,
+            130
           ],
           "scale": [
-            0.5051020408163265,
-            0.5129151291512916
+            0.5306122448979592,
+            0.4797047970479705
           ],
           "correction": "round knee cap about registered joint",
-          "file": "ThighNear_base.png"
+          "file": "ThighNear_base.png",
+          "markers": {}
         }
       ]
     },
     {
       "name": "ShinNear",
-      "bone": "ShinNear",
+      "bone": "Shin_Near",
       "side": "Near",
       "equipment": "both kits",
       "order": 13,
-      "left": 165,
-      "top": 471,
+      "left": 175,
+      "top": 441,
       "width": 85,
-      "height": 130,
+      "height": 150,
       "jointPx": [
-        211,
-        497
+        226,
+        463
       ],
       "pivotPx": [
-        46,
-        104
+        51,
+        128
       ],
       "importPivot": [
         0.5,
         0.5
       ],
       "viewOffsetPx": [
-        -3.5,
-        -39.0
+        -8.5,
+        -53.0
       ],
-      "fallback": "base",
+      "fallback": null,
       "variants": [
         {
           "slot": "ShinNear",
-          "bone": "ShinNear",
+          "bone": "Shin_Near",
           "order": 13,
           "variant": "base",
           "source": "hero",
@@ -1161,51 +1176,52 @@
             ]
           ],
           "rect": [
-            167,
-            473,
-            91,
-            126
+            177,
+            443,
+            88,
+            146
           ],
           "scale": [
-            0.5027624309392266,
-            0.5060240963855421
+            0.4861878453038674,
+            0.5863453815261044
           ],
           "correction": "round knee cap about registered joint",
-          "file": "ShinNear_base.png"
+          "file": "ShinNear_base.png",
+          "markers": {}
         }
       ]
     },
     {
       "name": "ThighFar",
-      "bone": "ThighFar",
+      "bone": "Thigh_Far",
       "side": "Far",
       "equipment": "both kits",
       "order": 3,
-      "left": 272,
-      "top": 371,
-      "width": 87,
-      "height": 139,
+      "left": 261,
+      "top": 344,
+      "width": 91,
+      "height": 138,
       "jointPx": [
-        302,
-        382
+        291,
+        359
       ],
       "pivotPx": [
         30,
-        128
+        123
       ],
       "importPivot": [
         0.5,
         0.5
       ],
       "viewOffsetPx": [
-        13.5,
-        -58.5
+        15.5,
+        -54.0
       ],
-      "fallback": "base",
+      "fallback": null,
       "variants": [
         {
           "slot": "ThighFar",
-          "bone": "ThighFar",
+          "bone": "Thigh_Far",
           "order": 3,
           "variant": "base",
           "source": "hero",
@@ -1254,51 +1270,52 @@
             ]
           ],
           "rect": [
-            274,
-            373,
-            83,
-            135
+            263,
+            346,
+            87,
+            134
           ],
           "scale": [
-            0.5424836601307189,
-            0.52734375
+            0.5686274509803921,
+            0.5234375
           ],
           "correction": "round knee cap about registered joint",
-          "file": "ThighFar_base.png"
+          "file": "ThighFar_base.png",
+          "markers": {}
         }
       ]
     },
     {
       "name": "ShinFar",
-      "bone": "ShinFar",
+      "bone": "Shin_Far",
       "side": "Far",
       "equipment": "both kits",
       "order": 4,
-      "left": 274,
-      "top": 474,
-      "width": 85,
-      "height": 121,
+      "left": 268,
+      "top": 443,
+      "width": 83,
+      "height": 145,
       "jointPx": [
-        311,
-        501
+        306,
+        467
       ],
       "pivotPx": [
-        37,
-        94
+        38,
+        121
       ],
       "importPivot": [
         0.5,
         0.5
       ],
       "viewOffsetPx": [
-        5.5,
-        -33.5
+        3.5,
+        -48.5
       ],
-      "fallback": "base",
+      "fallback": null,
       "variants": [
         {
           "slot": "ShinFar",
-          "bone": "ShinFar",
+          "bone": "Shin_Far",
           "order": 4,
           "variant": "base",
           "source": "hero",
@@ -1355,51 +1372,52 @@
             ]
           ],
           "rect": [
-            276,
-            473,
-            84,
-            120
+            270,
+            445,
+            80,
+            141
           ],
           "scale": [
-            0.5185185185185185,
-            0.4897959183673469
+            0.49382716049382713,
+            0.5755102040816327
           ],
           "correction": "round knee cap about registered joint",
-          "file": "ShinFar_base.png"
+          "file": "ShinFar_base.png",
+          "markers": {}
         }
       ]
     },
     {
       "name": "UpperArmFar",
-      "bone": "UpperArmFar",
+      "bone": "UpperArm_Far",
       "side": "Far",
       "equipment": "undershirt",
       "order": 6,
-      "left": 308,
+      "left": 306,
       "top": 177,
-      "width": 53,
+      "width": 55,
       "height": 109,
       "jointPx": [
-        324,
-        193
+        308,
+        201
       ],
       "pivotPx": [
-        16,
-        93
+        2,
+        85
       ],
       "importPivot": [
         0.5,
         0.5
       ],
       "viewOffsetPx": [
-        10.5,
-        -38.5
+        25.5,
+        -30.5
       ],
-      "fallback": "base",
+      "fallback": null,
       "variants": [
         {
           "slot": "UpperArmFar",
-          "bone": "UpperArmFar",
+          "bone": "UpperArm_Far",
           "order": 6,
           "variant": "base",
           "source": "arms",
@@ -1421,13 +1439,14 @@
             0.2876712328767123
           ],
           "correction": "register",
-          "file": "UpperArmFar_base.png"
+          "file": "UpperArmFar_base.png",
+          "markers": {}
         }
       ]
     },
     {
       "name": "ForearmFar",
-      "bone": "ForearmFar",
+      "bone": "Forearm_Far",
       "side": "Far",
       "equipment": "both kits",
       "order": 7,
@@ -1436,26 +1455,26 @@
       "width": 60,
       "height": 106,
       "jointPx": [
-        342,
-        273
+        337,
+        280
       ],
       "pivotPx": [
-        17,
-        89
+        12,
+        82
       ],
       "importPivot": [
         0.5,
         0.5
       ],
       "viewOffsetPx": [
-        13.0,
-        -36.0
+        18.0,
+        -29.0
       ],
-      "fallback": "base",
+      "fallback": null,
       "variants": [
         {
           "slot": "ForearmFar",
-          "bone": "ForearmFar",
+          "bone": "Forearm_Far",
           "order": 7,
           "variant": "base",
           "source": "arms",
@@ -1477,13 +1496,14 @@
             0.31384615384615383
           ],
           "correction": "register",
-          "file": "ForearmFar_base.png"
+          "file": "ForearmFar_base.png",
+          "markers": {}
         }
       ]
     },
     {
       "name": "SleeveFar",
-      "bone": "UpperArmFar",
+      "bone": "UpperArm_Far",
       "side": "Far",
       "equipment": "jacket",
       "order": 8,
@@ -1492,26 +1512,26 @@
       "width": 56,
       "height": 125,
       "jointPx": [
-        324,
-        193
+        308,
+        201
       ],
       "pivotPx": [
-        18,
-        105
+        2,
+        97
       ],
       "importPivot": [
         0.5,
         0.5
       ],
       "viewOffsetPx": [
-        10.0,
-        -42.5
+        26.0,
+        -34.5
       ],
-      "fallback": "base",
+      "fallback": null,
       "variants": [
         {
           "slot": "SleeveFar",
-          "bone": "UpperArmFar",
+          "bone": "UpperArm_Far",
           "order": 8,
           "variant": "base",
           "source": "hero",
@@ -1574,13 +1594,14 @@
             0.6080402010050251
           ],
           "correction": "register",
-          "file": "SleeveFar_base.png"
+          "file": "SleeveFar_base.png",
+          "markers": {}
         }
       ]
     },
     {
       "name": "HandFar",
-      "bone": "HandFar",
+      "bone": "Hand_Far",
       "side": "Far",
       "equipment": "both kits",
       "order": 9,
@@ -1589,26 +1610,26 @@
       "width": 54,
       "height": 80,
       "jointPx": [
-        369,
-        349
+        364,
+        358
       ],
       "pivotPx": [
-        25,
-        65
+        20,
+        56
       ],
       "importPivot": [
         0.5,
         0.5
       ],
       "viewOffsetPx": [
-        2.0,
-        -25.0
+        7.0,
+        -16.0
       ],
-      "fallback": "base",
+      "fallback": null,
       "variants": [
         {
           "slot": "HandFar",
-          "bone": "HandFar",
+          "bone": "Hand_Far",
           "order": 9,
           "variant": "base",
           "source": "hero",
@@ -1663,11 +1684,12 @@
             0.36538461538461536
           ],
           "correction": "register",
-          "file": "HandFar_base.png"
+          "file": "HandFar_base.png",
+          "markers": {}
         },
         {
           "slot": "HandFar",
-          "bone": "HandFar",
+          "bone": "Hand_Far",
           "order": 9,
           "variant": "grip",
           "source": "gloves",
@@ -1738,41 +1760,42 @@
             0.6944444444444444
           ],
           "correction": "register",
-          "file": "HandFar_grip.png"
+          "file": "HandFar_grip.png",
+          "markers": {}
         }
       ]
     },
     {
       "name": "FootFar",
-      "bone": "FootFar",
+      "bone": "Foot_Far",
       "side": "Far",
       "equipment": "boots or bare",
       "order": 2,
       "left": 283,
-      "top": 630,
-      "width": 89,
-      "height": 77,
+      "top": 601,
+      "width": 77,
+      "height": 104,
       "jointPx": [
-        313,
-        650
+        308,
+        615
       ],
       "pivotPx": [
-        30,
-        57
+        25,
+        90
       ],
       "importPivot": [
         0.5,
         0.5
       ],
       "viewOffsetPx": [
-        14.5,
-        -18.5
+        13.5,
+        -38.0
       ],
-      "fallback": "matching standing foot",
+      "fallback": null,
       "variants": [
         {
           "slot": "FootFar",
-          "bone": "FootFar",
+          "bone": "Foot_Far",
           "order": 2,
           "variant": "boot",
           "source": "legs",
@@ -1784,21 +1807,53 @@
           ],
           "mask": null,
           "rect": [
-            285,
-            633,
-            84,
-            72
+            286,
+            636,
+            70,
+            67
           ],
           "scale": [
-            0.3605150214592275,
-            0.4022346368715084
+            0.30042918454935624,
+            0.3743016759776536
           ],
           "correction": "register",
-          "file": "FootFar_boot.png"
+          "lowerSection": {
+            "source": "legs",
+            "region": [
+              1144,
+              633,
+              1336,
+              806
+            ],
+            "rect": [
+              287,
+              565,
+              42,
+              92
+            ],
+            "startY": 602,
+            "fadePx": 6,
+            "attachment": "Foot_Far"
+          },
+          "file": "FootFar_boot.png",
+          "markers": {
+            "heel": [
+              18,
+              96
+            ],
+            "sole": [
+              41,
+              100
+            ],
+            "toe": [
+              65,
+              98
+            ]
+          }
         },
         {
           "slot": "FootFar",
-          "bone": "FootFar",
+          "bone": "Foot_Far",
           "order": 2,
           "variant": "bootLift",
           "source": "legs",
@@ -1810,21 +1865,53 @@
           ],
           "mask": null,
           "rect": [
-            285,
-            633,
-            84,
-            72
+            286,
+            636,
+            70,
+            67
           ],
           "scale": [
-            0.3605150214592275,
-            0.4022346368715084
+            0.30042918454935624,
+            0.3743016759776536
           ],
           "correction": "toe flex about ball; heel fixed",
-          "file": "FootFar_bootLift.png"
+          "lowerSection": {
+            "source": "legs",
+            "region": [
+              1144,
+              633,
+              1336,
+              806
+            ],
+            "rect": [
+              287,
+              565,
+              42,
+              92
+            ],
+            "startY": 602,
+            "fadePx": 6,
+            "attachment": "Foot_Far"
+          },
+          "file": "FootFar_bootLift.png",
+          "markers": {
+            "heel": [
+              18,
+              96
+            ],
+            "sole": [
+              41,
+              100
+            ],
+            "toe": [
+              65,
+              91
+            ]
+          }
         },
         {
           "slot": "FootFar",
-          "bone": "FootFar",
+          "bone": "Foot_Far",
           "order": 2,
           "variant": "bare",
           "source": "legs",
@@ -1836,21 +1923,53 @@
           ],
           "mask": null,
           "rect": [
-            290,
-            638,
-            80,
-            67
+            285,
+            639,
+            73,
+            64
           ],
           "scale": [
-            0.45714285714285713,
-            0.42138364779874216
+            0.41714285714285715,
+            0.4025157232704403
           ],
           "correction": "register",
-          "file": "FootFar_bare.png"
+          "lowerSection": {
+            "source": "legs",
+            "region": [
+              463,
+              510,
+              659,
+              1005
+            ],
+            "rect": [
+              289,
+              562,
+              40,
+              101
+            ],
+            "startY": 602,
+            "fadePx": 6,
+            "attachment": "Foot_Far"
+          },
+          "file": "FootFar_bare.png",
+          "markers": {
+            "heel": [
+              19,
+              96
+            ],
+            "sole": [
+              41,
+              100
+            ],
+            "toe": [
+              65,
+              98
+            ]
+          }
         },
         {
           "slot": "FootFar",
-          "bone": "FootFar",
+          "bone": "Foot_Far",
           "order": 2,
           "variant": "bareLift",
           "source": "legs",
@@ -1862,51 +1981,83 @@
           ],
           "mask": null,
           "rect": [
-            290,
-            638,
-            80,
-            67
+            285,
+            639,
+            73,
+            64
           ],
           "scale": [
-            0.45714285714285713,
-            0.42138364779874216
+            0.41714285714285715,
+            0.4025157232704403
           ],
           "correction": "toe flex about ball; heel fixed",
-          "file": "FootFar_bareLift.png"
+          "lowerSection": {
+            "source": "legs",
+            "region": [
+              463,
+              510,
+              659,
+              1005
+            ],
+            "rect": [
+              289,
+              562,
+              40,
+              101
+            ],
+            "startY": 602,
+            "fadePx": 6,
+            "attachment": "Foot_Far"
+          },
+          "file": "FootFar_bareLift.png",
+          "markers": {
+            "heel": [
+              19,
+              96
+            ],
+            "sole": [
+              41,
+              100
+            ],
+            "toe": [
+              65,
+              91
+            ]
+          }
         }
       ]
     },
     {
       "name": "AnkleFar",
-      "bone": "ShinFar",
+      "bone": "Shin_Far",
       "side": "Far",
       "equipment": "unshod",
       "order": 1,
-      "left": 292,
-      "top": 499,
-      "width": 45,
-      "height": 170,
+      "left": 287,
+      "top": 465,
+      "width": 44,
+      "height": 160,
       "jointPx": [
-        311,
-        501
+        306,
+        467
       ],
       "pivotPx": [
         19,
-        168
+        158
       ],
       "importPivot": [
         0.5,
         0.5
       ],
       "viewOffsetPx": [
-        3.5,
-        -83.0
+        3.0,
+        -78.0
       ],
-      "fallback": "base",
+      "fallback": null,
       "variants": [
         {
           "slot": "AnkleFar",
-          "bone": "ShinFar",
+          "bone": "Shin_Far",
           "order": 1,
           "variant": "base",
           "source": "legs",
@@ -1918,37 +2069,38 @@
           ],
           "mask": null,
           "rect": [
-            294,
-            568,
-            41,
-            99
+            289,
+            562,
+            40,
+            101
           ],
           "scale": [
-            0.3360655737704918,
-            0.3009118541033435
+            0.32786885245901637,
+            0.3069908814589666
           ],
-          "correction": "register",
-          "file": "AnkleFar_base.png"
+          "correction": "upper section follows shin to ankle",
+          "file": "AnkleFar_base.png",
+          "markers": {}
         }
       ]
     },
     {
       "name": "BootShaftFar",
-      "bone": "ShinFar",
+      "bone": "Shin_Far",
       "side": "Far",
       "equipment": "boots",
       "order": 0,
-      "left": 288,
-      "top": 499,
-      "width": 50,
-      "height": 162,
+      "left": 285,
+      "top": 465,
+      "width": 46,
+      "height": 160,
       "jointPx": [
-        311,
-        501
+        306,
+        467
       ],
       "pivotPx": [
-        23,
-        160
+        21,
+        158
       ],
       "importPivot": [
         0.5,
@@ -1956,13 +2108,13 @@
       ],
       "viewOffsetPx": [
         2.0,
-        -79.0
+        -78.0
       ],
-      "fallback": "base",
+      "fallback": null,
       "variants": [
         {
           "slot": "BootShaftFar",
-          "bone": "ShinFar",
+          "bone": "Shin_Far",
           "order": 0,
           "variant": "base",
           "source": "legs",
@@ -1974,23 +2126,24 @@
           ],
           "mask": null,
           "rect": [
-            290,
-            574,
-            46,
-            85
+            287,
+            565,
+            42,
+            92
           ],
           "scale": [
-            0.2754491017964072,
-            0.5059523809523809
+            0.25149700598802394,
+            0.5476190476190477
           ],
-          "correction": "register",
-          "file": "BootShaftFar_base.png"
+          "correction": "upper section follows shin to ankle",
+          "file": "BootShaftFar_base.png",
+          "markers": {}
         }
       ]
     },
     {
       "name": "UpperArmNear",
-      "bone": "UpperArmNear",
+      "bone": "UpperArm_Near",
       "side": "Near",
       "equipment": "undershirt",
       "order": 23,
@@ -1999,26 +2152,26 @@
       "width": 58,
       "height": 118,
       "jointPx": [
-        214,
-        190
+        215,
+        200
       ],
       "pivotPx": [
-        38,
-        101
+        39,
+        91
       ],
       "importPivot": [
         0.5,
         0.5
       ],
       "viewOffsetPx": [
-        -9.0,
-        -42.0
+        -10.0,
+        -32.0
       ],
-      "fallback": "base",
+      "fallback": null,
       "variants": [
         {
           "slot": "UpperArmNear",
-          "bone": "UpperArmNear",
+          "bone": "UpperArm_Near",
           "order": 23,
           "variant": "base",
           "source": "arms",
@@ -2040,13 +2193,14 @@
             0.3007915567282322
           ],
           "correction": "register",
-          "file": "UpperArmNear_base.png"
+          "file": "UpperArmNear_base.png",
+          "markers": {}
         }
       ]
     },
     {
       "name": "ForearmNear",
-      "bone": "ForearmNear",
+      "bone": "Forearm_Near",
       "side": "Near",
       "equipment": "both kits",
       "order": 24,
@@ -2055,26 +2209,26 @@
       "width": 64,
       "height": 109,
       "jointPx": [
-        190,
-        276
+        181,
+        278
       ],
       "pivotPx": [
-        41,
-        93
+        32,
+        91
       ],
       "importPivot": [
         0.5,
         0.5
       ],
       "viewOffsetPx": [
-        -9.0,
-        -38.5
+        0.0,
+        -36.5
       ],
-      "fallback": "base",
+      "fallback": null,
       "variants": [
         {
           "slot": "ForearmNear",
-          "bone": "ForearmNear",
+          "bone": "Forearm_Near",
           "order": 24,
           "variant": "base",
           "source": "anatomy",
@@ -2125,13 +2279,14 @@
             0.5121951219512195
           ],
           "correction": "register",
-          "file": "ForearmNear_base.png"
+          "file": "ForearmNear_base.png",
+          "markers": {}
         }
       ]
     },
     {
       "name": "SleeveNear",
-      "bone": "UpperArmNear",
+      "bone": "UpperArm_Near",
       "side": "Near",
       "equipment": "jacket",
       "order": 25,
@@ -2140,26 +2295,26 @@
       "width": 84,
       "height": 126,
       "jointPx": [
-        214,
-        190
+        215,
+        200
       ],
       "pivotPx": [
-        57,
-        109
+        58,
+        99
       ],
       "importPivot": [
         0.5,
         0.5
       ],
       "viewOffsetPx": [
-        -15.0,
-        -46.0
+        -16.0,
+        -36.0
       ],
-      "fallback": "base",
+      "fallback": null,
       "variants": [
         {
           "slot": "SleeveNear",
-          "bone": "UpperArmNear",
+          "bone": "UpperArm_Near",
           "order": 25,
           "variant": "base",
           "source": "hero",
@@ -2226,13 +2381,14 @@
             0.5213675213675214
           ],
           "correction": "register",
-          "file": "SleeveNear_base.png"
+          "file": "SleeveNear_base.png",
+          "markers": {}
         }
       ]
     },
     {
       "name": "HandNear",
-      "bone": "HandNear",
+      "bone": "Hand_Near",
       "side": "Near",
       "equipment": "both kits",
       "order": 28,
@@ -2241,26 +2397,26 @@
       "width": 61,
       "height": 85,
       "jointPx": [
-        168,
-        351
+        172,
+        360
       ],
       "pivotPx": [
-        27,
-        68
+        31,
+        59
       ],
       "importPivot": [
         0.5,
         0.5
       ],
       "viewOffsetPx": [
-        3.5,
-        -25.5
+        -0.5,
+        -16.5
       ],
-      "fallback": "base",
+      "fallback": null,
       "variants": [
         {
           "slot": "HandNear",
-          "bone": "HandNear",
+          "bone": "Hand_Near",
           "order": 28,
           "variant": "base",
           "source": "hero",
@@ -2319,11 +2475,12 @@
             0.38207547169811323
           ],
           "correction": "register",
-          "file": "HandNear_base.png"
+          "file": "HandNear_base.png",
+          "markers": {}
         },
         {
           "slot": "HandNear",
-          "bone": "HandNear",
+          "bone": "Hand_Near",
           "order": 28,
           "variant": "grip",
           "source": "gloves",
@@ -2394,41 +2551,51 @@
             0.782608695652174
           ],
           "correction": "register",
-          "file": "HandNear_grip.png"
+          "file": "HandNear_grip.png",
+          "markers": {
+            "grip": [
+              31,
+              38
+            ],
+            "axis": [
+              34,
+              19
+            ]
+          }
         }
       ]
     },
     {
       "name": "FootNear",
-      "bone": "FootNear",
+      "bone": "Foot_Near",
       "side": "Near",
       "equipment": "boots or bare",
       "order": 11,
-      "left": 168,
-      "top": 635,
+      "left": 164,
+      "top": 602,
       "width": 84,
-      "height": 72,
+      "height": 103,
       "jointPx": [
-        200,
-        655
+        195,
+        616
       ],
       "pivotPx": [
-        32,
-        52
+        31,
+        89
       ],
       "importPivot": [
         0.5,
         0.5
       ],
       "viewOffsetPx": [
-        10.0,
-        -16.0
+        11.0,
+        -37.5
       ],
-      "fallback": "matching standing foot",
+      "fallback": null,
       "variants": [
         {
           "slot": "FootNear",
-          "bone": "FootNear",
+          "bone": "Foot_Near",
           "order": 11,
           "variant": "boot",
           "source": "legs",
@@ -2440,8 +2607,8 @@
           ],
           "mask": null,
           "rect": [
-            170,
-            639,
+            166,
+            637,
             80,
             66
           ],
@@ -2450,11 +2617,43 @@
             0.2920353982300885
           ],
           "correction": "register",
-          "file": "FootNear_boot.png"
+          "lowerSection": {
+            "source": "legs",
+            "region": [
+              1134,
+              120,
+              1350,
+              310
+            ],
+            "rect": [
+              172,
+              568,
+              48,
+              90
+            ],
+            "startY": 603,
+            "fadePx": 6,
+            "attachment": "Foot_Near"
+          },
+          "file": "FootNear_boot.png",
+          "markers": {
+            "heel": [
+              20,
+              96
+            ],
+            "sole": [
+              45,
+              100
+            ],
+            "toe": [
+              72,
+              98
+            ]
+          }
         },
         {
           "slot": "FootNear",
-          "bone": "FootNear",
+          "bone": "Foot_Near",
           "order": 11,
           "variant": "bootLift",
           "source": "legs",
@@ -2466,8 +2665,8 @@
           ],
           "mask": null,
           "rect": [
-            170,
-            639,
+            166,
+            637,
             80,
             66
           ],
@@ -2476,11 +2675,43 @@
             0.2920353982300885
           ],
           "correction": "toe flex about ball; heel fixed",
-          "file": "FootNear_bootLift.png"
+          "lowerSection": {
+            "source": "legs",
+            "region": [
+              1134,
+              120,
+              1350,
+              310
+            ],
+            "rect": [
+              172,
+              568,
+              48,
+              90
+            ],
+            "startY": 603,
+            "fadePx": 6,
+            "attachment": "Foot_Near"
+          },
+          "file": "FootNear_bootLift.png",
+          "markers": {
+            "heel": [
+              20,
+              96
+            ],
+            "sole": [
+              45,
+              100
+            ],
+            "toe": [
+              72,
+              91
+            ]
+          }
         },
         {
           "slot": "FootNear",
-          "bone": "FootNear",
+          "bone": "Foot_Near",
           "order": 11,
           "variant": "bare",
           "source": "legs",
@@ -2492,8 +2723,8 @@
           ],
           "mask": null,
           "rect": [
-            173,
-            644,
+            169,
+            642,
             77,
             61
           ],
@@ -2502,11 +2733,43 @@
             0.32620320855614976
           ],
           "correction": "register",
-          "file": "FootNear_bare.png"
+          "lowerSection": {
+            "source": "legs",
+            "region": [
+              463,
+              0,
+              659,
+              495
+            ],
+            "rect": [
+              174,
+              567,
+              44,
+              98
+            ],
+            "startY": 603,
+            "fadePx": 6,
+            "attachment": "Foot_Near"
+          },
+          "file": "FootNear_bare.png",
+          "markers": {
+            "heel": [
+              22,
+              95
+            ],
+            "sole": [
+              46,
+              100
+            ],
+            "toe": [
+              72,
+              97
+            ]
+          }
         },
         {
           "slot": "FootNear",
-          "bone": "FootNear",
+          "bone": "Foot_Near",
           "order": 11,
           "variant": "bareLift",
           "source": "legs",
@@ -2518,8 +2781,8 @@
           ],
           "mask": null,
           "rect": [
-            173,
-            644,
+            169,
+            642,
             77,
             61
           ],
@@ -2528,41 +2791,73 @@
             0.32620320855614976
           ],
           "correction": "toe flex about ball; heel fixed",
-          "file": "FootNear_bareLift.png"
+          "lowerSection": {
+            "source": "legs",
+            "region": [
+              463,
+              0,
+              659,
+              495
+            ],
+            "rect": [
+              174,
+              567,
+              44,
+              98
+            ],
+            "startY": 603,
+            "fadePx": 6,
+            "attachment": "Foot_Near"
+          },
+          "file": "FootNear_bareLift.png",
+          "markers": {
+            "heel": [
+              22,
+              95
+            ],
+            "sole": [
+              46,
+              100
+            ],
+            "toe": [
+              72,
+              90
+            ]
+          }
         }
       ]
     },
     {
       "name": "AnkleNear",
-      "bone": "ShinNear",
+      "bone": "Shin_Near",
       "side": "Near",
       "equipment": "unshod",
       "order": 10,
-      "left": 175,
-      "top": 495,
-      "width": 50,
-      "height": 178,
+      "left": 172,
+      "top": 461,
+      "width": 57,
+      "height": 165,
       "jointPx": [
-        211,
-        497
+        226,
+        463
       ],
       "pivotPx": [
-        36,
-        176
+        54,
+        163
       ],
       "importPivot": [
         0.5,
         0.5
       ],
       "viewOffsetPx": [
-        -11.0,
-        -87.0
+        -25.5,
+        -80.5
       ],
-      "fallback": "base",
+      "fallback": null,
       "variants": [
         {
           "slot": "AnkleNear",
-          "bone": "ShinNear",
+          "bone": "Shin_Near",
           "order": 10,
           "variant": "base",
           "source": "legs",
@@ -2574,51 +2869,52 @@
           ],
           "mask": null,
           "rect": [
-            177,
-            572,
-            46,
-            99
+            174,
+            567,
+            44,
+            98
           ],
           "scale": [
-            0.2787878787878788,
-            0.2742382271468144
+            0.26666666666666666,
+            0.27146814404432135
           ],
-          "correction": "register",
-          "file": "AnkleNear_base.png"
+          "correction": "upper section follows shin to ankle",
+          "file": "AnkleNear_base.png",
+          "markers": {}
         }
       ]
     },
     {
       "name": "BootShaftNear",
-      "bone": "ShinNear",
+      "bone": "Shin_Near",
       "side": "Near",
       "equipment": "boots",
       "order": 5,
-      "left": 173,
-      "top": 495,
-      "width": 57,
-      "height": 171,
+      "left": 170,
+      "top": 461,
+      "width": 59,
+      "height": 165,
       "jointPx": [
-        211,
-        497
+        226,
+        463
       ],
       "pivotPx": [
-        38,
-        169
+        56,
+        163
       ],
       "importPivot": [
         0.5,
         0.5
       ],
       "viewOffsetPx": [
-        -9.5,
-        -83.5
+        -26.5,
+        -80.5
       ],
-      "fallback": "base",
+      "fallback": null,
       "variants": [
         {
           "slot": "BootShaftNear",
-          "bone": "ShinNear",
+          "bone": "Shin_Near",
           "order": 5,
           "variant": "base",
           "source": "legs",
@@ -2630,51 +2926,52 @@
           ],
           "mask": null,
           "rect": [
-            175,
-            579,
-            53,
-            85
+            172,
+            568,
+            48,
+            90
           ],
           "scale": [
-            0.2774869109947644,
-            0.4521276595744681
+            0.2513089005235602,
+            0.4787234042553192
           ],
-          "correction": "register",
-          "file": "BootShaftNear_base.png"
+          "correction": "upper section follows shin to ankle",
+          "file": "BootShaftNear_base.png",
+          "markers": {}
         }
       ]
     },
     {
       "name": "Spanner",
-      "bone": "HandNear",
+      "bone": "Hand_Near",
       "side": "Center",
       "equipment": "selected tool in Work",
       "order": 27,
-      "left": 151,
-      "top": 280,
+      "left": 154,
+      "top": 288,
       "width": 42,
       "height": 124,
       "jointPx": [
-        168,
-        351
+        172,
+        360
       ],
       "pivotPx": [
-        17,
-        53
+        18,
+        52
       ],
       "importPivot": [
         0.5,
         0.5
       ],
       "viewOffsetPx": [
-        4.0,
-        9.0
+        3.0,
+        10.0
       ],
-      "fallback": "base",
+      "fallback": null,
       "variants": [
         {
           "slot": "Spanner",
-          "bone": "HandNear",
+          "bone": "Hand_Near",
           "order": 27,
           "variant": "base",
           "source": "tools",
@@ -2686,8 +2983,8 @@
           ],
           "mask": null,
           "rect": [
-            153,
-            282,
+            156,
+            290,
             38,
             120
           ],
@@ -2696,25 +2993,25 @@
             0.8823529411764706
           ],
           "correction": "register",
-          "file": "Spanner_base.png"
+          "file": "Spanner_base.png",
+          "markers": {
+            "grip": [
+              18,
+              84
+            ],
+            "axis": [
+              21,
+              65
+            ],
+            "jaw": [
+              23,
+              9
+            ]
+          }
         }
       ]
     }
   ],
-  "gripNear": [
-    170,
-    371
-  ],
-  "soles": {
-    "Near": [
-      208,
-      705
-    ],
-    "Far": [
-      327,
-      705
-    ]
-  },
   "sources": {
     "core": {
       "path": "ArtSource/Characters/Humanoid/Generated/SN_Humanoid_Core_V01.png",
@@ -2757,287 +3054,294 @@
     {
       "name": "ReferenceV01",
       "x": 4,
-      "y": 234,
+      "y": 226,
       "w": 543,
       "h": 724
     },
     {
       "name": "Shirt_base",
       "x": 555,
-      "y": 777,
+      "y": 769,
       "w": 125,
       "h": 181
     },
     {
       "name": "Jacket_base",
       "x": 688,
-      "y": 778,
+      "y": 770,
       "w": 134,
       "h": 180
     },
     {
       "name": "AnkleNear_base",
       "x": 830,
-      "y": 780,
-      "w": 50,
-      "h": 178
+      "y": 785,
+      "w": 57,
+      "h": 165
     },
     {
       "name": "BootShaftNear_base",
-      "x": 888,
-      "y": 787,
-      "w": 57,
-      "h": 171
+      "x": 895,
+      "y": 785,
+      "w": 59,
+      "h": 165
     },
     {
       "name": "AnkleFar_base",
-      "x": 953,
-      "y": 788,
-      "w": 45,
-      "h": 170
+      "x": 962,
+      "y": 790,
+      "w": 44,
+      "h": 160
     },
     {
       "name": "BootShaftFar_base",
-      "x": 1006,
-      "y": 796,
-      "w": 50,
-      "h": 162
+      "x": 1014,
+      "y": 790,
+      "w": 46,
+      "h": 160
+    },
+    {
+      "name": "ShinNear_base",
+      "x": 1068,
+      "y": 800,
+      "w": 85,
+      "h": 150
+    },
+    {
+      "name": "ShinFar_base",
+      "x": 1161,
+      "y": 805,
+      "w": 83,
+      "h": 145
     },
     {
       "name": "Hair_base",
-      "x": 1064,
-      "y": 815,
+      "x": 1252,
+      "y": 807,
       "w": 155,
       "h": 143
     },
     {
       "name": "Portrait_base",
-      "x": 1227,
-      "y": 815,
+      "x": 1415,
+      "y": 807,
       "w": 164,
       "h": 143
     },
     {
-      "name": "ThighNear_base",
-      "x": 1399,
-      "y": 815,
-      "w": 103,
-      "h": 143
+      "name": "ThighFar_base",
+      "x": 1587,
+      "y": 812,
+      "w": 91,
+      "h": 138
     },
     {
-      "name": "ThighFar_base",
-      "x": 1510,
-      "y": 819,
-      "w": 87,
-      "h": 139
+      "name": "ThighNear_base",
+      "x": 1686,
+      "y": 816,
+      "w": 101,
+      "h": 134
     },
     {
       "name": "Face_base",
-      "x": 1605,
-      "y": 826,
+      "x": 1795,
+      "y": 818,
       "w": 105,
       "h": 132
     },
     {
       "name": "Face_blink",
-      "x": 1718,
-      "y": 826,
+      "x": 1908,
+      "y": 818,
       "w": 105,
       "h": 132
     },
     {
-      "name": "ShinNear_base",
-      "x": 1831,
-      "y": 828,
-      "w": 85,
-      "h": 130
-    },
-    {
       "name": "SleeveNear_base",
-      "x": 1924,
-      "y": 832,
+      "x": 4,
+      "y": 92,
       "w": 84,
       "h": 126
     },
     {
       "name": "SleeveFar_base",
-      "x": 4,
-      "y": 101,
+      "x": 96,
+      "y": 93,
       "w": 56,
       "h": 125
     },
     {
       "name": "Spanner_base",
-      "x": 68,
-      "y": 102,
+      "x": 160,
+      "y": 94,
       "w": 42,
       "h": 124
     },
     {
-      "name": "ShinFar_base",
-      "x": 118,
-      "y": 105,
-      "w": 85,
-      "h": 121
-    },
-    {
       "name": "UpperArmNear_base",
-      "x": 211,
-      "y": 108,
+      "x": 210,
+      "y": 100,
       "w": 58,
       "h": 118
     },
     {
-      "name": "Goggles_bald",
-      "x": 277,
-      "y": 114,
-      "w": 131,
-      "h": 112
-    },
-    {
-      "name": "Goggles_base",
-      "x": 416,
-      "y": 114,
-      "w": 131,
-      "h": 112
-    },
-    {
       "name": "ForearmNear_base",
-      "x": 555,
-      "y": 117,
+      "x": 276,
+      "y": 109,
       "w": 64,
       "h": 109
     },
     {
+      "name": "Goggles_bald",
+      "x": 348,
+      "y": 109,
+      "w": 131,
+      "h": 109
+    },
+    {
+      "name": "Goggles_base",
+      "x": 487,
+      "y": 109,
+      "w": 131,
+      "h": 109
+    },
+    {
       "name": "UpperArmFar_base",
-      "x": 627,
-      "y": 117,
-      "w": 53,
+      "x": 626,
+      "y": 109,
+      "w": 55,
       "h": 109
     },
     {
       "name": "ForearmFar_base",
-      "x": 688,
-      "y": 120,
+      "x": 689,
+      "y": 112,
       "w": 60,
       "h": 106
     },
     {
+      "name": "FootFar_bare",
+      "x": 757,
+      "y": 114,
+      "w": 77,
+      "h": 104
+    },
+    {
+      "name": "FootFar_bareLift",
+      "x": 842,
+      "y": 114,
+      "w": 77,
+      "h": 104
+    },
+    {
+      "name": "FootFar_boot",
+      "x": 927,
+      "y": 114,
+      "w": 77,
+      "h": 104
+    },
+    {
+      "name": "FootFar_bootLift",
+      "x": 1012,
+      "y": 114,
+      "w": 77,
+      "h": 104
+    },
+    {
+      "name": "FootNear_bare",
+      "x": 1097,
+      "y": 115,
+      "w": 84,
+      "h": 103
+    },
+    {
+      "name": "FootNear_bareLift",
+      "x": 1189,
+      "y": 115,
+      "w": 84,
+      "h": 103
+    },
+    {
+      "name": "FootNear_boot",
+      "x": 1281,
+      "y": 115,
+      "w": 84,
+      "h": 103
+    },
+    {
+      "name": "FootNear_bootLift",
+      "x": 1373,
+      "y": 115,
+      "w": 84,
+      "h": 103
+    },
+    {
       "name": "Belt_base",
-      "x": 756,
-      "y": 130,
+      "x": 1465,
+      "y": 122,
       "w": 159,
       "h": 96
     },
     {
       "name": "Scarf_base",
-      "x": 923,
-      "y": 134,
+      "x": 1632,
+      "y": 126,
       "w": 129,
       "h": 92
     },
     {
       "name": "HandNear_base",
-      "x": 1060,
-      "y": 141,
+      "x": 1769,
+      "y": 133,
       "w": 61,
       "h": 85
     },
     {
       "name": "HandNear_grip",
-      "x": 1129,
-      "y": 141,
+      "x": 1838,
+      "y": 133,
       "w": 61,
       "h": 85
     },
     {
       "name": "HairBack_base",
-      "x": 1198,
-      "y": 142,
-      "w": 65,
-      "h": 84
+      "x": 1907,
+      "y": 137,
+      "w": 60,
+      "h": 81
     },
     {
       "name": "HandFar_base",
-      "x": 1271,
-      "y": 146,
+      "x": 1975,
+      "y": 138,
       "w": 54,
       "h": 80
     },
     {
       "name": "HandFar_grip",
-      "x": 1333,
-      "y": 146,
+      "x": 4,
+      "y": 4,
       "w": 54,
       "h": 80
     },
     {
-      "name": "FootFar_bare",
-      "x": 1395,
-      "y": 149,
-      "w": 89,
-      "h": 77
-    },
-    {
-      "name": "FootFar_bareLift",
-      "x": 1492,
-      "y": 149,
-      "w": 89,
-      "h": 77
-    },
-    {
-      "name": "FootFar_boot",
-      "x": 1589,
-      "y": 149,
-      "w": 89,
-      "h": 77
-    },
-    {
-      "name": "FootFar_bootLift",
-      "x": 1686,
-      "y": 149,
-      "w": 89,
-      "h": 77
-    },
-    {
-      "name": "FootNear_bare",
-      "x": 1783,
-      "y": 154,
-      "w": 84,
-      "h": 72
-    },
-    {
-      "name": "FootNear_bareLift",
-      "x": 1875,
-      "y": 154,
-      "w": 84,
-      "h": 72
-    },
-    {
-      "name": "FootNear_boot",
-      "x": 4,
-      "y": 21,
-      "w": 84,
-      "h": 72
-    },
-    {
-      "name": "FootNear_bootLift",
-      "x": 96,
-      "y": 21,
-      "w": 84,
-      "h": 72
-    },
-    {
       "name": "NeckSkin_base",
-      "x": 188,
-      "y": 39,
+      "x": 66,
+      "y": 30,
       "w": 76,
       "h": 54
     },
     {
+      "name": "ReviewNut",
+      "x": 150,
+      "y": 52,
+      "w": 32,
+      "h": 32
+    },
+    {
       "name": "GroundScale",
-      "x": 4,
-      "y": 4,
+      "x": 190,
+      "y": 75,
       "w": 1800,
       "h": 9
     }

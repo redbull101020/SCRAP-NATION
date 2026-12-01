@@ -1,12 +1,13 @@
 """Publish fixed-scale review plates and a clip-sampled movie from Unity camera PNGs."""
 import argparse
-import csv
+from io import BytesIO
 import json
 import math
 import subprocess
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 from prepare import HERE, ROOT, REPORT, SOURCES, REGISTERED
+from verify_rig import HISTORICAL
 
 FPS = 24
 COUNTS = {"Idle":48,"Walk":24,"Work":36}
@@ -90,6 +91,29 @@ def draw_review(frames,movie):
     for i,title in enumerate(["V01 · approved art","V03 · neutral","Walk · transfer","Work · torque","Yard · stance"]):
         label(compare,(14+208*i,440),title,16)
     compare.save(REPORT/"comparison.png")
+    previous=Image.open(REPORT.parent/"HumanoidAssemblyV03/comparison.png")
+    revision=Image.new("RGB",(832,884),BG)
+    for row,(material,caption) in enumerate(((previous,"V03  /  4621c25"),(compare,"V03  /  revised"))):
+        y=row*442
+        label(revision,(12,y+4),caption,18)
+        revision.paste(material.crop((208,48,1040,438)),(0,y+28))
+        for col,caption in enumerate(("Idle  0.000","Walk  0.625","Work  0.500","Yard walk  0.375")):
+            label(revision,(col*208+12,y+417),caption,14)
+    revision.save(REPORT/"revision.png")
+    # Archived V02 tiles used one neutral scale: 160 px scaled from 150 to 104 px wide.
+    legacy=Image.new("RGB",(600,362),BG)
+    for col,(action,phase) in enumerate((("Idle",0),("Walk",.625),("Work",.5))):
+        path=f"Docs/Development/Benchmarks/HumanoidAssemblyV02/{action.lower()}-phases.jpg"
+        data=subprocess.check_output(["git","show",HISTORICAL+":"+path],cwd=ROOT)
+        source=Image.open(BytesIO(data))
+        i=round(phase*48)
+        x,y=i%12*104,i//12*131
+        legacy.paste(source.crop((x,y,x+104,y+131)),(col*200+48,48))
+        hero(legacy,frame(action,"Shop","R",round(phase*COUNTS[action])),col*200+100,323,111)
+        label(legacy,(col*200+42,335),f"{action}   {phase:.3f}",14)
+    label(legacy,(12,8),"V02  /  archived phase sheets",20)
+    label(legacy,(12,184),"V03  /  revised camera",20)
+    legacy.save(REPORT/"v02-v03.png")
     heads=Image.new("RGB",(1000,270),"#56534c")
     for i in range(5):
         img=Image.open(frames/(f"Head{i}.png" if i<4 else "Portrait.png"))

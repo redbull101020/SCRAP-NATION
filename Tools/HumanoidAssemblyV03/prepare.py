@@ -12,7 +12,7 @@ ART = ROOT / "Assets/_ScrapNation/Art/HumanoidAssemblyV03"
 SRC = ROOT / "ArtSource"
 GEN = SRC / "Characters/Humanoid/Generated"
 REGISTERED = GEN / "V03/Registered"
-REPORT = ROOT / "Docs/Development/Benchmarks/HumanoidAssemblyV03"
+REPORT = ROOT / "Docs/Development/Benchmarks/HumanoidAssemblyV03Revision"
 SOURCES = {
     "core": GEN / "SN_Humanoid_Core_V01.png", "arms": GEN / "SN_Humanoid_Arms_V01.png",
     "legs": GEN / "SN_Humanoid_Legs_V01.png",
@@ -23,17 +23,14 @@ SOURCES = {
     "gloves": SRC / "Archive/Characters/SN_Concept_ArmsCatalog_02.png",
     "tools": SRC / "Archive/Characters/SN_Concept_CharacterEquipment_01.png",
 }
-# Screen coordinates, x right / y down. The origin on the ground is (271,705).
-BONES = {
-    "Pelvis": ("", 271,365), "Spine": ("Pelvis",273,322),
-    "Neck": ("Spine",277,168), "Head": ("Neck",277,142),
-    "UpperArmFar": ("Spine",324,193), "ForearmFar": ("UpperArmFar",342,273),
-    "HandFar": ("ForearmFar",369,349), "UpperArmNear": ("Spine",214,190),
-    "ForearmNear": ("UpperArmNear",190,276), "HandNear": ("ForearmNear",168,351),
-    "ThighFar": ("Pelvis",302,382), "ShinFar": ("ThighFar",311,501),
-    "FootFar": ("ShinFar",313,650), "ThighNear": ("Pelvis",244,381),
-    "ShinNear": ("ThighNear",211,497), "FootNear": ("ShinNear",200,655),
-}
+# Frozen compatibility geometry from 43b7a44, Tools/HumanoidAssemblyV01/layout.json.
+RIG=json.loads((HERE/"rig-v01.json").read_text())
+BONES={j["name"]: (j["parent"],j["x"],j["y"]) for j in RIG["bones"]}
+def joint(slot):
+    for side in ("Near","Far"):
+        if slot.endswith(side):
+            return slot[:-len(side)]+"_"+side
+    return slot
 
 def trim(image):
     box = image.getchannel("A").point(lambda a:255 if a>8 else 0).getbbox()
@@ -72,8 +69,8 @@ def prepare():
         spr = cut.resize((w,h),Image.Resampling.LANCZOS)
         if slot.startswith(("Shin","Thigh")):
             side="Near" if slot.endswith("Near") else "Far"
-            _,kx,ky=BONES["Shin"+side]
-            _,hx,hy=BONES[("Foot" if slot.startswith("Shin") else "Thigh")+side]
+            _,kx,ky=BONES["Shin_"+side]
+            _,hx,hy=BONES[("Foot" if slot.startswith("Shin") else "Thigh")+"_"+side]
             dx,dy=hx-kx,hy-ky
             length=math.hypot(dx,dy)
             radius=24 if side=="Near" else 25
@@ -97,7 +94,7 @@ def prepare():
             spr.putalpha(ImageChops.multiply(spr.getchannel("A"),blend.resize(spr.size)))
         canvas = Image.new("RGBA",(543,724))
         canvas.alpha_composite(spr,(x,y))
-        entries.append((dict(slot=slot,bone=bone,order=order,variant=variant,source=source,
+        entries.append((dict(slot=slot,bone=joint(bone),order=order,variant=variant,source=source,
                              region=region,mask=polygon,rect=rect,scale=[w/cut.width,h/cut.height],
                              correction=correction),canvas))
     def poly(slot,bone,order,points,rect,source="hero",variant="base"):
@@ -117,10 +114,10 @@ def prepare():
     poly("Jacket","Spine",18,[(547,445),(687,446),(700,730),(484,740),(513,632),(548,586),(554,533),(531,491)],(212,160,130,176),"core")
     poly("Belt","Pelvis",16,[(392,661),(442,650),(489,651),(593,641),(669,635),(696,650),(699,772),(674,807),(540,823),(488,812),(466,788),(398,805)],(195,320,155,92))
     # Rounded overlapping trouser segments cut from the approved neutral figure.
-    poly("ThighNear","ThighNear",12,[(423,744),(551,744),(563,819),(525,956),(505,994),(470,1010),(414,1014),(380,999),(367,978),(369,944)],(183,369,99,139))
-    poly("ShinNear","ShinNear",13,[(377,961),(411,949),(451,946),(493,953),(514,969),(484,1051),(490,1098),(477,1187),(347,1194),(331,1155),(349,1084)],(167,473,91,126))
-    poly("ThighFar","ThighFar",3,[(552,760),(687,752),(718,866),(721,932),(704,982),(680,1005),(616,1007),(566,984),(554,935)],(274,373,83,135))
-    poly("ShinFar","ShinFar",4,[(569,950),(599,940),(661,940),(705,951),(722,972),(690,1089),(709,1119),(695,1181),(563,1184),(550,1161),(568,1099)],(276,473,84,120))
+    poly("ThighNear","ThighNear",12,[(423,744),(551,744),(563,819),(525,956),(505,994),(470,1010),(414,1014),(380,999),(367,978),(369,944)],(186,347,104,130))
+    poly("ShinNear","ShinNear",13,[(377,961),(411,949),(451,946),(493,953),(514,969),(484,1051),(490,1098),(477,1187),(347,1194),(331,1155),(349,1084)],(177,443,88,146))
+    poly("ThighFar","ThighFar",3,[(552,760),(687,752),(718,866),(721,932),(704,982),(680,1005),(616,1007),(566,984),(554,935)],(263,346,87,134))
+    poly("ShinFar","ShinFar",4,[(569,950),(599,940),(661,940),(705,951),(722,972),(690,1089),(709,1119),(695,1181),(563,1184),(550,1161),(568,1099)],(270,445,80,141))
     for near in (False,True):
         side = "Near" if near else "Far"
         arm,fore,hand = ("UpperArm"+side,"Forearm"+side,"Hand"+side)
@@ -147,8 +144,8 @@ def prepare():
         poly(hand,hand,28 if near else 9,glove,(145,341,49,54) if near else (350,341,46,50),"gloves","grip")
         # Boot/skin share ankle and sole landmarks. More distant foot is narrower.
         for variant,box,rect in [
-            ("boot",(1100,256 if near else 773,1460,lo+495),(170,639,80,66) if near else (285,633,84,72)),
-            ("bare",(765,290 if near else 786,1064,lo+490),(173,644,77,61) if near else (290,638,80,67))]:
+            ("boot",(1100,256 if near else 773,1460,lo+495),(166,637,80,66) if near else (286,636,70,67)),
+            ("bare",(765,290 if near else 786,1064,lo+490),(169,642,77,61) if near else (285,639,73,64))]:
             part(foot,foot,11 if near else 2,variant,"legs",box,rect)
             x,y,w,h=rect
             # Toe flexes about the ball; heel and ankle stay registered.
@@ -160,11 +157,30 @@ def prepare():
                 deformed.paste(img.crop((col,y,col+1,y+h)),(col,y-dy))
             entries.append((dict(row,variant=variant+"Lift",correction="toe flex about ball; heel fixed"),deformed))
         part("Ankle"+side,"Shin"+side,10 if near else 1,"base","legs",(463,lo,659,lo+495),
-             (177,572,46,99) if near else (294,568,41,99))
+             (174,567,44,98) if near else (289,562,40,101))
         part("BootShaft"+side,"Shin"+side,5 if near else 0,"base","legs",
              (1134,120,1350,310) if near else (1144,633,1336,806),
-             (175,579,53,85) if near else (290,574,46,85))
-    part("Spanner","HandNear",27,"base","tools",(1080,848,1138,994),(153,282,38,120))
+             (172,568,48,90) if near else (287,565,42,92))
+        # The lower shaft follows the foot. When it followed the shin past the
+        # ankle, its distant edge stuck out from the heel during swing.
+        for shaft,prefix in (("BootShaft"+side,"boot"),("Ankle"+side,"bare")):
+            recipe,full=next(e for e in entries if e[0]["slot"]==shaft)
+            _,ax,ay=BONES[joint(foot)]
+            line=Image.new("L",(1,724))
+            line.putdata([min(255,max(0,round((ay+8-y)*255/6))) for y in range(724)])
+            upper=ImageChops.multiply(full.getchannel("A"),line.resize(full.size))
+            line.putdata([min(255,max(0,round((y-ay+13)*255/6))) for y in range(724)])
+            lower=full.copy()
+            lower.putalpha(ImageChops.multiply(full.getchannel("A"),line.resize(full.size)))
+            full.putalpha(upper)
+            recipe["correction"]="upper section follows shin to ankle"
+            for foot_recipe,foot_image in entries:
+                if foot_recipe["slot"]==foot and foot_recipe["variant"].startswith(prefix):
+                    joined=Image.alpha_composite(lower,foot_image)
+                    foot_image.paste(joined)
+                    foot_recipe["lowerSection"]=dict(source=recipe["source"],region=recipe["region"],
+                        rect=recipe["rect"],startY=ay-13,fadePx=6,attachment=joint(foot))
+    part("Spanner","HandNear",27,"base","tools",(1080,848,1138,994),(156,290,38,120))
     slots=[]
     outputs={}
     for name in dict.fromkeys(e[0]["slot"] for e in entries):
@@ -180,7 +196,20 @@ def prepare():
         for data,im in family:
             file=name+"_"+data["variant"]+".png"
             outputs[REGISTERED/file]=encode(im.crop((x,y,r,b)))
-            variants.append(dict(data,file=file))
+            # Landmarks use top-left sprite coordinates, independent of the bone.
+            landmarks={}
+            if name in ("FootNear","FootFar"):
+                bounds=im.getchannel("A").point(lambda a:255 if a>127 else 0).getbbox()
+                for key,fraction in (("heel",.22),("sole",.54),("toe",.88)):
+                    cx=round(bounds[0]+fraction*(bounds[2]-bounds[0]))
+                    column=im.getchannel("A").crop((cx,0,cx+1,724)).point(lambda a:255 if a>127 else 0).getbbox()
+                    landmarks[key]=[cx-x,column[3]-y]
+            if name=="Spanner" or (name=="HandNear" and data["variant"]=="grip"):
+                landmarks["grip"]=[172-x,372-y]
+                landmarks["axis"]=[175-x,353-y]
+            if name=="Spanner":
+                landmarks["jaw"]=[177-x,297-y]
+            variants.append(dict(data,file=file,markers=landmarks))
         side="Near" if name.endswith("Near") else "Far" if name.endswith("Far") else "Center"
         equipment="boots" if name.startswith("BootShaft") else "jacket" if name.startswith(("Sleeve","Jacket")) else "undershirt" if name.startswith("UpperArm") else (
             "unshod" if name.startswith("Ankle") else "boots or bare" if name.startswith("Foot") else
@@ -190,11 +219,11 @@ def prepare():
                           left=x,top=y,width=r-x,height=b-y,jointPx=[jx,jy],
                           pivotPx=[jx-x,b-jy],importPivot=[.5,.5],
                           viewOffsetPx=[x+(r-x)/2-jx,jy-y-(b-y)/2],
-                          fallback="matching standing foot" if name.startswith("Foot") else "base",
+                          fallback=None,
                           variants=variants))
-    layout=dict(canvas=[543,724],ppu=360,ground=[271,705],
+    layout=dict(canvas=[543,724],ppu=RIG["ppu"],ground=RIG["origin"],rigId=RIG["rigId"],rigVersion=RIG["version"],
                 joints=[dict(name=k,parent=v[0],x=v[1],y=v[2]) for k,v in BONES.items()],
-                slots=slots,gripNear=[170,371],soles={"Near":[208,705],"Far":[327,705]},
+                slots=slots,
                 sources={k:dict(path=str(p.relative_to(ROOT).as_posix()),sha256=digest(p.read_bytes())) for k,p in SOURCES.items()})
     outputs[REGISTERED/"ReferenceV01.png"]=encode(images["hero"].resize((543,724),Image.Resampling.LANCZOS))
     floor=Image.new("RGBA",(1800,9))
@@ -203,6 +232,14 @@ def prepare():
     for x in range(0,1800,44):
         ruler.line((x,0,x,8),fill=(167,160,142,255),width=2)
     outputs[REGISTERED/"GroundScale.png"]=encode(floor)
+    nut=Image.new("RGBA",(32,32))
+    pen=ImageDraw.Draw(nut)
+    # Flange sits behind the wrench. Only the central hex enters its jaws.
+    pen.rounded_rectangle((1,7,30,24),radius=5,fill="#67594a",outline="#342b27",width=2)
+    pen.line((4,9,27,9),fill="#a58d73",width=1)
+    pen.regular_polygon((16,16,5),6,rotation=30,fill="#c29359",outline="#352a20",width=1)
+    pen.ellipse((15,15,17,17),fill="#56483d")
+    outputs[REGISTERED/"ReviewNut.png"]=encode(nut)
     # A single texture also avoids per-renderer texture aliasing observed in URP 2D.
     pieces=[(path.stem,Image.open(BytesIO(data))) for path,data in outputs.items()]
     atlas=Image.new("RGBA",(2048,2048))

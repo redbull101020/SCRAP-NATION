@@ -1,0 +1,2 @@
+# The preparation receipt verifies the exact serialized layout bytes.
+layout.json text eol=lf

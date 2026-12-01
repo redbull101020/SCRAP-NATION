@@ -5,9 +5,16 @@ import json
 import math
 import xml.etree.ElementTree as ET
 from PIL import Image, ImageChops, ImageStat
+from verify_rig import verify_rig, PREFAB
 from prepare import ART, HERE, REGISTERED, REPORT, ROOT, digest
 
-def verify(frames,edit,play):
+def verify(frames,edit,play,movie,project):
+    rig = verify_rig(project / PREFAB)
+    receipt=(project/"Tools/HumanoidAssemblyV03/baked.sha256").read_text().splitlines()
+    assert len(receipt)==6, "Expected prefab, scene, controller and three clips"
+    for line in receipt:
+        fingerprint,path=line.split(" ",1)
+        assert digest((project/path).read_text(encoding="utf-8-sig").encode("utf-8"))==fingerprint,path
     layout=json.loads((HERE/"layout.json").read_text())
     for source in layout["sources"].values():
         assert digest((ROOT/source["path"]).read_bytes())==source["sha256"],source["path"]
@@ -35,8 +42,8 @@ def verify(frames,edit,play):
     factor=px/layout["ppu"]
     expected=Image.new("RGBA",observed.size)
     resized=neutral.resize(tuple(round(n*factor) for n in neutral.size),Image.Resampling.LANCZOS)
-    expected.alpha_composite(resized,(round(observed.width/2-271*factor),
-                                      round(observed.height/2+.97*px-705*factor)))
+    expected.alpha_composite(resized,(round(observed.width/2-layout["ground"][0]*factor),
+                                      round(observed.height/2+.97*px-layout["ground"][1]*factor)))
     area=expected.getchannel("A").point(lambda v:255 if v>180 else 0)
     rgb_error=ImageStat.Stat(ImageChops.difference(expected.convert("RGB"),observed.convert("RGB")),area).mean
     assert max(rgb_error)<35,("Unexpected camera texture or registration",rgb_error)
@@ -44,28 +51,45 @@ def verify(frames,edit,play):
         rows=list(csv.DictReader(stream))
     checks={}
     for left in ("True","False"):
-        dist=lambda r:float(r["phase"])*176*(-1 if left=="True" else 1)
-        for side in ("near","far"):
-            sel=[r for r in rows if r["action"]=="Walk" and r["kit"]=="Shop" and r["left"]==left
-                 and (float(r["phase"])<.5)==(side=="near")]
-            xs=[360*float(r[side+"X"])+dist(r) for r in sel]
-            ys=[360*float(r[side+"Y"]) for r in sel]
-            residual=max(max(xs)-min(xs),max(ys)-min(ys))
-            assert residual<1,("Plant drift",side,left,residual)
-            checks["walk_"+side+"_left"+left]=round(residual,4)
-        sel=[r for r in rows if r["action"]=="Work" and r["kit"]=="Shop" and r["left"]==left and .30<=float(r["phase"])<=.63]
-        points=[(float(r["jawX"])*360,float(r["jawY"])*360) for r in sel]
-        drift=max(math.dist(a,b) for a in points for b in points)
-        assert drift<1,("Jaw drift",left,drift)
-        checks["work_jaw_left"+left]=round(drift,4)
+        for kit in ("Shop","Yard"):
+            group=[r for r in rows if r["kit"]==kit and r["left"]==left]
+            for side in ("near","far"):
+                planted=[r for r in group if r["action"]=="Walk" and
+                         (float(r["phase"])%1<.5)==(side=="near") and float(r["phase"])<1]
+                xs=[360*float(r[side+"X"]) for r in planted]
+                ys=[360*float(r[side+"Y"]) for r in planted]
+                drift=max(max(xs)-min(xs),max(ys)-min(ys))
+                assert drift<1 and max(map(abs,ys))<4,("Sole contact",kit,side,left,drift,ys)
+                checks[f"sole_{kit}_{side}_left{left}"]=round(drift,4)
+                checks[f"ground_{kit}_{side}_left{left}"]=round(max(map(abs,ys)),4)
+            work=[r for r in group if r["action"]=="Work"]
+            for field,tolerance in (("gripPx",1),("axisDeg",2),("targetPx",1)):
+                sel=work if field!="targetPx" else [r for r in work if .30<=float(r["phase"])<=.63]
+                error=max(float(r[field]) for r in sel)
+                assert error<tolerance,(field,kit,left,error)
+                checks[f"{field}_{kit}_left{left}"]=round(error,6)
+    for action,count in (("Idle",48+6+2),("Walk",24+12+2),("Work",36+6+2)):
+        for kit in ("Shop","Yard"):
+            for direction in ("L","R"):
+                directory=frames/f"{action}_{kit}_{direction}"
+                assert {p.name for p in directory.glob("*.png")}=={f"{i:03}.png" for i in range(count)},directory
+    video_files=list(movie.glob("*.png"))
+    assert {p.name for p in video_files}=={f"{i:03}.png" for i in range(216)},movie
     results={}
     for mode,path in (("EditMode",edit),("PlayMode",play)):
         run=ET.parse(path).getroot()
         cases={case.attrib["name"]:case.attrib["result"] for case in run.iter("test-case")}
         assert run.attrib["result"]=="Passed" and cases and set(cases.values())=={"Passed"},cases
+        expected = ({"AllBindingsResolveAndClipsOwnOnlyPose", "MissingMandatoryGripHidesWholeActorAndRecovers",
+                     "TwoConsecutivePlaySessions"} if mode=="EditMode" else
+                    {"DiscreteCutDuringBlendAndRedress", "SceneSwitchesAndRecordsWhenRequested",
+                     "EquipMirrorResumeAndIndependentInstances", "SeekInterruptionAndPausedOutfit"})
+        assert expected <= cases.keys(),(mode,expected-cases.keys())
         results[mode]=cases
-    evidence=dict(cameraFrames=len(list(frames.rglob("*.png"))),videoFrames=216,
-                  neutralMeanRgbError=[round(e,2) for e in rgb_error],contactDriftCanvasPx=checks,tests=results)
+    evidence=dict(cameraFrames=len(list(frames.rglob("*.png"))),videoFrames=len(video_files),legacyRig=rig,
+                  neutralMeanRgbError=[round(e,2) for e in rgb_error],contacts=checks,tests=results)
+    REPORT.mkdir(parents=True,exist_ok=True)
+    (REPORT/"contacts.csv").write_bytes((frames/"contacts.csv").read_bytes())
     (REPORT/"checks.json").write_text(json.dumps(evidence,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(evidence,indent=2))
 
@@ -74,5 +98,7 @@ if __name__=="__main__":
     parser.add_argument("--frames",type=type(ROOT),default=ROOT/"Library/HumanoidV03Frames")
     parser.add_argument("--edit",type=type(ROOT),required=True)
     parser.add_argument("--play",type=type(ROOT),required=True)
+    parser.add_argument("--movie",type=type(ROOT),default=ROOT/"Library/HumanoidV03Movie")
+    parser.add_argument("--project",type=type(ROOT),default=ROOT)
     args=parser.parse_args()
-    verify(args.frames,args.edit,args.play)
+    verify(args.frames,args.edit,args.play,args.movie,args.project)

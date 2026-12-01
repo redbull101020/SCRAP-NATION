@@ -1,0 +1,70 @@
+{
+  "cameraFrames": 557,
+  "videoFrames": 216,
+  "legacyRig": {
+    "revision": "43b7a44e143d47ad9a7db26a0c427e6ca3b6d8e5",
+    "restTransforms": 16,
+    "legacyClipPaths": {
+      "Idle": 7,
+      "Walk": 13,
+      "Work": 7
+    }
+  },
+  "neutralMeanRgbError": [
+    16.28,
+    11.91,
+    8.57
+  ],
+  "contacts": {
+    "sole_Shop_near_leftTrue": 0.0004,
+    "ground_Shop_near_leftTrue": 1.0001,
+    "sole_Shop_far_leftTrue": 0.0004,
+    "ground_Shop_far_leftTrue": 2.0002,
+    "gripPx_Shop_leftTrue": 1.1e-05,
+    "axisDeg_Shop_leftTrue": 0.019782,
+    "targetPx_Shop_leftTrue": 0.000215,
+    "sole_Yard_near_leftTrue": 0.0,
+    "ground_Yard_near_leftTrue": 1.0001,
+    "sole_Yard_far_leftTrue": 0.0004,
+    "ground_Yard_far_leftTrue": 2.0002,
+    "gripPx_Yard_leftTrue": 1.1e-05,
+    "axisDeg_Yard_leftTrue": 0.019782,
+    "targetPx_Yard_leftTrue": 0.000215,
+    "sole_Shop_near_leftFalse": 0.0004,
+    "ground_Shop_near_leftFalse": 1.0001,
+    "sole_Shop_far_leftFalse": 0.0004,
+    "ground_Shop_far_leftFalse": 2.0002,
+    "gripPx_Shop_leftFalse": 1.1e-05,
+    "axisDeg_Shop_leftFalse": 0.019782,
+    "targetPx_Shop_leftFalse": 0.000215,
+    "sole_Yard_near_leftFalse": 0.0,
+    "ground_Yard_near_leftFalse": 1.0001,
+    "sole_Yard_far_leftFalse": 0.0004,
+    "ground_Yard_far_leftFalse": 2.0002,
+    "gripPx_Yard_leftFalse": 1.1e-05,
+    "axisDeg_Yard_leftFalse": 0.019782,
+    "targetPx_Yard_leftFalse": 0.000215
+  },
+  "tests": {
+    "EditMode": {
+      "AllBindingsResolveAndClipsOwnOnlyPose": "Passed",
+      "BlinkAtCutAndLoop(0.679f,False)": "Passed",
+      "BlinkAtCutAndLoop(0.68f,True)": "Passed",
+      "BlinkAtCutAndLoop(0.681f,True)": "Passed",
+      "BlinkAtCutAndLoop(0.75f,False)": "Passed",
+      "BlinkAtCutAndLoop(0.9999f,False)": "Passed",
+      "BlinkAtCutAndLoop(1.0f,False)": "Passed",
+      "DirectSamplingRestoresDrawingsAndTogglePrecedence": "Passed",
+      "FeetRetainAnkleAcrossEquipmentAndPhaseChanges": "Passed",
+      "MissingMandatoryGripHidesWholeActorAndRecovers": "Passed",
+      "OptionalLiftFallbackKeepsEquipment": "Passed",
+      "TwoConsecutivePlaySessions": "Passed"
+    },
+    "PlayMode": {
+      "DiscreteCutDuringBlendAndRedress": "Passed",
+      "EquipMirrorResumeAndIndependentInstances": "Passed",
+      "SeekInterruptionAndPausedOutfit": "Passed",
+      "SceneSwitchesAndRecordsWhenRequested": "Passed"
+    }
+  }
+}

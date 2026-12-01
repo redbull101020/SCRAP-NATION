@@ -24,7 +24,7 @@ namespace ScrapNation.Tests
         {
             var clip=AssetDatabase.LoadAssetAtPath<AnimationClip>(Folder+name+".anim");
             clip.SampleAnimation(_hero,phase*clip.length);
-            _view.ApplyDrawings();
+            _view.SamplePose(Animator.StringToHash("Base Layer."+name),phase);
         }
         [Test] public void AllBindingsResolveAndClipsOwnOnlyPose()
         {
@@ -35,7 +35,7 @@ namespace ScrapNation.Tests
                 Assert.IsEmpty(AnimationUtility.GetObjectReferenceCurveBindings(c));
                 foreach(var b in AnimationUtility.GetCurveBindings(c))
                 {
-                    Assert.True(b.type==typeof(Transform)||b.type==typeof(HumanoidV03));
+                    Assert.AreEqual(typeof(Transform),b.type);
                     Assert.NotNull(AnimationUtility.GetAnimatedObject(_hero,b),b.path+" "+b.propertyName);
                 }
             }
@@ -66,14 +66,39 @@ namespace ScrapNation.Tests
                 Assert.True(Slot("Face").enabled); Assert.False(Slot("Portrait").enabled);
             }
         }
-        [Test] public void MissingBlinkFallsBackOnce()
+        [Test] public void MissingMandatoryGripHidesWholeActorAndRecovers()
         {
-            var slot=new DrawingSlot{name="Face",view=Slot("Face"),basic=Slot("Face").sprite};
-            _view.Configure(new[]{slot});
-            LogAssert.Expect(LogType.Warning,"V03 missing pose drawing for Face; using registered rest drawing.");
-            Sample("Idle",.71f); _view.ApplyDrawings();
-            Assert.AreSame(slot.basic,slot.view.sprite);
+            var slots=(DrawingSlot[])typeof(HumanoidV03).GetField("_slots",
+                System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).GetValue(_view);
+            slots.Single(s=>s.name=="HandNear").alternate=null;
+            LogAssert.Expect(LogType.Error,new System.Text.RegularExpressions.Regex("V03 incomplete appearance: HandNear"));
+            Sample("Work",.5f);
+            Assert.False(_view.Valid);
+            Assert.True(slots.All(s=>!s.view.enabled));
+            _view.ApplyDrawings();
+            Sample("Idle",0);
+            Assert.True(_view.Valid);
+            Assert.True(Slot("Face").enabled);
         }
+        [Test] public void OptionalLiftFallbackKeepsEquipment()
+        {
+            var slots=(DrawingSlot[])typeof(HumanoidV03).GetField("_slots",
+                System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).GetValue(_view);
+            var foot=slots.Single(s=>s.name=="FootNear");
+            foot.allowPlantedFallback=true; foot.bootLift=null;
+            Sample("Walk",.7f);
+            Assert.True(_view.Valid); Assert.AreSame(foot.boot,foot.view.sprite);
+            _view.Dress(HumanoidV03.Yard);
+            Assert.AreSame(foot.alternate,foot.view.sprite);
+        }
+        [TestCase(.679f,false)] [TestCase(.68f,true)] [TestCase(.681f,true)]
+        [TestCase(.75f,false)] [TestCase(.9999f,false)] [TestCase(1f,false)]
+        public void BlinkAtCutAndLoop(float phase,bool blink)
+        {
+            Sample("Idle",.71f); Sample("Idle",phase);
+            Assert.That(Slot("Face").sprite.name.EndsWith("_blink"),Is.EqualTo(blink));
+        }
+
     }
 
     public sealed class HumanoidSessionTestsV03

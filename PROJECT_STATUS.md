@@ -9,9 +9,9 @@
 | Unity | Universal 2D, редактор [6000.6.11f1](ProjectSettings/ProjectVersion.txt), ревизия `34837772f4f8` |
 | Проект в main | [Assets](Assets/), [Packages](Packages/) и [ProjectSettings](ProjectSettings/) хранятся вместе с документацией. Версии зависимостей зафиксированы в [packages-lock.json](Packages/packages-lock.json). |
 | Backend симуляции | Не выбран; решение после P0 ECS-spike |
-| Арт-направление | На исходниках V01 собран [герой V03](Docs/Development/Benchmarks/001-humanoid-assembly-v03.md). Один rig обслуживает два комплекта и три действия. Лицо, швы и контакт инструмента ожидают художественного утверждения. |
-| Импорт и компиляция | Unity 6000.6.11f1 дважды собрала prefab, controller, три клипа и сцену V03 на копии текущего каталога с теми же пакетами. Проверены метаданные доставленных ассетов и контрольные суммы исходников. |
-| Play Mode и автоматические тесты | Для V03 прошли 5/5 EditMode и 2/2 PlayMode. Проверены два входа при выключенном Domain Reload. Сняты 501 кадр для визуального контроля и отдельное [видео Play Mode](Docs/Development/Benchmarks/HumanoidAssemblyV03/assembly.mp4). Исторические тесты V01/V02 отсутствуют в этой ветке. |
+| Арт-направление | Закреплены [гибридная анимация](Docs/Architecture/Decisions/0002-hybrid-humanoid-animation.md) и [пайплайн героя](Docs/Development/CharacterAnimationPipeline.md). В исправленной V03 один совместимый rig обслуживает два комплекта и три действия. Арт-кандидат ожидает просмотра. |
+| Импорт и компиляция | Unity 6000.6.11f1 дважды собрала текущую V03 в диагностической копии. Подтверждены 16 исторических Transform и все пути клипов Idle/Walk/Work. |
+| Play Mode и автоматические тесты | Прошли 12/12 EditMode и 4/4 PlayMode, включая два входа с выключенным Domain Reload. Сняты 557 изображений и [9 секунд Play Mode](Docs/Development/Benchmarks/HumanoidAssemblyV03Revision/assembly.mp4). [Измерения и ограничения](Docs/Development/Benchmarks/002-hybrid-animation-validation.md). |
 | Играбельный билд / плейтесты | Не подтверждены |
 
 ## Текущая цель
@@ -22,7 +22,7 @@
 
 Начать с героя и камеры на плоской сцене, инициализации игровой сессии и фиксированного тика. Затем подключить кучу, сборщика и ломбард и покрыть передачу последней единицы ресурса EditMode-тестом.
 
-Параллельный арт-шаг — художественное утверждение [сравнения V01/V03](Docs/Development/Benchmarks/HumanoidAssemblyV03/comparison.png) и [читаемости в игровой камере](Docs/Development/Benchmarks/HumanoidAssemblyV03/readability.png).
+Параллельный арт-шаг — утвердить лицо и оценить колено, рукав и читаемость рабочего действия на высоте 64 px. [До и после](Docs/Development/Benchmarks/HumanoidAssemblyV03Revision/revision.png) · [Игровой масштаб](Docs/Development/Benchmarks/HumanoidAssemblyV03Revision/readability.png).
 
 ## Блокеры и открытые решения
 

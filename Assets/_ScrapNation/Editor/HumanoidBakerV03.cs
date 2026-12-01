@@ -22,7 +22,8 @@ namespace ScrapNation.EditorArt
         public const string Prefab = Output + "SN_Humanoid_V03.prefab";
         public const string ScenePath = Output + "SN_Humanoid_Assembly_V03.unity";
         [Serializable] public class Joint { public string name, parent; public int x,y; }
-        [Serializable] public class Variant { public string variant,file; }
+        [Serializable] public class Markers { public int[] grip,axis,jaw,sole,heel,toe; }
+        [Serializable] public class Variant { public string variant,file; public Markers markers; }
         [Serializable] public class Slot { public string name,bone; public int order,left,top,width,height; public Variant[] variants; }
         [Serializable] public class Slice { public string name; public int x,y,w,h; }
         [Serializable] public class Layout { public Joint[] joints; public Slot[] slots; public Slice[] slices; public int ppu; public int[] ground; }
@@ -49,11 +50,40 @@ namespace ScrapNation.EditorArt
             var asset = AssetDatabase.LoadMainAssetAtPath(path);
             AssetDatabase.SetLabels(asset, AssetDatabase.GetLabels(asset).Append(Stamp).Distinct().ToArray());
         }
+        // The bench supports these 29 slots. Reject missing records before touching Unity assets.
+        private static void ValidateLayout(Layout layout)
+        {
+            var required = new HashSet<string> {
+                "Face", "Hair", "HairBack", "Goggles", "Portrait", "Scarf", "NeckSkin", "Shirt", "Jacket", "Belt", "Spanner"
+            };
+            foreach (string side in new[] {"Near", "Far"})
+                foreach (string segment in new[] {"Thigh", "Shin", "UpperArm", "Forearm", "Sleeve", "Hand", "Foot", "Ankle", "BootShaft"})
+                    required.Add(segment + side);
+            var orders = new HashSet<int>();
+            var slices = new HashSet<string>(layout.slices.Select(slice => slice.name));
+            var bones = new HashSet<string>(layout.joints.Select(joint => joint.name));
+            foreach (var slot in layout.slots)
+            {
+                if (!required.Remove(slot.name) || !orders.Add(slot.order) || !bones.Contains(slot.bone))
+                    throw new InvalidDataException("Invalid slot, sorting order or attachment: " + slot.name);
+                string[] expected = slot.name.StartsWith("Foot") ? new[] {"bare", "bareLift", "boot", "bootLift"} :
+                    slot.name.StartsWith("Hand") ? new[] {"base", "grip"} :
+                    slot.name == "Goggles" ? new[] {"base", "bald"} :
+                    slot.name == "Face" ? new[] {"base", "blink"} : new[] {"base"};
+                var keys = slot.variants.Select(v => v.variant).ToArray();
+                if (keys.Length != expected.Length || !new HashSet<string>(keys).SetEquals(expected) ||
+                    slot.variants.Any(v => !slices.Contains(Path.GetFileNameWithoutExtension(v.file))))
+                    throw new InvalidDataException("Invalid drawings in " + slot.name);
+            }
+            if (required.Count > 0) throw new InvalidDataException("Missing slots: " + string.Join(", ", required));
+        }
+
         [MenuItem("Scrap Nation/Humanoid V03/Bake")]
         public static void Build()
         {
             if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             Layout layout = ReadLayout();
+            ValidateLayout(layout);
             string controllerPath = Output + "HumanoidV03.controller";
             string[] actions = {"Idle","Walk","Work"};
             var outputs=actions.Select(a=>Output+a+".anim").Concat(new[]{Prefab,ScenePath,controllerPath}).ToArray();
@@ -106,6 +136,10 @@ namespace ScrapNation.EditorArt
                         default: throw new InvalidDataException(v.variant);
                     }
                 }
+                bool foot=s.name=="FootNear" || s.name=="FootFar";
+                bool paired=foot || s.name=="Face" || s.name=="HandNear" || s.name=="HandFar" || s.name=="Goggles";
+                if (!slot.basic || (paired && !slot.alternate) || (foot && (!slot.boot || !slot.bootLift)))
+                    throw new InvalidDataException("Missing required drawing in "+s.name);
                 drawingSlots.Add(slot);
             }
             root.GetComponent<HumanoidV03>().Configure(drawingSlots.ToArray());
@@ -127,6 +161,20 @@ namespace ScrapNation.EditorArt
                 state.motion = clip;
                 if (action=="Idle") machine.defaultState = state;
             }
+            foreach (var target in machine.states.Select(item => item.state))
+            {
+                if (!controller.parameters.Any(p => p.name == target.name))
+                    controller.AddParameter(target.name,AnimatorControllerParameterType.Trigger);
+                foreach (var source in machine.states.Select(item => item.state))
+                {
+                    if (source == target || source.transitions.Any(t => t.destinationState == target)) continue;
+                    var transition = source.AddTransition(target);
+                    transition.hasExitTime = false;
+                    transition.hasFixedDuration = true;
+                    transition.duration = .16f;
+                    transition.AddCondition(AnimatorConditionMode.If,0,target.name);
+                }
+            }
             var animator = root.GetComponent<Animator>();
             animator.runtimeAnimatorController = controller;
             animator.keepAnimatorStateOnDisable = true;
@@ -143,6 +191,7 @@ namespace ScrapNation.EditorArt
             PrefabUtility.RecordPrefabInstancePropertyModifications(actor);
             PrefabUtility.RecordPrefabInstancePropertyModifications(b.transform);
             foreach (var r in b.GetComponentsInChildren<SpriteRenderer>()) PrefabUtility.RecordPrefabInstancePropertyModifications(r);
+            var targets = new[] {a,b}.Select(hero => CreateReviewNut(hero.transform, sprites["ReviewNut"], layout)).ToArray();
             var camera = new GameObject("Review Camera",typeof(Camera)).GetComponent<Camera>();
             camera.tag = "MainCamera"; camera.orthographic=true; camera.orthographicSize=1.42f;
             camera.transform.position=new Vector3(0,1.08f,-10);
@@ -151,10 +200,22 @@ namespace ScrapNation.EditorArt
             Reference("Ground scale",sprites["GroundScale"],0,-.015f);
             // Use unlit sprites in this diagnostic scene so captures do not depend on a Light2D.
             var review = new GameObject("Review controls",typeof(AssemblyReview)).GetComponent<AssemblyReview>();
-            review.first=a.GetComponent<HumanoidV03>(); review.second=actor;
+            review.first=a.GetComponent<HumanoidV03>(); review.second=actor; review.firstNut=targets[0]; review.secondNut=targets[1];
             if (!EditorSceneManager.SaveScene(scene,ScenePath)) throw new IOException(ScenePath);
             Mark(ScenePath); AssetDatabase.SaveAssets();
             File.WriteAllLines(Receipt,outputs.Select(path=>FileDigest(path)+" "+path));
+        }
+
+        internal static SpriteRenderer CreateReviewNut(Transform hero, Sprite sprite, Layout layout)
+        {
+            var prop = new GameObject("Review nut",typeof(SpriteRenderer)).GetComponent<SpriteRenderer>();
+            prop.sprite = sprite;
+            prop.sharedMaterial = AssetDatabase.GetBuiltinExtraResource<Material>("Sprites-Default.mat");
+            prop.transform.SetParent(hero,false);
+            prop.transform.localPosition = (V03Motion.WorkTarget-new Vector2(layout.ground[0],-layout.ground[1]))/layout.ppu;
+            prop.sortingOrder=26;
+            prop.enabled=false;
+            return prop;
         }
 
         private static void Reference(string name,Sprite sprite,float x,float y)
