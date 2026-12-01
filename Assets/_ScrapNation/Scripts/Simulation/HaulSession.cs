@@ -3,7 +3,7 @@ using ScrapNation.Core;
 
 namespace ScrapNation.Simulation
 {
-    public sealed class HaulSession
+    public sealed partial class HaulSession
     {
         public readonly HaulRules Rules;
         private readonly Collector[] _collectors;
@@ -12,30 +12,33 @@ namespace ScrapNation.Simulation
         public int Stock { get; private set; }
         public int Reservations { get; private set; }
         public int HeroX { get; private set; }
-        public bool Complete => Stock == Rules.Supply;
+        public bool Complete => !Rules.Living.HasValue && Stock == Rules.Supply;
         public Collector Read(int index) => _collectors[index];
 
         public HaulSession(HaulRules rules)
         {
             Rules = rules;
             Pile = rules.Supply;
-            _collectors = new Collector[rules.Workers];
+            Stock = rules.Living?.startingStock ?? 0;
+            _collectors = new Collector[rules.Living?.populationLimit ?? rules.Workers];
             for (int i = 0; i < rules.Workers; i++)
-                _collectors[i] = new Collector { Id = i + 1, X = rules.StartX(i) };
+                Spawn();
         }
 
         public void Step(int heroDirection = 0)
         {
             Tick++;
             HeroX = Math.Max(-1800, Math.Min(1800, HeroX + Math.Sign(heroDirection) * 24));
+            if (Rules.Living.HasValue) AdmitResident();
             // Increasing stable IDs arbitrate simultaneous claims on the final unit.
-            for (int i = 0; i < _collectors.Length; i++)
+            for (int i = 0; i < Population; i++)
             {
                 ref var npc = ref _collectors[i];
                 npc.Age++;
                 switch (npc.Task)
                 {
                     case HaulTask.Waiting:
+                        if (Rules.Living.HasValue && !ChooseWork(i)) break;
                         if (Pile == 0) npc.Wait = WaitReason.PileEmpty;
                         else if (Reservations >= Rules.Slots) npc.Wait = WaitReason.SlotBusy;
                         else
@@ -49,8 +52,12 @@ namespace ScrapNation.Simulation
                         if (Move(ref npc, Rules.PileX + HaulRules.Lane(i)))
                         {
                             npc.Left = false;
-                            Begin(ref npc, HaulTask.PickUp);
+                            Begin(ref npc, Rules.Living.HasValue ? HaulTask.Search : HaulTask.PickUp);
                         }
+                        break;
+                    case HaulTask.Search:
+                        int duration = npc.Trade == Trade.Picker ? Rules.Living.Value.pickerSearchTicks : Rules.Living.Value.cartSearchTicks;
+                        if (npc.Age >= duration) Begin(ref npc, HaulTask.PickUp);
                         break;
                     case HaulTask.PickUp:
                         if (npc.Age >= HaulRules.GraspTick)
@@ -63,7 +70,7 @@ namespace ScrapNation.Simulation
                             Begin(ref npc, HaulTask.Carry);
                         break;
                     case HaulTask.Carry:
-                        if (Move(ref npc, Rules.DepotX + HaulRules.Lane(i)))
+                        if (Move(ref npc, Destination(i)))
                         {
                             // Preserve exact path distance for the final animated stance.
                             int distance = npc.Travel;
@@ -106,10 +113,14 @@ namespace ScrapNation.Simulation
         {
             ref var npc = ref _collectors[index];
             if (npc.Task != HaulTask.PickUp || !npc.Reserved || npc.Age < HaulRules.GraspTick) return false;
-            int amount = Math.Min(Pile, Rules.Capacity - npc.Cargo);
+            bool fitting = npc.Trade == Trade.Picker;
+            int room = fitting ? Math.Min(1, 3 - npc.Plates) : Capacity(index) - npc.Cargo;
+            int amount = Math.Min(Pile, room);
             if (amount <= 0) return false;
             Pile -= amount;
-            npc.Cargo += amount;
+            if (fitting) npc.Plates += amount;
+            else npc.Cargo += amount;
+            Record(YardEventKind.item_collected, npc, amount);
             Release(ref npc);
             Begin(ref npc, HaulTask.Lift);
             return true;
@@ -118,12 +129,22 @@ namespace ScrapNation.Simulation
         public bool TryDeposit(int index)
         {
             ref var npc = ref _collectors[index];
-            if (npc.Task != HaulTask.Deposit || npc.Age < HaulRules.DepositTicks || npc.Cargo == 0) return false;
+            if (npc.Task != HaulTask.Deposit || npc.Age < HaulRules.DepositTicks) return false;
+            if (npc.Trade == Trade.Picker)
+            {
+                if (!MetalActive || npc.Plates == 0) return false;
+                Begin(ref npc, HaulTask.Waiting);
+                TryUpgrade(index);
+                return true;
+            }
+            if (npc.Cargo == 0) return false;
             Stock += npc.Cargo;
             npc.Delivered += npc.Cargo;
+            Record(YardEventKind.deposit, npc, npc.Cargo);
             npc.Cargo = 0;
             Begin(ref npc, HaulTask.Waiting);
             if (Pile == 0) npc.Wait = WaitReason.PileEmpty;
+            TryUpgrade(index);
             return true;
         }
 
@@ -132,7 +153,7 @@ namespace ScrapNation.Simulation
             ref var npc = ref _collectors[index];
             Release(ref npc);
             if (npc.Task == HaulTask.Carry || npc.Task == HaulTask.Deposit) return;
-            Begin(ref npc, npc.Cargo > 0 ? HaulTask.Carry : HaulTask.Waiting);
+            Begin(ref npc, npc.Cargo > 0 || npc.Trade == Trade.Picker && npc.Task == HaulTask.Lift ? HaulTask.Carry : HaulTask.Waiting);
             if (npc.Cargo == 0 && Pile == 0) npc.Wait = WaitReason.PileEmpty;
         }
     }
