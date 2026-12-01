@@ -109,7 +109,9 @@ def review(before, after, dest):
         for row,height in enumerate((160,96,64)):
             factor=height/(neutral[3]-neutral[1])
             for bg,color in enumerate(("#eee9dc","#252c30",None)):
-                tile=Image.new("RGB",actor.size,color) if color else plate.crop((75,0,75+actor.width,actor.height))
+                ground = 409-22 if cargo else 433
+                world = plate.resize((768,round(448*ground/409)))
+                tile=Image.new("RGB",actor.size,color) if color else world.crop((75,0,75+actor.width,actor.height))
                 tile.paste(actor,mask=actor.getchannel("A"))
                 tile=tile.resize(tuple(round(v*factor) for v in tile.size),Image.Resampling.LANCZOS)
                 x=col*435+bg*144; y=(28,249,444)[row]

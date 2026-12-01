@@ -1,0 +1,166 @@
+{
+  "baseline": "2bc13694fe19dfc2fb58c4979a94acf5ebd9c3ca",
+  "testedSHA": "87d29cf65d95ea5fbe045068ed961f39539d0610",
+  "branch": "art/visual-baseline-v01",
+  "unity": "6000.6.11f1",
+  "workspace": {
+    "clean": false,
+    "excludedTracked": [
+      "ProjectSettings/EditorBuildSettings.asset",
+      "ProjectSettings/Packages/com.unity.learn.iet-framework/Settings.json",
+      "ProjectSettings/ProjectSettings.asset",
+      "ProjectSettings/VersionControlSettings.asset"
+    ],
+    "excludedUntracked": [
+      ".codex-attachments/",
+      "SCRAP_NATION_ArtSource_V01.zip"
+    ],
+    "reportPreparedAfterTest": true
+  },
+  "domainReload": false,
+  "tests": {
+    "EditMode": {
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0
+    },
+    "PlayMode": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "shippedScenePlayMode": {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "clips": {
+    "Walk": "90b468210b46988a40477d8bc20189f706b8d78b",
+    "PickUp": "0af8fce80137e89487e6a2db601f1ac405e47549",
+    "Idle": "aee1acdbb3556ee842ba153d5083fe3e2224f158",
+    "Work": "b3769df9f633e95b16d98582660da2bac040cc78",
+    "Carry": "1939c14700ecc0337088a22471ad2dc6a2a0a750"
+  },
+  "media": {
+    "PickUp-Carry.mp4": {
+      "width": 576,
+      "height": 528,
+      "avg_frame_rate": "24/1",
+      "duration": "3.750000",
+      "nb_frames": "90"
+    },
+    "transition.mp4": {
+      "width": 768,
+      "height": 248,
+      "avg_frame_rate": "24/1",
+      "duration": "6.291667",
+      "nb_frames": "151"
+    },
+    "Walk.mp4": {
+      "width": 576,
+      "height": 528,
+      "avg_frame_rate": "24/1",
+      "duration": "3.000000",
+      "nb_frames": "72"
+    }
+  },
+  "status": "Candidate",
+  "silhouette": [
+    {
+      "left": "False",
+      "kit": "Workshop",
+      "maxShinFromVerticalDeg": "33.14",
+      "minHandSeparationPx": "67.28",
+      "minSwingSoleHeightPx": "71.00",
+      "minHandleAheadOfBeltPx": "33.00"
+    },
+    {
+      "left": "False",
+      "kit": "Yard",
+      "maxShinFromVerticalDeg": "33.14",
+      "minHandSeparationPx": "67.28",
+      "minSwingSoleHeightPx": "71.00",
+      "minHandleAheadOfBeltPx": "33.00"
+    },
+    {
+      "left": "True",
+      "kit": "Workshop",
+      "maxShinFromVerticalDeg": "33.14",
+      "minHandSeparationPx": "67.28",
+      "minSwingSoleHeightPx": "71.00",
+      "minHandleAheadOfBeltPx": "33.00"
+    },
+    {
+      "left": "True",
+      "kit": "Yard",
+      "maxShinFromVerticalDeg": "33.14",
+      "minHandSeparationPx": "67.28",
+      "minSwingSoleHeightPx": "71.00",
+      "minHandleAheadOfBeltPx": "33.00"
+    }
+  ],
+  "contacts": [
+    {
+      "left": "False",
+      "kit": "Workshop",
+      "maxGripPx": "0.00031",
+      "maxPlantDriftPx": "0.01067",
+      "maxGroundMotionPx": "0.00019",
+      "joinPx": "0.00000"
+    },
+    {
+      "left": "False",
+      "kit": "Yard",
+      "maxGripPx": "0.00031",
+      "maxPlantDriftPx": "0.01067",
+      "maxGroundMotionPx": "0.00019",
+      "joinPx": "0.00000"
+    },
+    {
+      "left": "True",
+      "kit": "Workshop",
+      "maxGripPx": "0.00031",
+      "maxPlantDriftPx": "0.01067",
+      "maxGroundMotionPx": "0.00019",
+      "joinPx": "0.00000"
+    },
+    {
+      "left": "True",
+      "kit": "Yard",
+      "maxGripPx": "0.00031",
+      "maxPlantDriftPx": "0.01067",
+      "maxGroundMotionPx": "0.00019",
+      "joinPx": "0.00000"
+    }
+  ],
+  "scene-travel": [
+    {
+      "left": "False",
+      "speed": "1.0",
+      "maxRootErrorPx": "0.00000",
+      "boundaryResets": "1",
+      "handoffRootPx": "3.96541",
+      "handoffHandleWorldPx": "4.62133",
+      "handoffGripPx": "0.00004"
+    },
+    {
+      "left": "True",
+      "speed": "0.5",
+      "maxRootErrorPx": "0.00000",
+      "boundaryResets": "1",
+      "handoffRootPx": "3.96542",
+      "handoffHandleWorldPx": "4.62133",
+      "handoffGripPx": "0.00004"
+    }
+  ],
+  "rig": {
+    "revision": "43b7a44e143d47ad9a7db26a0c427e6ca3b6d8e5",
+    "restTransforms": 16,
+    "legacyClipPaths": {
+      "Idle": 7,
+      "Walk": 13,
+      "Work": 7
+    }
+  }
+}
