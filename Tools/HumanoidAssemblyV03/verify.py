@@ -91,7 +91,8 @@ def verify(frames,edit,play,movie,project,report=REPORT):
                      "TwoConsecutivePlaySessions"} if mode=="EditMode" else
                     {"DiscreteCutDuringBlendAndRedress", "SceneSwitchesAndRecordsWhenRequested",
                      "EquipMirrorResumeAndIndependentInstances", "SeekInterruptionAndPausedOutfit",
-                     "CargoContactAndPlantedSoles","PickupFlowsIntoCarryAndRecordsWhenRequested"})
+                     "CargoContactAndPlantedSoles","PickupFlowsIntoCarryAndRecordsWhenRequested",
+                     "SceneTravelMatchesCarryPhaseAtHandoffAndTrackBoundary"})
         assert expected <= cases.keys(),(mode,expected-cases.keys())
         results[mode]=cases
     evidence=dict(cameraFrames=len(list(frames.rglob("*.png"))),videoFrames=len(video_files),legacyRig=rig,

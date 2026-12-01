@@ -4,7 +4,7 @@ import csv
 import shutil
 import subprocess
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageSequence
 from prepare import ROOT, SOURCES
 
 DEST = ROOT / "Docs/Development/Benchmarks/HumanoidCargo"
@@ -34,9 +34,16 @@ def make_videos(frames, destination=DEST):
         for key,limit in limits.items():
             if not 0 <= float(row[key]) < limit:
                 raise ValueError(f"{row['kit']} / left={row['left']} / {key}: {row[key]}")
+    with (frames/"scene-travel.csv").open() as stream:
+        travel=list(csv.DictReader(stream))
+    if (len(travel)!=2 or {r["left"] for r in travel}!={"True","False"} or
+        any(int(r["boundaryResets"])!=1 or not 0<=float(r["maxRootErrorPx"])<.05 or
+            not 0<=float(r["handoffGripPx"])<1 for r in travel)):
+        raise ValueError("Interactive scene travel check failed")
     destination.mkdir(parents=True, exist_ok=True)
     plate = backdrop()
-    previews, stills = [], []
+    previews, stills, frame_ticks = [], [], []
+    source_frame = 0
     for action, keyframes in (("PickUp", [0, 14, 27, 40, 58]), ("Carry", [0, 7, 15, 22, 29])):
         files = sorted((frames / action).glob("*.png"))
         valid_count = range(59,63) if action=="PickUp" else (90,)
@@ -56,8 +63,10 @@ def make_videos(frames, destination=DEST):
                 frame = plate.copy()
                 frame.paste(actor, (0,0), actor)
                 encoder.stdin.write(frame.tobytes())
-                if i%2==0:
+                if source_frame%2==0:
+                    frame_ticks.append(round(source_frame*100/FPS))
                     previews.append(frame.resize((480,280), Image.Resampling.LANCZOS))
+                source_frame += 1
                 if i in keyframes:
                     # Identical camera crop for every key in a row, retaining ground and scale.
                     stills.append(frame.crop((197,27,515,427)).resize((191,240), Image.Resampling.LANCZOS))
@@ -71,8 +80,15 @@ def make_videos(frames, destination=DEST):
         sample.paste(previews[index],(0,row*280))
     palette=sample.quantize(colors=256)
     previews=[im.quantize(palette=palette,dither=Image.Dither.NONE) for im in previews]
+    # GIF delays are whole centiseconds; round cumulative timestamps, including the last hold.
+    frame_ticks.append(round(source_frame*100/FPS))
+    durations=[(end-start)*10 for start,end in zip(frame_ticks,frame_ticks[1:])]
     previews[0].save(destination/"pickup-carry.gif",save_all=True,append_images=previews[1:],
-                     duration=[83,83,84]*(len(previews)//3)+[83]*(len(previews)%3),loop=0,disposal=1)
+                     duration=durations,loop=0,disposal=1)
+    with Image.open(destination/"pickup-carry.gif") as preview:
+        encoded_ms=sum(frame.info["duration"] for frame in ImageSequence.Iterator(preview))
+    if abs(encoded_ms-source_frame*1000/FPS)>5:
+        raise ValueError(f"Preview timing differs from the recording: {encoded_ms} ms")
     sheet=Image.new("RGB",(955,540),"#272e30")
     draw=ImageDraw.Draw(sheet)
     try:
@@ -85,7 +101,8 @@ def make_videos(frames, destination=DEST):
         for c in range(5):
             sheet.paste(stills[r*5+c],(c*191,y+30))
     sheet.save(destination/"phases.jpg",quality=93)
-    shutil.copyfile(frames/"contacts.csv",destination/"contacts.csv")
+    for name in ("contacts.csv","scene-travel.csv"):
+        shutil.copyfile(frames/name,destination/name)
 
 
 if __name__ == "__main__":

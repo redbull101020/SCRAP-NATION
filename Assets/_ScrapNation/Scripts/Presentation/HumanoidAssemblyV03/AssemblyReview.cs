@@ -8,6 +8,7 @@ namespace ScrapNation.Presentation
         public SpriteRenderer firstNut, secondNut;
         private void LateUpdate()
         {
+            UpdateTravel();
             first.SyncPose(); second.SyncPose();
             firstNut.enabled = first.Valid && first.Working && (first.Appearance & Outfit.Tool) != 0;
             secondNut.enabled = second.Valid && second.Working && (second.Appearance & Outfit.Tool) != 0;
@@ -16,6 +17,8 @@ namespace ScrapNation.Presentation
         private Animator _animator;
         private bool _paused, _travel;
         private float _origin;
+        private float _carryPhase;
+        private static readonly int Carry = Animator.StringToHash("Base Layer.Carry");
         private const float Stride = 176f / 360f;
         private static readonly string[] Actions = {"Idle","Walk","Work","PickUp","Carry"};
         private static readonly Outfit[] Items = (Outfit[])System.Enum.GetValues(typeof(Outfit));
@@ -27,6 +30,7 @@ namespace ScrapNation.Presentation
             _paused = _animator.speed == 0;
             _origin = actor.transform.position.x;
             _travel = false;
+            RebaseCarryPhase();
         }
         public void Travel(bool enabled) => _travel = enabled;
         public void Play(string action)
@@ -40,6 +44,7 @@ namespace ScrapNation.Presentation
                 _animator.SetTrigger(action);
             _animator.Update(0);
             _actor.SyncPose();
+            RebaseCarryPhase();
         }
         public void Seek(int stateHash, float phase)
         {
@@ -47,16 +52,26 @@ namespace ScrapNation.Presentation
             _animator.Play(stateHash, 0, phase);
             _animator.Update(0);
             _actor.SyncPose();
+            RebaseCarryPhase();
         }
-        private void Update()
+        private void RebaseCarryPhase()
         {
-            if (!_travel || _paused) return;
             var state = _animator.GetCurrentAnimatorStateInfo(0);
-            float speed = state.IsName("Carry") ? HumanoidV03.CarryStridePx / (360 * HumanoidV03.CarrySeconds) : Stride;
-            if (!state.IsName("Walk") && !state.IsName("Carry")) return;
-            float delta = Time.deltaTime * speed * Mathf.Sign(_actor.transform.localScale.x);
+            _carryPhase = state.fullPathHash == Carry ? state.normalizedTime : 0;
+        }
+        private void UpdateTravel()
+        {
+            if (!_actor) return;
+            var state = _animator.GetCurrentAnimatorStateInfo(0);
+            bool carrying = state.fullPathHash == Carry;
+            float phase = carrying ? state.normalizedTime : 0;
+            float carryAdvance = phase - _carryPhase;
+            _carryPhase = phase;
+            if (!_travel || _paused || (!carrying && !state.IsName("Walk"))) return;
+            float distance = carrying ? carryAdvance * HumanoidV03.CarryStridePx / 360f :
+                Time.deltaTime * _animator.speed * Stride;
             var pos = _actor.transform.position;
-            pos.x += delta;
+            pos.x += distance * Mathf.Sign(_actor.transform.localScale.x);
             if (Mathf.Abs(pos.x - _origin) > .85f) pos.x = _origin;
             _actor.transform.position = pos;
         }

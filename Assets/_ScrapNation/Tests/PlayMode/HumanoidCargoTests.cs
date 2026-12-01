@@ -7,6 +7,8 @@ using System.Linq;
 using NUnit.Framework;
 using ScrapNation.Presentation;
 using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine.SceneManagement;
 using UnityEngine;
 using UnityEngine.TestTools;
 using Object = UnityEngine.Object;
@@ -38,11 +40,17 @@ namespace ScrapNation.Tests
             _layout = JsonUtility.FromJson<Layout>(File.ReadAllText("Tools/HumanoidAssemblyV03/layout.json"));
             _markers = _layout.slots.SelectMany(s=>s.variants).ToDictionary(v=>Path.GetFileNameWithoutExtension(v.file),v=>v.markers);
         }
-        [TearDown] public void RemoveHero() => Object.Destroy(_hero.gameObject);
-
-        private Vector2 Pixel(string name, int[] marker)
+        private Scene _reviewScene;
+        [UnityTearDown] public IEnumerator RemoveHero()
         {
-            var view=_views["View_"+name];
+            Object.Destroy(_hero.gameObject);
+            if (_reviewScene.IsValid() && _reviewScene.isLoaded)
+                yield return SceneManager.UnloadSceneAsync(_reviewScene);
+        }
+
+        private Vector2 Pixel(string name,int[] marker) => Pixel(_views["View_"+name],marker);
+        private static Vector2 Pixel(SpriteRenderer view,int[] marker)
+        {
             var sprite=view.sprite;
             return view.transform.TransformPoint((new Vector2(marker[0],sprite.rect.height-marker[1])-sprite.pivot)/sprite.pixelsPerUnit);
         }
@@ -94,13 +102,20 @@ namespace ScrapNation.Tests
                     maxPlant=Mathf.Max(maxPlant,Vector2.Distance(planted[0],MarkedPoint("FootNear",true))*Ppu,
                         Vector2.Distance(planted[1],MarkedPoint("FootFar",true))*Ppu);
                 }
+                var pickupClip=AssetDatabase.LoadAssetAtPath<AnimationClip>(Folder+"PickUp.anim");
+                pickupClip.SampleAnimation(_hero.gameObject,pickupClip.length);
+                _hero.SamplePose(Animator.StringToHash("Base Layer.PickUp"),1);
                 var end=Handle();
                 var transforms=_hero.GetComponentsInChildren<Transform>().Where(t=>t!=_hero.transform && !t.name.StartsWith("View_")).ToArray();
                 var positions=transforms.Select(t=>t.position).ToArray();
+                var rotations=transforms.Select(t=>t.rotation).ToArray();
                 Sample("Carry",0);
                 float join=Vector2.Distance(end,Handle())*Ppu;
                 for(int i=0;i<positions.Length;i++)
-                    Assert.Less(Vector3.Distance(transforms[i].position,positions[i])*Ppu,.3f,transforms[i].name+" handoff");
+                {
+                    Assert.Less(Vector3.Distance(transforms[i].position,positions[i])*Ppu,.3f,transforms[i].name+" handoff position");
+                    Assert.Less(Quaternion.Angle(transforms[i].rotation,rotations[i]),.1f,transforms[i].name+" handoff angle");
+                }
                 Vector2 stance=Vector2.zero;
                 for(int i=0;i<96;i++)
                 {
@@ -127,6 +142,86 @@ namespace ScrapNation.Tests
                 Sample("Idle",0); Assert.False(_views["View_Cargo"].enabled);
             }
             File.WriteAllLines(Path.Combine(Output,"contacts.csv"),rows);
+        }
+
+        [UnityTest] public IEnumerator SceneTravelMatchesCarryPhaseAtHandoffAndTrackBoundary()
+        {
+            const int fps=23; // The pickup ends between displayed frames at this rate.
+            const string scenePath=Folder+"SN_Humanoid_Assembly_V03.unity";
+            var original=SceneManager.GetActiveScene();
+            yield return EditorSceneManager.LoadSceneAsyncInPlayMode(scenePath,new LoadSceneParameters(LoadSceneMode.Additive));
+            _reviewScene=SceneManager.GetSceneByPath(scenePath);
+            var panel=_reviewScene.GetRootGameObjects().Select(o=>o.GetComponent<AssemblyReview>()).Single(p=>p);
+            float clock=Time.captureDeltaTime;
+            var rows=new List<string>{"left,speed,maxRootErrorPx,boundaryResets,handoffRootPx,handoffHandleWorldPx,handoffGripPx"};
+            try
+            {
+                Time.captureDeltaTime=1f/fps;
+                yield return null;
+                foreach(bool left in new[]{false,true})
+                {
+                    var actor=left ? panel.second : panel.first;
+                    var anim=actor.GetComponent<Animator>();
+                    var cargo=actor.GetComponentsInChildren<SpriteRenderer>().Single(r=>r.name=="View_Cargo");
+                    var hand=actor.GetComponentsInChildren<SpriteRenderer>().Single(r=>r.name=="View_HandNear");
+                    float origin=actor.transform.position.x,previousX=origin,previousPhase=0,maxError=0;
+                    float handoffRoot=0,handoffHandle=0,handoffGrip=0;
+                    Vector2 previousHandle=Vector2.zero;
+                    bool seenPickup=false,seenCarry=false;
+                    int wraps=0;
+                    actor.FaceLeft(left);
+                    panel.Select(actor);
+                    panel.Play("PickUp");
+                    panel.Travel(true);
+                    for(int frame=0;frame<240 && (wraps==0 || previousPhase<1.9f);frame++)
+                    {
+                        yield return null;
+                        var state=anim.GetCurrentAnimatorStateInfo(0);
+                        float x=actor.transform.position.x;
+                        var handle=Pixel(cargo,_layout.cargo.grip);
+                        if(state.IsName("PickUp"))
+                        {
+                            seenPickup=true;
+                            Assert.That(x,Is.EqualTo(origin).Within(.00001f));
+                        }
+                        else if(state.IsName("Carry"))
+                        {
+                            Assert.True(seenPickup);
+                            float step=(state.normalizedTime-previousPhase)*HumanoidV03.CarryStridePx*(left?-1:1)/Ppu;
+                            float expected=previousX+step;
+                            if(Mathf.Abs(expected-origin)>.85f) { expected=origin; wraps++; }
+                            float error=Mathf.Abs(x-expected)*Ppu;
+                            maxError=Mathf.Max(maxError,error);
+                            Assert.Less(error,.05f,"scene root / evaluated Carry phase");
+                            if(!seenCarry)
+                            {
+                                handoffRoot=Mathf.Abs(x-previousX)*Ppu;
+                                handoffHandle=Vector2.Distance(handle,previousHandle)*Ppu;
+                                handoffGrip=Vector2.Distance(handle,Pixel(hand,_markers[hand.sprite.name].grip))*Ppu;
+                                Assert.Less(handoffGrip,1);
+                                Assert.Less(handoffHandle,12,"single displayed frame of motion");
+                                seenCarry=true;
+                                if(left) anim.speed=.5f;
+                            }
+                            previousPhase=state.normalizedTime;
+                        }
+                        previousHandle=handle;
+                        previousX=x;
+                    }
+                    Assert.True(seenCarry);
+                    Assert.AreEqual(1,wraps);
+                    rows.Add(FormattableString.Invariant($"{left},{anim.speed:F1},{maxError:F5},{wraps},{handoffRoot:F5},{handoffHandle:F5},{handoffGrip:F5}"));
+                    anim.speed=1;
+                    panel.Travel(false);
+                }
+                Directory.CreateDirectory(Output);
+                File.WriteAllLines(Path.Combine(Output,"scene-travel.csv"),rows);
+            }
+            finally
+            {
+                Time.captureDeltaTime=clock;
+                SceneManager.SetActiveScene(original);
+            }
         }
 
         [UnityTest] public IEnumerator PickupFlowsIntoCarryAndRecordsWhenRequested()
