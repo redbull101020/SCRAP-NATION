@@ -15,7 +15,7 @@
 | Камера и анимация | Cinemachine по необходимости; модульная 2D-скелетная анимация, Unity 2D Animation — первый кандидат |
 | AI | FSM и простые приоритеты |
 | Данные | ScriptableObject authoring → runtime definitions; состояние отдельно |
-| Simulation | В сцене P0 работает Pure C# reference на 20 Hz. Pure C# утверждён для Prototype A в [ADR-0003](Decisions/0003-p0-simulation-backend.md) |
+| Simulation | P0 и Prototype A используют общую HaulSession на 20 Hz. Выбор Pure C# зафиксирован в [ADR-0003](Decisions/0003-p0-simulation-backend.md) |
 | Представление | GameObjects, SpriteRenderer, Animator; отдельный эксперимент с instancing |
 
 Не менять обязательные зависимости без согласования. Использовать установленный manifest и lock, а не предположения о версии пакета. Unity 6.7 LTS проверять в отдельной ветке после стабильного релиза: импорт, compile, тесты и тот же benchmark. Не строить MVP на экспериментальном CoreCLR или Physics Core 2D.

@@ -1,0 +1,120 @@
+{
+  "base": "f7a8c78d9e057baa16643398c62d35d4aac2bc05",
+  "pauseFix": "c59953069ee087617175b9dcf4beeba044f06b59",
+  "editorTestsRevision": "e28ceed7039dda736b86de7a5ad4765446ba98b3",
+  "playerRevision": "82bf48a9ddf0c720e3a2402fe1660a0da88f1f2c",
+  "unity": "6000.6.11f1",
+  "platform": "Windows x64 Development, D3D11",
+  "domainReload": false,
+  "testCases": {
+    "EditMode": {
+      "ScrapNation.Tests.HaulSessionTests.CancellationReleasesSlotAndPreservesOwnedScrap": "Passed",
+      "ScrapNation.Tests.HaulSessionTests.EveryTickConservesMaterialWithOrWithoutViews": "Passed",
+      "ScrapNation.Tests.HaulSessionTests.SimultaneousClaimAndRepeatedDepositAreAtomic": "Passed",
+      "ScrapNation.Tests.HumanoidAssetTestsV03.AllBindingsResolveAndClipsOwnOnlyPose": "Passed",
+      "ScrapNation.Tests.HumanoidAssetTestsV03.BlinkAtCutAndLoop(0.679f,False)": "Passed",
+      "ScrapNation.Tests.HumanoidAssetTestsV03.BlinkAtCutAndLoop(0.68f,True)": "Passed",
+      "ScrapNation.Tests.HumanoidAssetTestsV03.BlinkAtCutAndLoop(0.681f,True)": "Passed",
+      "ScrapNation.Tests.HumanoidAssetTestsV03.BlinkAtCutAndLoop(0.75f,False)": "Passed",
+      "ScrapNation.Tests.HumanoidAssetTestsV03.BlinkAtCutAndLoop(0.9999f,False)": "Passed",
+      "ScrapNation.Tests.HumanoidAssetTestsV03.BlinkAtCutAndLoop(1.0f,False)": "Passed",
+      "ScrapNation.Tests.HumanoidAssetTestsV03.DirectSamplingRestoresDrawingsAndTogglePrecedence": "Passed",
+      "ScrapNation.Tests.HumanoidAssetTestsV03.FeetRetainAnkleAcrossEquipmentAndPhaseChanges": "Passed",
+      "ScrapNation.Tests.HumanoidAssetTestsV03.MissingMandatoryGripHidesWholeActorAndRecovers": "Passed",
+      "ScrapNation.Tests.HumanoidAssetTestsV03.OptionalLiftFallbackKeepsEquipment": "Passed",
+      "ScrapNation.Tests.HumanoidAssetTestsV03.WalkAlternatesLeadingFootAndLoadsTheStance": "Passed",
+      "ScrapNation.Tests.HumanoidSessionTestsV03.TwoConsecutivePlaySessions": "Passed",
+      "ScrapNation.Tests.LivingSessionTests.ChangingOnlyPriorityChangesDeliveryTimingInThePlayablePreset": "Passed",
+      "ScrapNation.Tests.LivingSessionTests.FiniteYardDevelopsBothTradesAndRepeatsDeterministically": "Passed",
+      "ScrapNation.Tests.LivingSessionTests.PartialCartArrivesAfterExhaustionAndRejectedCommandsAreAtomic": "Passed",
+      "ScrapNation.Tests.LivingSessionTests.PrioritySelectsFreeResidentsAndProtectsExistingClaims": "Passed",
+      "ScrapNation.Tests.LivingSessionTests.RefiningAtEmptyStoreExchangesThreePiecesExactlyOnce": "Passed",
+      "ScrapNation.Tests.YardLifecycleTests.LivingYardStartsCleanInTwoPlaySessions": "Passed",
+      "ScrapNation.Tests.YardLifecycleTests.NewYardInTwoPlaySessions": "Passed"
+    },
+    "PlayMode": {
+      "ScrapNation.Tests.EnsemblePlaybackTests.LocalControlsAndReplay": "Passed",
+      "ScrapNation.Tests.EnsemblePlaybackTests.ThreeActorsCrossWithOneLantern": "Passed",
+      "ScrapNation.Tests.HumanoidCargoTests.CargoContactAndPlantedSoles": "Passed",
+      "ScrapNation.Tests.HumanoidCargoTests.CargoSilhouetteAtContactAndPassingPoses": "Passed",
+      "ScrapNation.Tests.HumanoidCargoTests.IsolatedExcursionFailsPickupWindow": "Passed",
+      "ScrapNation.Tests.HumanoidCargoTests.LoadedStopsPlantBothSolesAndKeepHandle": "Passed",
+      "ScrapNation.Tests.HumanoidCargoTests.PickupFlowsIntoCarryAndRecordsWhenRequested": "Passed",
+      "ScrapNation.Tests.HumanoidCargoTests.SceneTravelMatchesCarryPhaseAtHandoffAndTrackBoundary": "Passed",
+      "ScrapNation.Tests.HumanoidPlaybackTestsV03.DiscreteCutDuringBlendAndRedress": "Passed",
+      "ScrapNation.Tests.HumanoidPlaybackTestsV03.EquipMirrorResumeAndIndependentInstances": "Passed",
+      "ScrapNation.Tests.HumanoidPlaybackTestsV03.SeekInterruptionAndPausedOutfit": "Passed",
+      "ScrapNation.Tests.HumanoidSceneReviewV03.SceneSwitchesAndRecordsWhenRequested": "Passed",
+      "ScrapNation.Tests.LivingYardSceneTests.PlayerOpensSitesAndResidentsWearTheirProgress": "Passed",
+      "ScrapNation.Tests.SalvageYardTests.DeliveredSceneCompletesPausesRestartsAndRebinds": "Passed",
+      "ScrapNation.Tests.SalvageYardTests.HeroUsesProjectMove": "Passed",
+      "ScrapNation.Tests.SalvageYardTests.ReenabledViewSynchronizesWhilePaused": "Passed"
+    }
+  },
+  "preset": "Assets/_ScrapNation/Experiments/PrototypeA/LivingPreset.asset",
+  "input": "Player/Move, Player/Interact, Player/Next via virtual Gamepad",
+  "simulationHz": 20,
+  "captureDeltaSeconds": 0.1,
+  "routeEndTick": 5372,
+  "settledTick": 8178,
+  "upgrades": [
+    {
+      "tick": 2622,
+      "id": 1,
+      "trade": "Harpooner"
+    },
+    {
+      "tick": 3965,
+      "id": 2,
+      "trade": "Ironworker"
+    },
+    {
+      "tick": 5370,
+      "id": 3,
+      "trade": "Harpooner"
+    }
+  ],
+  "balance": {
+    "initial": 52,
+    "pile": 0,
+    "stock": 36,
+    "cargo": 0,
+    "temporaryEquipment": 2,
+    "buildingSpend": 8,
+    "gearSpend": 6
+  },
+  "restart": {
+    "tick": 0,
+    "stock": 12,
+    "population": 2
+  },
+  "windowsZip": {
+    "bytes": 91309685,
+    "sha256": "3266c21f52bbf411f96c4dee5544fb19680156e82e49a3d1e18471b73cf640f5"
+  },
+  "assemblySHA256": {
+    "ScrapNation.Core.dll": "e11b9da58e02efdfff2f19cef0ead2d3178d58ac10edbc2b565ea99e02b15792",
+    "ScrapNation.HumanoidV03.dll": "7dcf737ceb3878b4594103bfa3cadf950578d0f852d1f9c1ae6aee67e198e202",
+    "ScrapNation.Simulation.dll": "ba92cec266510dde2ebfcb8943a19878e7a0e8aaa2c1b0cc254f3b4a1945728c"
+  },
+  "localPlayerWarning": "ComputeBuffer released by GC at shutdown",
+  "humanPlaytests": 0,
+  "evidenceSHA256": {
+    "cart.jpg": "5e74f23997ce786f2f7e8aabca81b3421621d6274b58bac97ccb93d1dcaccb45",
+    "events.csv": "34123214278c27af9b3ce464e04509a53a0e9fc9f6a7b695b60a7ebbc3912b2d",
+    "exhausted.jpg": "6828b12204e64bcb2276416a030e9884318485fb0ef5ba6dc209f4dce97495ea",
+    "fittings.jpg": "1190c6f35da65ee22f7087a6584b79a0eba1723e8d41bfeec172d7ab94451f8f",
+    "loaded-cart.jpg": "df6f6636f080ff10f7c1b229e37a33d9e36c740f2cda6783c280d8b675da6e2e",
+    "plates-1.jpg": "707386f568b9e1c1243522d3eb912c6c3affe2518c3a687e51d0a0247d2da263",
+    "plates-2.jpg": "b2a9eac5d5fc32564397cbcfa91534210f73e7a1b51602153657a02b7b4fba0f",
+    "plates-3.jpg": "823387d4fe95298a58c44464d1895a870435ff09b82a2bcea8b6a45fa2109aa1",
+    "restart.jpg": "d028b684e8ff2e022b307453cc4407c8c4a29730a9c87ed37e6cd13a7af3d91d",
+    "result.txt": "2c06109819b44da937d8145ecf3376d37d1dee57b2db0bc964a351ad60a79c5b",
+    "start.jpg": "322185f81849f3b50e63b924a7fdb9693c0930cebd4e38a960b6c35c12bcea14",
+    "upgrade-1-Harpooner.jpg": "4b7fab9fc9723df3a4529227c0932335630c13f606ccd91c832c0ccb8053c497",
+    "upgrade-2-Ironworker.jpg": "130a1cdc308f5bb18fbb626d67346a65ad23960aeb07cb5185832a43a8c09f9e",
+    "upgrade-3-Harpooner.jpg": "27af7e713406258bacb1a2ec11301faf84af2ea7acd5c77e2587176549d9fe3f",
+    "working.jpg": "27af7e713406258bacb1a2ec11301faf84af2ea7acd5c77e2587176549d9fe3f"
+  },
+  "hashFormat": "SHA-256; CSV and TXT written as UTF-8 LF before hashing. Images, archive and assemblies are exact bytes."
+}

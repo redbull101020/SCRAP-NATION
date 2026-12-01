@@ -1,0 +1,7 @@
+routeTick=5372, pile=12, stock=26, total=52
+tick=8178, pile=0, stock=36, residents=4, buildingSpend=8, gearSpend=6, total=52
+1,Марта,Harpooner,21,0,0
+2,Рыжий,Ironworker,2,0,0
+3,Клёпа,Harpooner,12,0,0
+4,Седой,Picker,0,0,2
+Restart: tick=0 stock=12 residents=2
