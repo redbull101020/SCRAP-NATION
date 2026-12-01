@@ -99,6 +99,27 @@ namespace ScrapNation.Tests
             Assert.AreEqual(Trade.Carter, first.Read(0).Trade);
         }
 
+        [Test] public void ChangingOnlyPriorityChangesDeliveryTimingInThePlayablePreset()
+        {
+            int ThirdPromotion(bool switchBack)
+            {
+                var game = new HaulSession(new HaulRules(40, 3, 4, 2, -720, 648, 6, LivingRules.FirstPlaytest));
+                for (int tick = 0; tick < 7600; tick++)
+                {
+                    var target = game.PawnActive ? Site.Metalworks : Site.Pawnshop;
+                    bool open = tick >= (game.PawnActive ? 1160 : 240);
+                    int direction = 0;
+                    if (open && !game.Active(target) && !game.Build(target))
+                        direction = System.Math.Sign(game.SiteX(target) - game.HeroX);
+                    if (tick == 1100) game.SetPriority(Site.Metalworks);
+                    if (switchBack && tick == 3000) game.SetPriority(Site.Pawnshop);
+                    game.Step(direction);
+                }
+                return game.Events.Where(e => e.Kind == YardEventKind.upgrade).ElementAt(2).Tick;
+            }
+            Assert.Less(ThirdPromotion(true), ThirdPromotion(false));
+        }
+
         [Test] public void PartialCartArrivesAfterExhaustionAndRejectedCommandsAreAtomic()
         {
             var game = New(3, 4);

@@ -34,9 +34,9 @@ namespace ScrapNation.Simulation
             Record(YardEventKind.spawn_npc, _collectors[index], 1);
         }
 
-        private void Record(YardEventKind kind, Collector npc, int amount = 0, Site site = Site.Pawnshop)
+        private void Record(YardEventKind kind, Collector npc, int amount = 0, Site? site = null)
         {
-            if (Rules.Living.HasValue) _events.Add(new YardEvent(Tick, npc.Id, kind, amount, npc.Trade, site));
+            if (Rules.Living.HasValue) _events.Add(new YardEvent(Tick, npc.Id, kind, amount, npc.Trade, site ?? Workplace(npc.Trade)));
         }
 
         public int SiteX(Site site) => site == Site.Pawnshop ? Rules.DepotX : Rules.Living.Value.metalX;
@@ -74,6 +74,24 @@ namespace ScrapNation.Simulation
             trade == Trade.Picker || trade == Trade.Ironworker ? Site.Metalworks : Site.Pawnshop;
         public int Destination(int i) => (Rules.Living.HasValue ? SiteX(Workplace(_collectors[i].Trade)) : Rules.DepotX) + HaulRules.Lane(i);
         public int Capacity(int i) => _collectors[i].Trade == Trade.Ironworker ? 1 : Rules.Capacity;
+
+        private bool CanReserve(int i)
+        {
+            if (Reservations >= Rules.Slots) return false;
+            if (!Rules.Living.HasValue || !PawnActive || !MetalActive || Rules.Slots < 2) return true;
+            var site = Workplace(_collectors[i].Trade);
+            int sameLine = 0;
+            bool hasOtherLine = false;
+            for (int j = 0; j < Population; j++)
+            {
+                var other = _collectors[j];
+                if (other.Trade == Trade.Drifter) continue;
+                if (Workplace(other.Trade) != site) hasOtherLine = true;
+                else if (other.Reserved) sameLine++;
+            }
+            // Each staffed line can work. The favored line gets any additional pile slots.
+            return !hasOtherLine || sameLine < (Priority == site ? Rules.Slots - 1 : 1);
+        }
 
         private bool Opening(Site site)
         {

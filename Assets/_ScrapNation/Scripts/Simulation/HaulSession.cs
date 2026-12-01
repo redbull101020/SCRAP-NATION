@@ -40,7 +40,7 @@ namespace ScrapNation.Simulation
                     case HaulTask.Waiting:
                         if (Rules.Living.HasValue && !ChooseWork(i)) break;
                         if (Pile == 0) npc.Wait = WaitReason.PileEmpty;
-                        else if (Reservations >= Rules.Slots) npc.Wait = WaitReason.SlotBusy;
+                        else if (!CanReserve(i)) npc.Wait = WaitReason.SlotBusy;
                         else
                         {
                             Reservations++;
@@ -111,6 +111,7 @@ namespace ScrapNation.Simulation
 
         public bool TryCollect(int index)
         {
+            if (index < 0 || index >= Population) return false;
             ref var npc = ref _collectors[index];
             if (npc.Task != HaulTask.PickUp || !npc.Reserved || npc.Age < HaulRules.GraspTick) return false;
             bool fitting = npc.Trade == Trade.Picker;
@@ -128,6 +129,7 @@ namespace ScrapNation.Simulation
 
         public bool TryDeposit(int index)
         {
+            if (index < 0 || index >= Population) return false;
             ref var npc = ref _collectors[index];
             if (npc.Task != HaulTask.Deposit || npc.Age < HaulRules.DepositTicks) return false;
             if (npc.Trade == Trade.Picker)
