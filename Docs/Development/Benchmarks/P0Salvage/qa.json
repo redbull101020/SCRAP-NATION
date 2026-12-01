@@ -1,0 +1,243 @@
+{
+  "revision": "d9816a7a8fb002a7e3ac1f195140e0080fd3cd39",
+  "base": "05fbadbe335468dfb6112c331594a527030f86e5",
+  "hashFormat": "SHA-256. Text, including CSV: CRLF/CR to LF, no other transformation. Images, video and executables: exact bytes.",
+  "sourceSHA256": {
+    "Assets/_ScrapNation/Art/HumanoidAssemblyV03/EnsembleGround.mat": "64f12f35b4efc63bb3d2cbd86941627f05939ae23ba19071cb433400d7fcecf5",
+    "Assets/_ScrapNation/Art/HumanoidAssemblyV03/EnsembleGround.shader": "208ddfd39bcd9f2f23b75b81203bf1554d567e1e79c28a1dc74644a189694d3c",
+    "Assets/_ScrapNation/Editor/EnsembleBaker.cs": "bbaff32cf482daeef5739111b1ad59fdc44657a9f349ac2ffd53cd4afb55a5e0",
+    "Assets/_ScrapNation/Editor/SalvageYardBaker.cs": "ef52803bfe0070986e58276d86d0e7a4d64cd5db9c2dcf7a04df9e68a04f472c",
+    "Assets/_ScrapNation/Editor/SalvageYardBaker.cs.meta": "b20630ce7bf64669ee0c78c8beeaa2e147c9cf1b168577682c44f7e556be0b94",
+    "Assets/_ScrapNation/Experiments/HumanoidAssemblyV03/SN_Humanoid_Ensemble_V03.unity": "bd01ce278c134a95a436dfcb5d5305c170260e8bc1f8e2bef65b7637bf94e5b8",
+    "Assets/_ScrapNation/Experiments/P0.meta": "c86fefe46fec6057f3052e4d9da1c57f83701504ab5a1e998ab8de47241dd847",
+    "Assets/_ScrapNation/Experiments/P0/SN_P0_SalvageYard.unity": "c7fbcadbb28fb99faf45b879f1222838a99890da64bf756171acb7fef012ca28",
+    "Assets/_ScrapNation/Experiments/P0/SN_P0_SalvageYard.unity.meta": "0682d5dda6cbe8708797b1f7cacfd8992d9ea275824c65716cc732b098190838",
+    "Assets/_ScrapNation/Experiments/P0/SalvagePreset.asset": "9bd59c705458eb266b21763147589197f21908a88355727d3987a1c6edd53158",
+    "Assets/_ScrapNation/Experiments/P0/SalvagePreset.asset.meta": "3d75f39c85c7624e37f9101748fc7bcaa04540d20ddcf8623e378986d49dfbf6",
+    "Assets/_ScrapNation/Scripts/Core.meta": "fa9c4793e3ca6a88af8d41755a9e571cd10eeafd7cbb90becd3e042af0f3055a",
+    "Assets/_ScrapNation/Scripts/Core/HaulRules.cs": "eccda06a0d4b858073f77a2968cb23d19207cba97317aed9124838846ed1430d",
+    "Assets/_ScrapNation/Scripts/Core/HaulRules.cs.meta": "a1b9054bbd2e1ad27ba9161c8264335d25a62939142b26dce5d2d6a21f0a49b5",
+    "Assets/_ScrapNation/Scripts/Core/ScrapNation.Core.asmdef": "c99daa238d5a08196e3bd844c659da89cd866743e0d4bb94e3566d3fc69e5375",
+    "Assets/_ScrapNation/Scripts/Core/ScrapNation.Core.asmdef.meta": "7420b2b826baf914dbe361b05700bfcb794609d35454b18b931e57af4c2ba321",
+    "Assets/_ScrapNation/Scripts/Presentation/HumanoidAssemblyV03/EnsembleReview.cs": "6ccce3172834a564e34f4215313af255a7432e306ebfda0265f0857581ac6b17",
+    "Assets/_ScrapNation/Scripts/Presentation/HumanoidAssemblyV03/GroundIntensity.cs": "8bf738e7e3be49a40964f7663ff0ae307565c4e49f51ef85e420b084d9364564",
+    "Assets/_ScrapNation/Scripts/Presentation/HumanoidAssemblyV03/GroundIntensity.cs.meta": "357576b26e88abfe4083e3ed4b713b82830fc3a9bcd48f00f0e9dcaf1af5ee82",
+    "Assets/_ScrapNation/Scripts/Presentation/HumanoidAssemblyV03/SalvagePlayerSmoke.cs": "afecf1f9181983dd59b5329bb043bb2fd3d5ccf957bfe968eb6c13fcdcfdd207",
+    "Assets/_ScrapNation/Scripts/Presentation/HumanoidAssemblyV03/SalvagePlayerSmoke.cs.meta": "967ea08d65adb32fb50cdfd642b874c5dae8ed5e18321c80dde3190030e15e6b",
+    "Assets/_ScrapNation/Scripts/Presentation/HumanoidAssemblyV03/SalvageYard.cs": "513e2b53ca2dcf535b59fe9e15d23a4443513291c279fa9de6e8954542aab283",
+    "Assets/_ScrapNation/Scripts/Presentation/HumanoidAssemblyV03/SalvageYard.cs.meta": "5bebb6efe109e47d3bb8a5f0576a167658e18f32f032e62dd4f60af03c2f2511",
+    "Assets/_ScrapNation/Scripts/Presentation/HumanoidAssemblyV03/ScrapNation.HumanoidV03.asmdef": "58c335b0697a541868bfd14531fcf773ffe1acba0cf62da35b2bf2bce1120abd",
+    "Assets/_ScrapNation/Scripts/Presentation/HumanoidAssemblyV03/YardPreset.cs": "ec74df097ce0f82471683e6aa6edc236752af2ff97a3e9ed8753130c045c8350",
+    "Assets/_ScrapNation/Scripts/Presentation/HumanoidAssemblyV03/YardPreset.cs.meta": "5e91e18f272bf1f3e2e34f4820e964c16de689de1d91838cbbc6d863b89ad7be",
+    "Assets/_ScrapNation/Scripts/Simulation.meta": "40ad0ffb507354acc20c0a4b7bac46299d76bd6957908c6d528dd2e70e8e0d31",
+    "Assets/_ScrapNation/Scripts/Simulation/HaulSession.cs": "619e09f119cfa0c2d9eaf955d56d38c02e4f02f8797dfa7c54876267237796bb",
+    "Assets/_ScrapNation/Scripts/Simulation/HaulSession.cs.meta": "dd0bfab7ecc238576f0b90063804d0bdab27153d02062de34ea0411bcd8720fc",
+    "Assets/_ScrapNation/Scripts/Simulation/ScrapNation.Simulation.asmdef": "cd8656075e3f167961e12ef709b7f3175cd401c464b8f0f5717a9d07748f4bcf",
+    "Assets/_ScrapNation/Scripts/Simulation/ScrapNation.Simulation.asmdef.meta": "8d2bbe9a4b60e1f737bdf60d68f157c027270a31f3743c571836c2131bc311b7",
+    "Assets/_ScrapNation/Tests/EditMode/HaulSessionTests.cs": "a95fb4ed5c8425b17a86d3be6d8bcbac83693bb8a312f28a2fe34552d7ba983c",
+    "Assets/_ScrapNation/Tests/EditMode/HaulSessionTests.cs.meta": "9cc762a209a731fd82e2daa9a3f35cffcf5f99a4a3f379db6cf4f8184767ed3c",
+    "Assets/_ScrapNation/Tests/EditMode/ScrapNation.HumanoidV03.EditMode.asmdef": "5da64c71a57e8bae9d6c3eac543db63f14122b1177020a707b8ed44fa427ff5a",
+    "Assets/_ScrapNation/Tests/EditMode/YardLifecycleTests.cs": "e3a7d256bf9714837a71a6615a6dc9f45fbd4f723442fbc118626bb1ff55ec7c",
+    "Assets/_ScrapNation/Tests/EditMode/YardLifecycleTests.cs.meta": "ead2de4a8978b65c78bd8ecda14bbc001b52c0f490397a80071d2f4b0b865105",
+    "Assets/_ScrapNation/Tests/PlayMode/EnsemblePlaybackTests.cs": "f39f32560af6915392b189d74155a49b91f3ea7af54be5e8e5467a3423b11a85",
+    "Assets/_ScrapNation/Tests/PlayMode/HumanoidCargoTests.cs": "bd9c243df087dbec5b585179f711038facac4093ab8b4e08200b5e1e1c7de2e3",
+    "Assets/_ScrapNation/Tests/PlayMode/SalvageYardTests.cs": "3faa21f4de0ee1b1a880b68c91cd8211740747c462ea4d866bd52fe5c4d07957",
+    "Assets/_ScrapNation/Tests/PlayMode/SalvageYardTests.cs.meta": "4bc8c5c3aa1f58fa60e744e4a82f9ba1449c75e9c401427d5c0775aa55fbebea",
+    "Assets/_ScrapNation/Tests/PlayMode/ScrapNation.HumanoidV03.PlayMode.asmdef": "436fd21879bbbb92bf336bbd091b0f2e62ed4a9e5cc50baf1b1de42f614b4cae",
+    "Tools/P0Spike/SpikeBuild.cs": "99a466d9c87b77d9da7f786d1d2f948675f228d89b36f45b07557c7535d3587d",
+    "Tools/P0Spike/SpikeRunner.cs": "dbebce17b1deb71f1768054b031b357eee9960b487a60e38d41d511879da6055",
+    "Tools/P0Spike/YardSystems.cs": "c0880fc77fef48f9c31b53b190d445b915b81c5bfd5d9edab3533e3740e15105",
+    "Tools/P0Spike/stage.py": "847af0d85e6a65662e19eb1812c278bf94ea6dffa6efa1e1fd80aeb68603fc78"
+  },
+  "evidenceSHA256": {
+    "arrival.png": "b9656a452c32b1fd802c1a7a33c673718056b3170144dbc509fa0af8c5d16f42",
+    "complete.png": "2ba3c23e545097dbdc25a17fa1328388e0295b874f5f6020a888a1821ca7dd6b",
+    "delivery.mp4": "ea2bda21f45f12d2825cfb97491feb0e4d6c32be3769c61f509c6cdc12f4ce25",
+    "ensemble-stop.png": "5d2f254b279f4c68387f8f7f53b21b313e05c1e4b40058170e0738ca25fba1ae",
+    "intensity.png": "93d175a3de0231b8529791dfc97fffc7642b1fd91139c7580fc7133db9993a2a",
+    "ledger.csv": "a3beca462537dc8ccd1dbeeb20badf08cfcb05dd2ef5242dfb4c17b7abaf05ef",
+    "restart.png": "fc41eb78311b177656640ad9224e7c9cff45e6ba90c0101123063e933652327f",
+    "spike.csv": "39c260cfa728eb51ec382b6df872f3c544679ee28badf9aaf6b1756c89f30c37"
+  },
+  "color": {
+    "changedPixels": 176803,
+    "linearRGB_p95_absolute_error": 0.0030593428194354614,
+    "originalBench005Endpoints": {
+      "original": {
+        "identicalRGB": true,
+        "baselineSHA256": "0eacbb5d3194944ba2db3acc746d7765735c007ce86e25419aeba426a136b554"
+      },
+      "full": {
+        "identicalRGB": true,
+        "baselineSHA256": "dfb46c44d5df49414e4ba86e3812a746b1dbf79e5a0b19a39a986355395b7440"
+      }
+    }
+  },
+  "ensembleStop": [
+    {
+      "frame": "214",
+      "walkerX": "-1.709256",
+      "carrierX": "1.816668",
+      "carrierState": "Carry",
+      "carrierPhase": "5.000000",
+      "workerPhase": "5.277766",
+      "workerKit": "36"
+    },
+    {
+      "frame": "215",
+      "walkerX": "-1.729627",
+      "carrierX": "1.816668",
+      "carrierState": "Carry",
+      "carrierPhase": "5.000000",
+      "workerPhase": "5.305544",
+      "workerKit": "36"
+    }
+  ],
+  "unity": "m_EditorVersion: 6000.6.11f1\nm_EditorVersionWithRevision: 6000.6.11f1 (34837772f4f8)",
+  "testCases": {
+    "Edit": {
+      "CancellationReleasesSlotAndPreservesOwnedScrap": "Passed",
+      "EveryTickConservesMaterialWithOrWithoutViews": "Passed",
+      "SimultaneousClaimAndRepeatedDepositAreAtomic": "Passed",
+      "AllBindingsResolveAndClipsOwnOnlyPose": "Passed",
+      "BlinkAtCutAndLoop(0.679f,False)": "Passed",
+      "BlinkAtCutAndLoop(0.68f,True)": "Passed",
+      "BlinkAtCutAndLoop(0.681f,True)": "Passed",
+      "BlinkAtCutAndLoop(0.75f,False)": "Passed",
+      "BlinkAtCutAndLoop(0.9999f,False)": "Passed",
+      "BlinkAtCutAndLoop(1.0f,False)": "Passed",
+      "DirectSamplingRestoresDrawingsAndTogglePrecedence": "Passed",
+      "FeetRetainAnkleAcrossEquipmentAndPhaseChanges": "Passed",
+      "MissingMandatoryGripHidesWholeActorAndRecovers": "Passed",
+      "OptionalLiftFallbackKeepsEquipment": "Passed",
+      "WalkAlternatesLeadingFootAndLoadsTheStance": "Passed",
+      "TwoConsecutivePlaySessions": "Passed",
+      "NewYardInTwoPlaySessions": "Passed"
+    },
+    "Play": {
+      "LocalControlsAndReplay": "Passed",
+      "ThreeActorsCrossWithOneLantern": "Passed",
+      "CargoContactAndPlantedSoles": "Passed",
+      "CargoSilhouetteAtContactAndPassingPoses": "Passed",
+      "IsolatedExcursionFailsPickupWindow": "Passed",
+      "LoadedStopsPlantBothSolesAndKeepHandle": "Passed",
+      "PickupFlowsIntoCarryAndRecordsWhenRequested": "Passed",
+      "SceneTravelMatchesCarryPhaseAtHandoffAndTrackBoundary": "Passed",
+      "DiscreteCutDuringBlendAndRedress": "Passed",
+      "EquipMirrorResumeAndIndependentInstances": "Passed",
+      "SeekInterruptionAndPausedOutfit": "Passed",
+      "SceneSwitchesAndRecordsWhenRequested": "Passed",
+      "DeliveredSceneCompletesPausesRestartsAndRebinds": "Passed",
+      "HeroUsesProjectMove": "Passed"
+    }
+  },
+  "domainReload": false,
+  "simulationHz": 20,
+  "initialPile": 12,
+  "capacity": 1,
+  "collectors": 2,
+  "player": "Windows x64 Development",
+  "playerSHA256": "aa04f67c03a66b96d303f1cc552992987733193633ebd2c04c24d1c6b3898c0d",
+  "smoke": "Stock=12 Tick=1694 RestartPile=12",
+  "video": {
+    "frames": 312,
+    "fps": 24,
+    "source": "Development Player framebuffer after HUD, consecutive frames from start"
+  },
+  "finish": {
+    "frame": "2032",
+    "tick": "1694",
+    "pile": "0",
+    "cargo1": "0",
+    "cargo2": "0",
+    "stock": "12",
+    "task1": "Waiting",
+    "task2": "Waiting",
+    "heroX": "0",
+    "heroWorldPx": "0.000",
+    "heroPelvisPx": "0.000",
+    "collector1WorldPx": "648.000",
+    "collector2WorldPx": "844.000"
+  },
+  "firstEmpty": {
+    "frame": "1847",
+    "tick": "1540",
+    "pile": "0",
+    "cargo1": "1",
+    "cargo2": "1",
+    "stock": "10",
+    "task1": "Carry",
+    "task2": "Lift",
+    "heroX": "0",
+    "heroWorldPx": "0.000",
+    "heroPelvisPx": "0.000",
+    "collector1WorldPx": "-552.000",
+    "collector2WorldPx": "-524.000"
+  },
+  "firstDeposit": {
+    "frame": "236",
+    "tick": "197",
+    "pile": "10",
+    "cargo1": "0",
+    "cargo2": "1",
+    "stock": "1",
+    "task1": "Waiting",
+    "task2": "Carry",
+    "heroX": "0",
+    "heroWorldPx": "0.000",
+    "heroPelvisPx": "0.000",
+    "collector1WorldPx": "648.000",
+    "collector2WorldPx": "484.000"
+  },
+  "minConcurrentCarrySeparationAuthoredPx": 308.0,
+  "playerAssembliesSHA256": {
+    "ScrapNation.Core.dll": "e5ffb73d1bef4dc61b44198e705fed6a2f020a6f951f8b199f0a89d6d27969ea",
+    "ScrapNation.HumanoidV03.dll": "fdd51a150428599c25e5a6b1f492557ae472077e8327c92656794fb680c71c0e",
+    "ScrapNation.Simulation.dll": "9a60ad5ea7c97f62c19110b71a7e29522b4b4f282f34f27562f77ad0afded5fd"
+  },
+  "firstOwnership": {
+    "frame": "51",
+    "tick": "43",
+    "pile": "11",
+    "cargo1": "1",
+    "cargo2": "0",
+    "stock": "0",
+    "task1": "Lift",
+    "task2": "Approach",
+    "heroX": "0",
+    "heroWorldPx": "0.000",
+    "heroPelvisPx": "0.000",
+    "collector1WorldPx": "-720.000",
+    "collector2WorldPx": "-284.000"
+  },
+  "qaToolSHA256": "4cbab810c00479aafaaab5121bf9ac83677503928e42d142ae4e8d2b23e97ff7",
+  "distinctFramePreviewsIncludingStills": 314,
+  "packageVersions": {
+    "com.unity.render-pipelines.universal": "17.6.0",
+    "com.unity.2d.animation": "16.0.1",
+    "com.unity.inputsystem": "1.20.1",
+    "com.unity.test-framework": "1.8.0"
+  },
+  "settingsAtVerification": {
+    "Assets/Settings/UniversalRP.asset": {
+      "committed": "4c259dae654652720f398d814fd7cdcd9e35d1c28bed9ed9548f003dfa038787",
+      "afterUnity": "105c850a8996289abbb82e404ccd00d855fd16cdc59055392f623849f9b4c71b"
+    },
+    "Assets/Settings/UniversalRenderPipelineGlobalSettings.asset": {
+      "committed": "e628fb7c28544b3718077f6fc808d918e6aed73bf0c2eeb77393c97dc7662b1c",
+      "afterUnity": "e29490ac90f3cdf06bc80604e022f48bfed9f7e60cbb182e52a46607f26a6cf3"
+    },
+    "ProjectSettings/EditorBuildSettings.asset": {
+      "committed": "a9ac9ddca68a9caa6dfa08c1d24144cc2362bba452a7747cca45727b659cb142",
+      "afterUnity": "ca0137d80f07a367ef09e06b240f6e8ef30d23ae59843d77f6ae15e05cd14a7e"
+    },
+    "ProjectSettings/Packages/com.unity.learn.iet-framework/Settings.json": {
+      "committed": "a9e4ce24607304dbdf55acf453705514a0402b2369db030471ca53d0a64a73ea",
+      "afterUnity": "0c692ce63564b3910af12989e413530658899fb866a20ac3287d4040eb3eb4f8"
+    },
+    "ProjectSettings/ProjectSettings.asset": {
+      "committed": "f3b3df9a431d2d24b6bb8516329cf0633cf58fae1e77ec9c728e252a3acbb069",
+      "afterUnity": "7befdb99fba1b0f784d1b0d7256d94d6b95829ae90ad2f86469e1e6c5cc04acb"
+    }
+  }
+}

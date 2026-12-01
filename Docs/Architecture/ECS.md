@@ -2,7 +2,8 @@
 
 [Обзор](Overview.md) · [Симуляция](Simulation.md) · [MVP](../GameDesign/MVP.md)
 
-**Статус:** pending P0 spike. Unity Entities — кандидат для production simulation, не обязательный выбор. Hybrid означает отделение симуляции от Unity views, а не необходимость писать две игры. Не откладывать выбор до конца C.
+**Статус:** P0-сравнение выполнено. Рабочая сцена использует C# reference. Отдельный Development Player сравнивает её с четырьмя системами Entities на той же конечной куче. [Измерения и ограничения](../Development/Benchmarks/006-p0-salvage.md) · [Предложение по production-backend](Decisions/0003-p0-simulation-backend.md).
+
 
 ## P0 spike
 
